@@ -3,9 +3,8 @@
 Derived from [PRD](PRD.md) v0.1. Tasks R-01…R-14 are executed in dependency order; all are
 required for the first release candidate.
 
-> Status: R-01…R-11, R-13 and R-14 are complete; v0.1.0 is released as a GitHub
-> Release with the npm tarballs and the Python wheels attached. R-12 (public
-> first release) remains.
+> Status: R-01…R-14 are complete; v0.1.0 is publicly released as a GitHub Release
+> with the npm tarballs and the Python wheels attached.
 
 | Task | Owner | Goal | Depends | Main deliverables |
 | --- | --- | --- | --- | --- |
@@ -20,7 +19,7 @@ required for the first release candidate.
 | R-09 | engineering | Experience layer: `create-distill-studio` scaffolding & templates (toy-nlu/structured-extract/chat-assistant/minimal), Dockerfile single image + compose, `--no-install`, one-command start, port/dir generation | R-02, R-04, R-07 | CLI package, templates, Docker, package rehearsal evidence |
 | R-10 | maintainer + engineering review | `skills/distill-studio/SKILL.md` (+ references), root `AGENTS.md`, `docs/` (QUICKSTART/CONCEPTS/CONFIG/API/DEPLOY/FAQ/CONTRIBUTING/HARNESSES/MCP/CLOUD), README; self-test in a clean session | interfaces stable after R-02–R-09 | skill, docs, self-test record |
 | R-11 | maintainer | Desensitization audit & release rehearsal: scan zero, manual checklist, fresh history, AC-01…AC-21 verified independently (clean-machine toy demo, three personas, command adapter, proxy endpoint, doctor, gate failure, injected scan test, four harness loops AC-15…AC-18, cloud checks AC-19…AC-21), release rehearsal (changesets → npm pack/wheel/docker → unpack and run AC-01) | R-01–R-10, R-13, R-14 | Acceptance report, evidence, rehearsal record |
-| R-12 | maintainer | Internal trial: internal agents/colleagues walk SKILL.md and npx paths → issues → fixes → public release after approval (switch public, npm/PyPI/GHCR/Release, publish the skill) | R-11 + approval | Trial issue list & fixes, release record |
+| R-12 | maintainer | Public first release: trial walkthrough of SKILL.md and the npx paths → issues → fixes → public release (switch public, npm/PyPI/GHCR/Release, publish the skill) | R-11 + approval | Trial issue list & fixes, release record |
 | R-13 | engineering | Agent-native interface (FR-23…FR-25, mandatory): `distill-studio mcp` (16 tools shared with CLI `--json`), `skills install --for codex|claude|workbuddy|deepseek|all [--project] [--dry-run]`, `agent-setup`, non-interactive CLI, `scripts/verify-harness.sh <harness>` (doctor→init toy→run mock→read report), `docs/HARNESSES.md`, tests + per-harness evidence | R-02, R-03, R-04 | mcp module, installer, verify-harness.sh, HARNESSES.md, tests, evidence |
 | R-14 | engineering | Cloud assistance (FR-26…FR-28): `models.providers[]`, `providers check|list`, `synthesize` stage (teacher generate/rewrite/label, validators, budget guard, dry-run/sample), `judge.kind: llm` (contract, retry, cache, token/cost, mock), `eval.target: openai_proxy` (`target_kind=cloud`), error envelope auth/timeout/rate_limit, `docs/CLOUD.md`, `providers/` examples, tests + smoke evidence | R-02, R-03 | providers module, synthesize stage, LLM judge, CLI/MCP tools, tests, CLOUD.md, evidence |
 
@@ -35,5 +34,4 @@ required for the first release candidate.
 | M5 Acceptance & release prep | R-11, R-12 | 1–2 person-days + trial window |
 
 Calendar estimate to first release candidate: ~9–11 working days with parallel tracks.
-Public release (switch to public, publish npm/PyPI/GHCR, sync the published skill) happens only
-after approval and the release checklist.
+Public release (npm/PyPI/GHCR publish, sync the published skill) follows the release checklist in docs/RELEASE.md.

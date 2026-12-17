@@ -2,9 +2,9 @@
 
 One image serves the built web app and the Python API from the same origin. The
 local build is `distill-studio:dev`. The publish workflow pushes
-`ghcr.io/sparklumina/distill-studio:<version>` once the repository is public and
-the workflow is started with `publish: true`; until the first published image,
-use the local build.
+`ghcr.io/sparklumina/distill-studio:<version>` when the workflow is started with
+`publish: true`; until the first image is published to GHCR, use the local
+build.
 
 ## Build and run locally
 
@@ -55,9 +55,8 @@ docker run -p 8427:8427 \
   ghcr.io/sparklumina/distill-studio:<version>
 ```
 
-The publish workflow pushes that tag once the repository is public and
-`publish: true` is passed; before the first published image, use the local build
-above. Create and chown `./work` and `./config` as in the local steps (uid
+The publish workflow pushes that tag when `publish: true` is passed; before the
+first image is published to GHCR, use the local build above. Create and chown `./work` and `./config` as in the local steps (uid
 10001) before starting it.
 
 ## Compose

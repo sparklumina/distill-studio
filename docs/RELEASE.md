@@ -2,12 +2,12 @@
 
 Distill Studio releases the npm packages, the Python distributions and the
 optional container image from one version number. This document describes the
-local rehearsal, the version flow, the guarded publish workflows and what must
-be in place before the first public release.
+local rehearsal, the version flow, the guarded publish workflows and the
+remaining maintainer steps for publishing to the registries.
 
-Until the public switch the repository is private and every publish workflow is
-restricted to a dry run. No release step in this repository publishes anything
-on its own.
+The repository is public; the publish workflows still upload only when started
+with `publish: true`. No release step in this repository publishes anything on
+its own.
 
 ## Version discipline
 
@@ -81,10 +81,9 @@ assumed. `--json` prints one object with `ok`, `version`, `units` and `changed`.
    npm tarballs and wheels, writes the release notes from `CHANGELOG.md` and
    attaches the artifacts to the GitHub Release.
 
-5. **Publish (public only).** Once the repository is public, a maintainer starts
-   `publish-npm.yml`, `publish-pypi.yml` or `docker-publish.yml` with
-   `publish: true`. Each workflow refuses to upload while the repository is
-   private and falls back to building and packing only.
+5. **Publish.** A maintainer starts `publish-npm.yml`, `publish-pypi.yml` or
+   `docker-publish.yml` with `publish: true`. Each workflow refuses to upload
+   while the repository is private and falls back to building and packing only.
 
 ## What the workflows guard
 
@@ -110,17 +109,19 @@ The container workflow only tags the exact version for `0.x`; a
 absence of `docker/Dockerfile` as a notice and succeeds, so a base branch
 without the container package is not red.
 
-## Before the first public release
+## Public release setup (remaining maintainer steps)
 
-Everything below is account and organisation setup performed by a maintainer; no
-credential or account detail is stored in this repository. The facts were
-checked against the npm, PyPI and GitHub documentation in December 2026.
+The repository is public, the clean-history snapshot is published and the
+GitHub Release v0.1.0 carries the five offline install packages (three npm
+tarballs and two Python wheels). The npm registry, PyPI and the GHCR image are
+not published yet. Everything below is account and organisation setup performed
+by a maintainer; no credential or account detail is stored in this repository.
+The facts were checked against the npm, PyPI and GitHub documentation in
+December 2026.
 
-1. **Repository visibility.** The public switch goes through a clean-history
-   snapshot (a fresh public repository or a replaced history) that a maintainer
-   performs once the acceptance report is signed off. Workflows read
-   `github.event.repository.visibility` at run time, so they stay in dry-run
-   mode until that switch.
+1. **Repository visibility.** The repository is public. Workflows read
+   `github.event.repository.visibility` at run time, so a private fork or a
+   reverted visibility stays in dry-run mode.
 
 2. **npm account, scope and trusted publishing.**
 
@@ -184,9 +185,9 @@ checked against the npm, PyPI and GitHub documentation in December 2026.
    neutral author, the acceptance items are re-verified on a clean machine, and
    the licence is checked.
 
-7. **Agent skill sync.** After the public switch, publish the skill through the
-   release channels and point the harness install templates at the public npm
-   and PyPI names.
+7. **Agent skill sync.** Once the packages are published on npm and PyPI,
+   publish the skill through the release channels and point the harness install
+   templates at the public npm and PyPI names.
 
 ## Rollback and failure handling
 
@@ -204,15 +205,15 @@ checked against the npm, PyPI and GitHub documentation in December 2026.
 
 ## Troubleshooting
 
-| Symptom                               | Cause and fix                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Symptom                               | Cause and fix                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm ERR! code ENEEDAUTH`             | The run was not on a public repository or trusted publishing is not configured; check the guard notice and the npm Trusted Publisher settings. A brand-new package name needs its first version to exist before OIDC works — publish it by hand once or configure it with `npm trust github ... --allow-publish` — and a trusted-publishing configuration that does not complete its first publish within 2 days expires. |
-| `OIDC` / `id-token` permission error  | The job must keep `permissions: id-token: write`; verify the environment name matches the PyPI configuration.                                                                                                                                                                                                                                                                                       |
-| `docker info` hangs in the rehearsal  | The daemon is not running; the step is reported as skipped. Start Docker or pass `--skip-docker`.                                                                                                                                                                                                                                                                                                   |
-| Rehearsal fails at `wheels`           | `invalid command 'bdist_wheel'` or a setuptools error means the default `python3` has an old setuptools or no `build`/`wheel`; a plain venv does not include them either. Install `build`, `wheel` and `setuptools>=68` into that interpreter, or create a venv with them and pass `--venv <venv>/bin/python` or set `DISTILL_RELEASE_PYTHON`. The report's `notes` list the build modes attempted. |
-| Rehearsal fails at `venv-install`     | The wheel import did not match the release version or resolved to the source tree; inspect `logs/import-probe.log` and `logs/venv.log`.                                                                                                                                                                                                                                                             |
-| `sync-versions check` exits 1         | Print the JSON report to see which unit drifted, then run `sync --version <x.y.z>`.                                                                                                                                                                                                                                                                                                                 |
-| Changesets exits with "no changesets" | Nothing to version; the release branch has no pending changesets. Add one or skip the version PR.                                                                                                                                                                                                                                                                                                   |
+| `OIDC` / `id-token` permission error  | The job must keep `permissions: id-token: write`; verify the environment name matches the PyPI configuration.                                                                                                                                                                                                                                                                                                             |
+| `docker info` hangs in the rehearsal  | The daemon is not running; the step is reported as skipped. Start Docker or pass `--skip-docker`.                                                                                                                                                                                                                                                                                                                         |
+| Rehearsal fails at `wheels`           | `invalid command 'bdist_wheel'` or a setuptools error means the default `python3` has an old setuptools or no `build`/`wheel`; a plain venv does not include them either. Install `build`, `wheel` and `setuptools>=68` into that interpreter, or create a venv with them and pass `--venv <venv>/bin/python` or set `DISTILL_RELEASE_PYTHON`. The report's `notes` list the build modes attempted.                       |
+| Rehearsal fails at `venv-install`     | The wheel import did not match the release version or resolved to the source tree; inspect `logs/import-probe.log` and `logs/venv.log`.                                                                                                                                                                                                                                                                                   |
+| `sync-versions check` exits 1         | Print the JSON report to see which unit drifted, then run `sync --version <x.y.z>`.                                                                                                                                                                                                                                                                                                                                       |
+| Changesets exits with "no changesets" | Nothing to version; the release branch has no pending changesets. Add one or skip the version PR.                                                                                                                                                                                                                                                                                                                         |
 
 ## Local script reference
 

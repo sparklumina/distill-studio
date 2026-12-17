@@ -4,10 +4,9 @@ name: Publish npm
 # the repository cannot publish while it is private or while the caller has not
 # explicitly asked for a real publish. The default is a dry run: pack only.
 #
-# Before the first real publish the owner must:
-#   - make the repository public,
-#   - create or join the npm organisation that owns the `@sparklumina` scope,
-#   - configure npm trusted publishing (OIDC) for each package, pointing at this
+# The repository is public. Before the first real publish a maintainer:
+#   - sets up the npm account and scope (see docs/RELEASE.md),
+#   - configures npm trusted publishing (OIDC) for each package, pointing at this
 #     workflow file; no long-lived npm token is stored in the repository.
 
 on:

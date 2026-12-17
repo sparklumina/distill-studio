@@ -81,8 +81,9 @@ docker run -p 8427:8427 \
   ghcr.io/sparklumina/distill-studio:<version>
 ```
 
-The publish workflow pushes that image to GHCR once the repository is public;
-until the first published image, build it locally from this repository. The
+The publish workflow pushes that image to GHCR when `publish: true` is passed;
+until the first image is published to GHCR, build it locally from this
+repository. The
 container runs as uid 10001, never root; `chown` the two bind mounts or add a
 compose `user:` override. `/work` is the `paths.work_root` and `/config` holds
 `distill.yaml` plus its domain pack. Compose is available at

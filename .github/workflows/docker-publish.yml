@@ -5,11 +5,10 @@ name: Docker publish
 # publish=true. On a base branch that has no docker/Dockerfile yet the job
 # reports the absence and exits successfully so the branch is not red.
 #
-# Before the first real push the owner must:
-#   - make the repository public,
-#   - allow the package to be written by Actions (`packages: write` is granted
+# The repository is public. Before the first real push a maintainer:
+#   - allows the package to be written by Actions (`packages: write` is granted
 #     below; the `ghcr.io` package inherits repository permissions),
-#   - have a `docker/Dockerfile` in the tree.
+#   - ensures a `docker/Dockerfile` is in the tree.
 
 on:
   workflow_dispatch:

@@ -5,9 +5,8 @@ name: Publish PyPI
 # happens when the repository is public and the caller asks for it explicitly;
 # otherwise the job builds the distributions and stops.
 #
-# Before the first real publish the owner must:
-#   - make the repository public,
-#   - create the `pypi` environment in Settings > Environments (optionally with
+# The repository is public. Before the first real publish a maintainer:
+#   - creates the `pypi` environment in Settings > Environments (optionally with
 #     required reviewers),
 #   - register a Trusted Publisher on PyPI for both project names
 #     (`distill-studio-server` and `distill-studio-pipeline`) pointing at this

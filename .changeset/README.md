@@ -44,5 +44,4 @@ bash scripts/release-rehearsal.sh
 ```
 
 `npx changeset status` lists the pending changesets. `.changeset/config.json`
-keeps `access: "restricted"` until the repository is public; switch it to
-`"public"` as part of the public-release checklist, not before.
+sets `access: "public"`, matching the public repository.

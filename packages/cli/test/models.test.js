@@ -161,7 +161,7 @@ test('models without a subcommand is a usage error', () => {
   assert.equal(result.json.error.code, 'usage_error');
 });
 
-test('models pull is not implemented in this milestone', () => {
+test('models pull is not implemented', () => {
   const result = cli(['models', 'pull', 'qwen3.5-0.8b', '--json'], { env: {} });
 
   assert.equal(result.code, 2);
