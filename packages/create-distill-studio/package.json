@@ -1,0 +1,31 @@
+{
+  "name": "create-distill-studio",
+  "version": "0.1.0",
+  "description": "Scaffold a self-contained Distill Studio project from a bundled template.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparklumina/distill-studio.git",
+    "directory": "packages/create-distill-studio"
+  },
+  "homepage": "https://github.com/sparklumina/distill-studio#readme",
+  "bugs": {
+    "url": "https://github.com/sparklumina/distill-studio/issues"
+  },
+  "type": "module",
+  "bin": {
+    "create-distill-studio": "./bin/create-distill-studio.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

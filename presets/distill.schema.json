@@ -1,0 +1,1178 @@
+{
+  "$comment": "Generated from packages/pipeline pydantic models; do not edit by hand.",
+  "$defs": {
+    "Data": {
+      "additionalProperties": false,
+      "description": "Dataset defaults.",
+      "properties": {
+        "format": {
+          "default": "jsonl",
+          "description": "Dataset serialization format.",
+          "title": "Format",
+          "type": "string"
+        },
+        "weight_profile": {
+          "default": "default",
+          "description": "Mixing weight profile used by the mix stage.",
+          "title": "Weight Profile",
+          "type": "string"
+        }
+      },
+      "title": "Data",
+      "type": "object"
+    },
+    "Eval": {
+      "additionalProperties": false,
+      "description": "Offline evaluation settings.",
+      "properties": {
+        "max_consecutive_errors": {
+          "default": 5,
+          "description": "Stop a cloud evaluation after this many consecutive provider errors; predictions collected so far are kept.",
+          "minimum": 1,
+          "title": "Max Consecutive Errors",
+          "type": "integer"
+        },
+        "params": {
+          "$ref": "#/$defs/EvalParams",
+          "description": "Generation parameters for evaluation."
+        },
+        "prompt_template_from": {
+          "default": "domain",
+          "description": "Where the evaluation prompt template comes from.",
+          "title": "Prompt Template From",
+          "type": "string"
+        },
+        "target": {
+          "default": "mock",
+          "description": "Evaluation target: mock, local, openai_proxy or line.",
+          "enum": [
+            "mock",
+            "local",
+            "openai_proxy",
+            "line"
+          ],
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "title": "Eval",
+      "type": "object"
+    },
+    "EvalParams": {
+      "additionalProperties": false,
+      "description": "Generation parameters used during evaluation.",
+      "properties": {
+        "max_tokens": {
+          "default": 256,
+          "description": "Maximum generated tokens.",
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "temperature": {
+          "default": 0.0,
+          "description": "Sampling temperature.",
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "title": "EvalParams",
+      "type": "object"
+    },
+    "Gate": {
+      "additionalProperties": false,
+      "description": "A numeric gate applied to a metric.",
+      "properties": {
+        "metric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Metric name; defaults to the gate key.",
+          "title": "Metric"
+        },
+        "op": {
+          "description": "Comparison operator.",
+          "enum": [
+            ">=",
+            "<=",
+            ">",
+            "<",
+            "==",
+            "!="
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "description": "Numeric threshold the metric is compared with.",
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "op",
+        "value"
+      ],
+      "title": "Gate",
+      "type": "object"
+    },
+    "Inference": {
+      "additionalProperties": false,
+      "description": "Inference gateway settings and model lines.",
+      "properties": {
+        "control_port": {
+          "default": 8443,
+          "description": "Supervisor control port.",
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Control Port",
+          "type": "integer"
+        },
+        "cors_origins": {
+          "description": "Allowed CORS origins for the gateway.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Cors Origins",
+          "type": "array"
+        },
+        "keys_path": {
+          "default": "./config/keys.json",
+          "description": "Path to the inference API keys file.",
+          "title": "Keys Path",
+          "type": "string"
+        },
+        "lines": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Line"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inference lines; defaults to one mock line for the project.",
+          "title": "Lines"
+        },
+        "port": {
+          "default": 8440,
+          "description": "Gateway listen port.",
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        }
+      },
+      "title": "Inference",
+      "type": "object"
+    },
+    "Judge": {
+      "additionalProperties": false,
+      "description": "Judge configuration for evaluation and gating.",
+      "properties": {
+        "kind": {
+          "default": "rule",
+          "description": "Judge implementation: rule-based or an LLM judge.",
+          "enum": [
+            "rule",
+            "llm"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 256,
+          "description": "Maximum tokens the LLM judge may generate per call.",
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "prompt_template": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Path to the LLM judge prompt template; required when kind is llm.",
+          "title": "Prompt Template"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Provider name (or 'mock') used when kind is llm.",
+          "title": "Provider"
+        },
+        "temperature": {
+          "default": 0.0,
+          "description": "Sampling temperature.",
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        }
+      },
+      "title": "Judge",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "description": "One inference model line exposed by the gateway.",
+      "properties": {
+        "api_key_env": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Environment variable name holding the upstream API key.",
+          "title": "Api Key Env"
+        },
+        "base_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Upstream base URL; required for openai_proxy lines.",
+          "title": "Base Url"
+        },
+        "ckpt_root": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Checkpoint root; required for vllm lines.",
+          "title": "Ckpt Root"
+        },
+        "defaults": {
+          "$ref": "#/$defs/LineDefaults",
+          "description": "Default generation parameters."
+        },
+        "gpu": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "GPU index used by vLLM.",
+          "title": "Gpu"
+        },
+        "mode": {
+          "description": "Serving mode: mock, vllm or openai_proxy.",
+          "enum": [
+            "mock",
+            "vllm",
+            "openai_proxy"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Upstream model id; required for openai_proxy lines.",
+          "title": "Model"
+        },
+        "model_name": {
+          "description": "Model name exposed to clients.",
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "name": {
+          "description": "Unique line name clients use to select the model.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "prompt_template": {
+          "default": "{query}",
+          "description": "Prompt template applied to incoming queries.",
+          "title": "Prompt Template",
+          "type": "string"
+        },
+        "timeout_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per-line upstream timeout in seconds (openai_proxy/vllm forwarding); overrides the gateway default.",
+          "title": "Timeout S"
+        },
+        "vllm_args": {
+          "additionalProperties": true,
+          "description": "Additional vLLM engine arguments.",
+          "title": "Vllm Args",
+          "type": "object"
+        },
+        "vllm_port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Port the vLLM worker listens on.",
+          "title": "Vllm Port"
+        }
+      },
+      "required": [
+        "name",
+        "mode",
+        "model_name"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "LineDefaults": {
+      "additionalProperties": false,
+      "description": "Default generation parameters for an inference line.",
+      "properties": {
+        "max_tokens": {
+          "default": 256,
+          "description": "Maximum generated tokens.",
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "system_prompt": {
+          "default": "",
+          "description": "System prompt prepended to requests.",
+          "title": "System Prompt",
+          "type": "string"
+        },
+        "temperature": {
+          "default": 0.0,
+          "description": "Sampling temperature.",
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "top_p": {
+          "default": 1.0,
+          "description": "Nucleus sampling probability.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Top P",
+          "type": "number"
+        }
+      },
+      "title": "LineDefaults",
+      "type": "object"
+    },
+    "Models": {
+      "additionalProperties": false,
+      "description": "Cloud provider list plus teacher and judge selection.",
+      "properties": {
+        "judge": {
+          "$ref": "#/$defs/Judge",
+          "description": "Judge configuration."
+        },
+        "providers": {
+          "description": "Named OpenAI-compatible endpoints.",
+          "items": {
+            "$ref": "#/$defs/Provider"
+          },
+          "title": "Providers",
+          "type": "array"
+        },
+        "teacher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TeacherInline"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Named provider, inline endpoint, or 'mock' used for teacher calls.",
+          "title": "Teacher"
+        }
+      },
+      "title": "Models",
+      "type": "object"
+    },
+    "Paths": {
+      "additionalProperties": false,
+      "description": "Filesystem locations used by the project.",
+      "properties": {
+        "domain_pack": {
+          "default": "./domain",
+          "description": "Directory holding the domain pack (tasks, prompts, judge rules).",
+          "title": "Domain Pack",
+          "type": "string"
+        },
+        "models_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Directory holding model weights. Defaults to <work_root>/models when omitted.",
+          "title": "Models Dir"
+        },
+        "work_root": {
+          "description": "Project work directory (relative paths resolve against the directory containing distill.yaml; absolute paths are allowed).",
+          "title": "Work Root",
+          "type": "string"
+        }
+      },
+      "required": [
+        "work_root"
+      ],
+      "title": "Paths",
+      "type": "object"
+    },
+    "Pricing": {
+      "additionalProperties": false,
+      "description": "Optional per-1k-token prices used to estimate provider cost.",
+      "properties": {
+        "completion_per_1k": {
+          "default": 0.0,
+          "description": "Price per 1k completion tokens.",
+          "minimum": 0,
+          "title": "Completion Per 1K",
+          "type": "number"
+        },
+        "prompt_per_1k": {
+          "default": 0.0,
+          "description": "Price per 1k prompt tokens.",
+          "minimum": 0,
+          "title": "Prompt Per 1K",
+          "type": "number"
+        }
+      },
+      "title": "Pricing",
+      "type": "object"
+    },
+    "Provider": {
+      "additionalProperties": false,
+      "description": "A user-owned OpenAI-compatible endpoint used as teacher, judge or eval target.",
+      "properties": {
+        "api_key_env": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the environment variable holding the API key (never the key itself).",
+          "title": "Api Key Env"
+        },
+        "base_url": {
+          "description": "OpenAI-compatible base URL. Use ${ENV} placeholders, never literal secrets.",
+          "minLength": 1,
+          "title": "Base Url",
+          "type": "string"
+        },
+        "concurrency": {
+          "default": 4,
+          "description": "Maximum concurrent requests.",
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "model": {
+          "description": "Model identifier sent to the endpoint.",
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "name": {
+          "description": "Unique provider name referenced elsewhere.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "pricing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pricing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional token prices; when omitted cost_estimate is null."
+        },
+        "roles": {
+          "description": "Roles this provider may serve: teacher, judge or eval_target (at least one).",
+          "items": {
+            "enum": [
+              "teacher",
+              "judge",
+              "eval_target"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Roles",
+          "type": "array"
+        },
+        "timeout_s": {
+          "default": 120.0,
+          "description": "Per-request timeout in seconds.",
+          "exclusiveMinimum": 0,
+          "title": "Timeout S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "base_url",
+        "model",
+        "roles"
+      ],
+      "title": "Provider",
+      "type": "object"
+    },
+    "Service": {
+      "additionalProperties": false,
+      "description": "Studio server settings.",
+      "properties": {
+        "host": {
+          "default": "127.0.0.1",
+          "description": "Studio bind host.",
+          "title": "Host",
+          "type": "string"
+        },
+        "port": {
+          "default": 8427,
+          "description": "Studio listen port.",
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "static_dir": {
+          "default": "web/dist",
+          "description": "Directory holding the built web app.",
+          "title": "Static Dir",
+          "type": "string"
+        }
+      },
+      "title": "Service",
+      "type": "object"
+    },
+    "Stage": {
+      "additionalProperties": false,
+      "description": "One ordered pipeline stage.",
+      "properties": {
+        "adapter": {
+          "anyOf": [
+            {
+              "enum": [
+                "mock",
+                "sft",
+                "command"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Adapter name; required for an adapter train stage.",
+          "title": "Adapter"
+        },
+        "gates": {
+          "description": "Gate names evaluated by this stage.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Gates",
+          "type": "array"
+        },
+        "id": {
+          "description": "Stage identifier; stages must follow the canonical order.",
+          "enum": [
+            "ingest",
+            "synthesize",
+            "render",
+            "mix",
+            "train",
+            "eval",
+            "gate",
+            "report"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "judge": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Judge selector for this stage.",
+          "title": "Judge"
+        },
+        "kind": {
+          "default": "builtin",
+          "description": "Whether the stage is built in or supplied by an adapter.",
+          "enum": [
+            "builtin",
+            "adapter"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "description": "Stage-specific parameters passed to the stage.",
+          "title": "Params",
+          "type": "object"
+        },
+        "profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Named profile for this stage.",
+          "title": "Profile"
+        },
+        "teacher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Provider name (or 'mock') used by this stage.",
+          "title": "Teacher"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Stage",
+      "type": "object"
+    },
+    "Synthesize": {
+      "additionalProperties": false,
+      "description": "Teacher-driven data augmentation settings.",
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/SynthesizeBudget",
+          "description": "Budget guard for teacher calls."
+        },
+        "enabled": {
+          "default": false,
+          "description": "Turn synthesize on for runs.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "modes": {
+          "description": "Synthesis modes: variant, generate or label.",
+          "items": {
+            "enum": [
+              "variant",
+              "generate",
+              "label"
+            ],
+            "type": "string"
+          },
+          "title": "Modes",
+          "type": "array"
+        },
+        "out_mode": {
+          "const": "candidates",
+          "default": "candidates",
+          "description": "Output mode; candidates are validated downstream.",
+          "title": "Out Mode",
+          "type": "string"
+        },
+        "per_task": {
+          "default": 2,
+          "description": "Candidates generated per task.",
+          "minimum": 1,
+          "title": "Per Task",
+          "type": "integer"
+        },
+        "rounds": {
+          "default": 1,
+          "description": "Number of synthesis rounds.",
+          "minimum": 1,
+          "title": "Rounds",
+          "type": "integer"
+        },
+        "sample": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only use the first N tasks; null means all tasks.",
+          "title": "Sample"
+        },
+        "tasks_source": {
+          "default": "domain",
+          "description": "Where the task table comes from.",
+          "title": "Tasks Source",
+          "type": "string"
+        },
+        "teacher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Provider name (or 'mock') used for synthesis.",
+          "title": "Teacher"
+        },
+        "validators": {
+          "description": "Validators applied to candidate samples, in order. Built-in names are schema, dedupe, leak_check and no_new_facts; a plugin name resolves to validators/<name>.py in the domain pack or the distill_studio.validator entry point.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Validators",
+          "type": "array"
+        }
+      },
+      "title": "Synthesize",
+      "type": "object"
+    },
+    "SynthesizeBudget": {
+      "additionalProperties": false,
+      "description": "Hard budget guard for teacher-driven synthesis.",
+      "properties": {
+        "concurrency": {
+          "default": 4,
+          "description": "Maximum concurrent teacher calls.",
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "max_calls": {
+          "default": 200,
+          "description": "Maximum teacher calls per run.",
+          "minimum": 1,
+          "title": "Max Calls",
+          "type": "integer"
+        },
+        "max_tokens": {
+          "default": 500000,
+          "description": "Maximum generated tokens per run.",
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "SynthesizeBudget",
+      "type": "object"
+    },
+    "TeacherInline": {
+      "additionalProperties": false,
+      "description": "Inline teacher endpoint definition used when no named provider is shared.",
+      "properties": {
+        "api_key_env": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Environment variable name holding the API key.",
+          "title": "Api Key Env"
+        },
+        "base_url": {
+          "description": "OpenAI-compatible base URL.",
+          "minLength": 1,
+          "title": "Base Url",
+          "type": "string"
+        },
+        "model": {
+          "description": "Model identifier sent to the endpoint.",
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "base_url",
+        "model"
+      ],
+      "title": "TeacherInline",
+      "type": "object"
+    },
+    "Training": {
+      "additionalProperties": false,
+      "description": "Training adapter selection and recipe overrides.",
+      "properties": {
+        "adapter": {
+          "description": "Training adapter: mock, supervised fine-tuning or a custom command.",
+          "enum": [
+            "mock",
+            "sft",
+            "command"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "base_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Base model path or id; defaults to models_dir/<preset>.",
+          "title": "Base Model"
+        },
+        "command": {
+          "description": "Command argv; required when adapter is command.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Command",
+          "type": "array"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Extra environment variables passed to the adapter.",
+          "title": "Env",
+          "type": "object"
+        },
+        "params": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TrainingParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Recipe overrides applied on top of the preset."
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Model preset id whose default recipe is used.",
+          "title": "Preset"
+        }
+      },
+      "required": [
+        "adapter"
+      ],
+      "title": "Training",
+      "type": "object"
+    },
+    "TrainingParams": {
+      "additionalProperties": false,
+      "description": "Training recipe overrides; unset values fall back to the preset recipe.",
+      "properties": {
+        "epochs": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Number of epochs.",
+          "title": "Epochs"
+        },
+        "full_length_mode": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Train on full-length packed sequences.",
+          "title": "Full Length Mode"
+        },
+        "global_batch": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Global batch size.",
+          "title": "Global Batch"
+        },
+        "lr": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Peak learning rate.",
+          "title": "Lr"
+        },
+        "max_len": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum sequence length.",
+          "title": "Max Len"
+        },
+        "micro_batch": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per-device micro batch size.",
+          "title": "Micro Batch"
+        },
+        "min_lr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum learning rate.",
+          "title": "Min Lr"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Random seed.",
+          "title": "Seed"
+        },
+        "warmup_steps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Warmup steps.",
+          "title": "Warmup Steps"
+        }
+      },
+      "title": "TrainingParams",
+      "type": "object"
+    }
+  },
+  "$id": "https://distill-studio.local/schema/distill.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Root of ``distill.yaml`` version 1.",
+  "properties": {
+    "data": {
+      "$ref": "#/$defs/Data",
+      "description": "Dataset defaults."
+    },
+    "eval": {
+      "$ref": "#/$defs/Eval",
+      "description": "Offline evaluation settings."
+    },
+    "gates": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Gate"
+      },
+      "description": "Named numeric gates referenced by the gate stage.",
+      "title": "Gates",
+      "type": "object"
+    },
+    "inference": {
+      "$ref": "#/$defs/Inference",
+      "description": "Inference gateway settings and model lines."
+    },
+    "models": {
+      "$ref": "#/$defs/Models",
+      "description": "Cloud providers, teacher and judge settings."
+    },
+    "paths": {
+      "$ref": "#/$defs/Paths",
+      "description": "Filesystem locations used by the project."
+    },
+    "project": {
+      "description": "Project name; used for run metadata and default model name.",
+      "title": "Project",
+      "type": "string"
+    },
+    "service": {
+      "$ref": "#/$defs/Service",
+      "description": "Studio server settings."
+    },
+    "stages": {
+      "description": "Ordered pipeline stages; a subsequence of the canonical order.",
+      "items": {
+        "$ref": "#/$defs/Stage"
+      },
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "synthesize": {
+      "$ref": "#/$defs/Synthesize",
+      "description": "Teacher-driven data augmentation settings."
+    },
+    "training": {
+      "$ref": "#/$defs/Training",
+      "description": "Training adapter selection and recipe overrides."
+    },
+    "version": {
+      "const": 1,
+      "description": "Configuration schema version; must be 1.",
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "project",
+    "version",
+    "paths",
+    "stages",
+    "training"
+  ],
+  "title": "Distill Studio distill.yaml v1",
+  "type": "object"
+}

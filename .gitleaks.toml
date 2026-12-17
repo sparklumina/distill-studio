@@ -1,0 +1,6 @@
+title = "Distill Studio secret scanning"
+
+# Extend the stock gitleaks rules. Do not allowlist repository content: if a
+# finding is a false positive caused by encoded constants, change the encoding.
+[extend]
+useDefault = true

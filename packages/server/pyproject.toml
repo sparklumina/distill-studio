@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distill-studio-server"
+version = "0.1.0"
+description = "Distill Studio server: local Studio API, lineage read model, engine bridge, inference gateway and vLLM supervisor."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "sparklumina" }]
+keywords = ["distillation", "training", "llm", "local-first"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "PyYAML>=6",
+    "distill-studio-pipeline>=0.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+distill-studio-gateway = "distill_studio_server.inference.__main__:main"
+distill-studio-server = "distill_studio_server.cli:main"
+
+[project.urls]
+Repository = "https://github.com/sparklumina/distill-studio"
+Homepage = "https://github.com/sparklumina/distill-studio#readme"
+Issues = "https://github.com/sparklumina/distill-studio/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

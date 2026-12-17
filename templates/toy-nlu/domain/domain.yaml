@@ -1,0 +1,92 @@
+id: toy-nlu
+name: Toy intent classification (toy-nlu)
+description: Twelve neutral intents with slot annotations, fully synthetic data.
+prompt_template: |-
+  Classify the request into one intent and extract its slots.
+  Respond with a JSON object {"intent": "...", "slots": {...}}.
+  Request: {text}
+judge: toy_nlu
+eval_suite: toy-nlu-heldout
+splits:
+  train: train
+  heldout: heldout
+intents:
+  alarm_set:
+    description: Set a wake-up or clock alarm at a specific time.
+    slots:
+      - name: time
+        description: Target clock time.
+  timer_start:
+    description: Start a countdown timer for a duration.
+    slots:
+      - name: duration
+        description: Countdown length such as 5m or 45s.
+  music_play:
+    description: Play music, a playlist or ambient audio.
+    slots:
+      - name: target
+        description: Track, artist or playlist to play.
+  weather_query:
+    description: Ask about current weather or a forecast.
+    slots:
+      - name: location
+        description: City or place the question is about.
+  translate:
+    description: Translate a phrase into another language.
+    slots:
+      - name: target
+        description: Target language.
+      - name: query
+        description: Text to translate.
+  chitchat:
+    description: Casual conversation with no action attached.
+    slots: []
+  unsupported:
+    description: A request outside the supported action set.
+    slots: []
+  calendar_add:
+    description: Add an event to the calendar.
+    slots:
+      - name: time
+        description: When the event happens.
+      - name: target
+        description: Event title or subject.
+  reminder_add:
+    description: Create a reminder for a task.
+    slots:
+      - name: time
+        description: When to remind.
+      - name: query
+        description: What to be reminded about.
+  navigation_query:
+    description: Ask for directions or a route.
+    slots:
+      - name: location
+        description: Destination.
+  call_contact:
+    description: Place a phone call to a contact.
+    slots:
+      - name: target
+        description: Person or service to call.
+  unit_convert:
+    description: Convert a value between units.
+    slots:
+      - name: value
+        description: Numeric amount to convert.
+      - name: target
+        description: Target unit.
+schema:
+  required: [text, intent, slots]
+  fields:
+    text:
+      type: string
+      required: true
+      description: The user's request.
+    intent:
+      type: string
+      required: true
+      description: One of the twelve intents.
+    slots:
+      type: object
+      required: true
+      description: Slot name to value; empty for intents without slots.

@@ -1,0 +1,12 @@
+# A generic OpenAI-compatible endpoint used as teacher and judge.
+# Paste this object into `models.providers:` in distill.yaml.
+name: cloud_teacher
+base_url: ${TEACHER_BASE_URL}
+api_key_env: TEACHER_API_KEY
+model: ${TEACHER_MODEL}
+timeout_s: 60
+concurrency: 4
+roles: [teacher, judge]
+pricing:
+  prompt_per_1k: 0.0
+  completion_per_1k: 0.0

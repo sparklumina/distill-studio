@@ -1,0 +1,15 @@
+{"intent": "answer", "slots": {"reply": "Open the timer and choose the duration you need."}, "text": "How do I start a countdown timer?"}
+{"intent": "answer", "slots": {"reply": "A transcript is the written record of a conversation."}, "text": "Can you explain what a transcript is?"}
+{"intent": "answer", "slots": {"reply": "Check the request fields and try the lookup again."}, "text": "What should I do after a failed lookup?"}
+{"intent": "answer", "slots": {"reply": "Ask one clear question at a time and keep replies brief."}, "text": "How do I keep a conversation short?"}
+{"intent": "answer", "slots": {"reply": "Write one short note per topic and add a date."}, "text": "What is a good way to store notes?"}
+{"intent": "tool_call", "slots": {"argument": "Rivertown", "tool": "lookup_weather"}, "text": "What is the weather in Rivertown?"}
+{"intent": "tool_call", "slots": {"argument": "Rivertown", "tool": "lookup_weather"}, "text": "Look up the forecast for Rivertown."}
+{"intent": "tool_call", "slots": {"argument": "12 kilometers to miles", "tool": "convert_units"}, "text": "Convert 12 kilometers to miles."}
+{"intent": "tool_call", "slots": {"argument": "leave policy", "tool": "search_handbook"}, "text": "Search the handbook for the leave policy."}
+{"intent": "tool_call", "slots": {"argument": "north branch", "tool": "lookup_hours"}, "text": "Find the opening hours for the north branch."}
+{"intent": "unsupported", "slots": {}, "text": "Book a table for eight at a restaurant tonight."}
+{"intent": "unsupported", "slots": {}, "text": "Write a poem about the ocean in two lines."}
+{"intent": "unsupported", "slots": {}, "text": "Translate this paragraph into three languages."}
+{"intent": "unsupported", "slots": {}, "text": "Summarize the meeting notes I did not provide."}
+{"intent": "unsupported", "slots": {}, "text": "Send a message to everyone in the company."}

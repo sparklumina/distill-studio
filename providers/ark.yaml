@@ -1,0 +1,9 @@
+# A hosted endpoint used as the cloud evaluation target.
+# Set ARK_BASE_URL, ARK_API_KEY and ARK_MODEL in the environment.
+name: ark_eval
+base_url: ${ARK_BASE_URL}
+api_key_env: ARK_API_KEY
+model: ${ARK_MODEL}
+timeout_s: 60
+concurrency: 2
+roles: [eval_target]

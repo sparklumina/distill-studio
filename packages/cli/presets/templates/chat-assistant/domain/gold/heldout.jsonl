@@ -1,0 +1,9 @@
+{"intent": "answer", "slots": {"reply": "Pick the timer view and set the minutes you want."}, "text": "What is the best way to start a countdown?"}
+{"intent": "answer", "slots": {"reply": "It is a text version of what was said aloud."}, "text": "What does the word transcript mean here?"}
+{"intent": "answer", "slots": {"reply": "Look at the fields, fix the empty one and retry."}, "text": "How should I recover from a lookup error?"}
+{"intent": "tool_call", "slots": {"argument": "Rivertown", "tool": "lookup_weather"}, "text": "Tell me the forecast for Rivertown this week."}
+{"intent": "tool_call", "slots": {"argument": "5 miles to kilometers", "tool": "convert_units"}, "text": "How many kilometers are in 5 miles?"}
+{"intent": "tool_call", "slots": {"argument": "south branch", "tool": "lookup_hours"}, "text": "When does the south branch open?"}
+{"intent": "unsupported", "slots": {}, "text": "Order a cake for the office party this evening."}
+{"intent": "unsupported", "slots": {}, "text": "Compose a short song about the mountains."}
+{"intent": "unsupported", "slots": {}, "text": "Rewrite this sentence in four different styles."}

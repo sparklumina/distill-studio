@@ -1,0 +1,161 @@
+# Quickstart — first run in 5–10 minutes
+
+For a new user who wants a working distillation report before reading anything
+else. Every command below runs offline with the built-in mock adapter and mock
+eval target; no GPU, weights or API keys are needed.
+
+**This page is the five-minute mock version.** When you want real training on
+your own hardware — Apple silicon, Linux with an NVIDIA GPU, serving the result
+behind the gateway and evaluating it — follow `docs/TRAINING.md` instead; it
+starts from the same install and adds the training extra, the weights and the
+model download.
+
+There are two ways in: scaffold a project from the npm package, or work inside a
+repository checkout. Pick one.
+
+## 1. Create a project
+
+### Path A — from npm (recommended)
+
+```sh
+npm create distill-studio@latest my-studio -- --template toy-nlu
+cd my-studio
+```
+
+`npm create distill-studio` resolves to the `create-distill-studio` package. It
+copies a self-contained project — `distill.yaml`, a `domain/` pack, a README and
+`.gitignore` — and installs nothing. The other templates are
+`structured-extract`, `chat-assistant` and `minimal`; pass
+`--template <id>`. Exit code 0 prints `Created 12 file(s)` for `toy-nlu`.
+
+### Path B — from a repository checkout
+
+```sh
+git clone https://github.com/sparklumina/distill-studio.git
+cd distill-studio
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e ./packages/server -e ./packages/pipeline
+node packages/cli/bin/distill-studio.js init my-studio --template toy-nlu
+cd my-studio
+```
+
+Use `distill-studio` in place of `node packages/cli/bin/distill-studio.js` if
+you installed the CLI globally.
+
+## 2. Install the Python engine and the CLI
+
+The Python engine ships as two packages and the CLI and Studio UI are separate
+npm packages:
+
+```sh
+pip install distill-studio-server distill-studio-pipeline
+npm install -g distill-studio @sparklumina/distill-studio
+# or run the CLI with npx and install the UI in the project:
+#   npm install @sparklumina/distill-studio
+```
+
+Installing both npm packages lets `distill-studio serve` find and host the Studio
+UI automatically, whether they are installed globally or under the project's
+`node_modules`. Without the web package, `serve` still starts the API and `/`
+returns a JSON hint that names the install command.
+
+Inside the repository checkout, `pip install -e ./packages/server -e
+./packages/pipeline` replaces the first line. If the engine is installed in a
+virtual environment, point the CLI at that interpreter:
+
+```sh
+export DISTILL_STUDIO_PYTHON="$PWD/.venv/bin/python"
+```
+
+Confirm the setup. Exit code 0 means every required item is `ok`; `gpu`,
+`model_weights` and `vllm` may be `warn` for this mock demo.
+
+```sh
+distill-studio doctor --json
+```
+
+## 3. Run the toy pipeline
+
+From the project directory:
+
+```sh
+distill-studio validate
+```
+
+Exit code 0 prints `Configuration is valid: <path>`. A configuration error exits
+2 and names the field to fix.
+
+```sh
+distill-studio data freeze --name toy-v1 --source template:toy-nlu
+```
+
+Exit code 0 freezes the bundled data as a content-addressed version. The JSON
+payload names the version, for example `v-935968af447639`, and a guard summary
+with 6 passing checks.
+
+```sh
+distill-studio run --adapter mock
+```
+
+Exit code 0 means the run finished and every gate passed. The toy NLU data
+scores 28 of 30 heldout samples, a pass rate of 0.9333, against the `pass_rate`
+gate (`>= 0.85`). Exit code 3 would mean the run finished but a gate failed.
+
+```sh
+distill-studio report
+```
+
+Exit code 0 rebuilds `work/reports/<run-id>/REPORT.md` and `report.json`. The
+Markdown report starts with the verdict, then numbers, the gate table and failed
+examples.
+
+All of the above accept `--json` and print one envelope:
+
+```json
+{
+  "ok": true,
+  "exit_code": 0,
+  "command": "run",
+  "stage": null,
+  "error": null,
+  "artifacts": ["reports/run-.../REPORT.md", "..."],
+  "next": ["..."],
+  "data": { "run_id": "run-...", "verdict": "pass" }
+}
+```
+
+## 4. Open the Studio (optional)
+
+```sh
+distill-studio serve
+```
+
+The Studio API and UI listen on <http://127.0.0.1:8427> by default
+(`service.host` / `service.port`). The command is a long-running foreground
+process, not a `--json` command. `distill-studio gateway` starts the
+OpenAI-compatible endpoint on `inference.port` (8440).
+
+`serve` hosts the UI automatically when it finds an installed
+`@sparklumina/distill-studio`, `service.static_dir` with an `index.html`, or a
+repository `packages/web/dist`. Use `--static-dir <dir>` or
+`DISTILL_STUDIO_STATIC_DIR` to point at a custom build. In a repository checkout,
+run `npm run build` once and the built app is found without editing the config.
+
+## Where to go next
+
+The mock run above proves the toolchain. Pick the next scenario from
+`docs/TRAINING.md`:
+
+| Scenario                             | What you do                                               | Where                                                                             |
+| ------------------------------------ | --------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 0. Prepare the machine               | install, `doctor`, first mock run                         | `docs/TRAINING.md#scenario-0--prepare-the-machine-and-see-the-whole-picture`      |
+| 1. Train on a Mac                    | real `sft` on Apple silicon (MPS), checkpoint and metrics | `docs/TRAINING.md#scenario-1--a-mac-without-an-nvidia-gpu-slow-but-real-training` |
+| 2. Train and serve on Linux + NVIDIA | CUDA SFT, vLLM line, gateway, evaluate the checkpoint     | `docs/TRAINING.md#scenario-2--linux-with-an-nvidia-gpu-train-serve-evaluate`      |
+| 3. Connect an agent                  | skill/AGENTS.md installer, MCP server, prompts            | `docs/TRAINING.md#scenario-3--connect-your-coding-agent`                          |
+
+- `docs/CONCEPTS.md` — how a run, a data version and a gate fit together.
+- `docs/CONFIG.md` — every `distill.yaml` key with its default.
+- `docs/API.md` — the Studio HTTP API and the CLI/MCP envelope.
+- `docs/HARNESSES.md` and `docs/MCP.md` — drive the same flow from an agent.
+- `docs/FAQ.md` — common setup failures and their fixes.

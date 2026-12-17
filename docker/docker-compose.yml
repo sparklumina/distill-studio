@@ -1,0 +1,18 @@
+name: distill-studio
+
+services:
+  distill-studio:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: distill-studio:dev
+    ports:
+      - '127.0.0.1:8427:8427'
+    environment:
+      DISTILL_STUDIO_CONFIG: /config/distill.yaml
+      DISTILL_STUDIO_HOST: 0.0.0.0
+      DISTILL_STUDIO_PORT: '8427'
+    volumes:
+      - ./work:/work
+      - ./config:/config
+    restart: unless-stopped

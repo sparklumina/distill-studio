@@ -1,0 +1,33 @@
+project: structured-extract
+version: 1
+paths:
+  work_root: ./work
+  domain_pack: ./domain
+  models_dir: ./work/models
+stages:
+  - { id: ingest, kind: builtin }
+  - { id: render, kind: builtin }
+  - { id: mix, kind: builtin }
+  - { id: train, kind: adapter, adapter: mock }
+  - { id: eval, kind: builtin, judge: rule }
+  - { id: gate, kind: builtin, gates: [pass_rate] }
+  - { id: report, kind: builtin }
+gates:
+  pass_rate: { metric: pass_rate, op: ">=", value: 0.85 }
+data:
+  format: jsonl
+training:
+  adapter: mock
+  preset: qwen3.5-0.8b
+  params: { epochs: 2, global_batch: 8, max_len: 128, seed: 11 }
+eval:
+  target: mock
+inference:
+  lines:
+    - name: default
+      mode: mock
+      model_name: structured-extract
+service:
+  host: 127.0.0.1
+  port: 8427
+  static_dir: web/dist

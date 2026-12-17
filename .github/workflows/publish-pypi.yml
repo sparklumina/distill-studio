@@ -1,0 +1,140 @@
+name: Publish PyPI
+
+# Publishes the Python distributions with PyPI Trusted Publishing (OIDC), which
+# needs no stored token. Guarded like the npm workflow: a real upload only
+# happens when the repository is public and the caller asks for it explicitly;
+# otherwise the job builds the distributions and stops.
+#
+# Before the first real publish the owner must:
+#   - make the repository public,
+#   - create the `pypi` environment in Settings > Environments (optionally with
+#     required reviewers),
+#   - register a Trusted Publisher on PyPI for both project names
+#     (`distill-studio-server` and `distill-studio-pipeline`) pointing at this
+#     workflow, this repository and the `pypi` environment.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Really upload (only honoured when the repository is public)'
+        required: false
+        default: false
+        type: boolean
+      tag:
+        description: 'Git tag to publish, for example v0.1.0 (defaults to the checked-out ref)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pypi-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.guard.outputs.publish }}
+    steps:
+      - name: Decide whether a real upload is allowed
+        id: guard
+        env:
+          VISIBILITY: ${{ github.event.repository.visibility }}
+          PUBLISH_INPUT: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [ "$VISIBILITY" = "public" ] && [ "$PUBLISH_INPUT" = "true" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not a public repository or publish is not true; building only."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install build tooling
+        run: python -m pip install --upgrade pip build
+
+      - name: Set up Node.js for the version check
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check version consistency
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TAG_INPUT" ]; then
+            case "$TAG_INPUT" in
+              v[0-9]*) EXPECTED="${TAG_INPUT#v}" ;;
+              *)
+                echo "::error::tag input must look like v<semver>; got '$TAG_INPUT'."
+                exit 1
+                ;;
+            esac
+            if ! node scripts/release/sync-versions.mjs check --expect "$EXPECTED" --json; then
+              echo "::error::Release units do not match tag $TAG_INPUT. Run 'node scripts/release/sync-versions.mjs sync --version $EXPECTED' and commit before publishing."
+              exit 1
+            fi
+          else
+            node scripts/release/sync-versions.mjs check --json
+          fi
+
+      - name: Build wheel and sdist
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for pyproject in packages/*/pyproject.toml; do
+            [ -f "$pyproject" ] || continue
+            python -m build --outdir dist "$(dirname "$pyproject")"
+          done
+          ls -l dist
+
+      - name: Upload the distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-dist-${{ github.run_id }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Explain the dry run
+        if: steps.guard.outputs.publish != 'true'
+        run: |
+          count=$(find dist -maxdepth 1 -type f | wc -l | tr -d ' ')
+          echo "::notice::Built $count distribution(s); nothing was uploaded."
+          echo "A real upload needs a public repository, publish=true and the pypi environment."
+
+  publish:
+    name: upload
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download the distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: python-dist-${{ github.run_id }}
+          path: dist/
+
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

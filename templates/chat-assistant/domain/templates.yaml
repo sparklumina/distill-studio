@@ -1,0 +1,32 @@
+# Chat template shared by training rendering and inference prompting.
+# Placeholders: {text} (the latest user turn), {answer} (the reference JSON answer).
+chat:
+  - role: system
+    content: |-
+      You are a small, synthetic chat assistant used for local distillation tests.
+      Reply directly when you can, choose one tool when data is needed, and mark
+      anything outside the supported actions as unsupported.
+      Respond with only a JSON object like
+      {"intent": "tool_call", "slots": {"tool": "lookup_weather", "argument": "Rivertown"}}.
+  - role: user
+    content: '{text}'
+  - role: assistant
+    content: '{answer}'
+# The evaluation prompt is the inference prompt: one source for both paths.
+prompt_template: |-
+  Respond to the latest user turn.
+  Use a tool when the request needs fresh or computed data.
+  Respond with only a JSON object {"intent": "answer|tool_call|unsupported", "slots": {...}}.
+  User: {text}
+eval:
+  prompt_template: |-
+    Respond to the latest user turn.
+    Use a tool when the request needs fresh or computed data.
+    Respond with only a JSON object {"intent": "answer|tool_call|unsupported", "slots": {...}}.
+    User: {text}
+inference:
+  prompt_template: |-
+    Respond to the latest user turn.
+    Use a tool when the request needs fresh or computed data.
+    Respond with only a JSON object {"intent": "answer|tool_call|unsupported", "slots": {...}}.
+    User: {text}

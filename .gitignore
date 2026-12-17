@@ -1,0 +1,36 @@
+node_modules/
+dist/
+dist-lib/
+__pycache__/
+*.pyc
+.venv/
+venv/
+work/
+*.sqlite
+.env
+.DS_Store
+keys.json
+
+# Node / build caches
+*.tsbuildinfo
+.npm/
+npm-debug.log*
+coverage/
+.vite/
+.turbo/
+
+# Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+*.whl
+.coverage
+.coverage.*
+htmlcov/
+
+# Editors / OS
+.idea/
+.vscode/
+Thumbs.db

@@ -1,0 +1,10 @@
+name: toy_nlu
+kind: rule
+description: Intent must match exactly and the slot map must match exactly.
+extract: first_json_object
+fields:
+  intent:
+    kind: exact
+  slots:
+    kind: slot_map
+pass_when: all_fields_match

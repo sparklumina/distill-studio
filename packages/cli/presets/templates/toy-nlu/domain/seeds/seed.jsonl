@@ -1,0 +1,60 @@
+{"intent": "alarm_set", "slots": {"time": "06:45"}, "text": "Set an alarm for 6:45 tomorrow"}
+{"intent": "alarm_set", "slots": {"time": "07:30"}, "text": "Wake me up at 7:30 am"}
+{"intent": "alarm_set", "slots": {"time": "08:00"}, "text": "定一个早上八点的闹钟"}
+{"intent": "alarm_set", "slots": {"time": "05:15"}, "text": "Please set my alarm to 5:15"}
+{"intent": "alarm_set", "slots": {"time": "06:30"}, "text": "提醒我明早六点半起床的闹钟"}
+{"intent": "timer_start", "slots": {"duration": "10m"}, "text": "Start a ten minute timer"}
+{"intent": "timer_start", "slots": {"duration": "3m"}, "text": "Count down for 3 minutes please"}
+{"intent": "timer_start", "slots": {"duration": "20m"}, "text": "帮我启动一个二十分钟的倒计时"}
+{"intent": "timer_start", "slots": {"duration": "45s"}, "text": "Set a timer for 45 seconds"}
+{"intent": "timer_start", "slots": {"duration": "5m"}, "text": "来一个五分钟计时"}
+{"intent": "music_play", "slots": {"target": "jazz piano"}, "text": "Play some jazz piano"}
+{"intent": "music_play", "slots": {"target": "evening playlist"}, "text": "Put on my evening playlist"}
+{"intent": "music_play", "slots": {"target": "轻音乐"}, "text": "播放周一的轻音乐歌单"}
+{"intent": "music_play", "slots": {"target": "acoustic guitar mix"}, "text": "Start the acoustic guitar mix"}
+{"intent": "music_play", "slots": {"target": "rain noise"}, "text": "我想听雨声白噪音"}
+{"intent": "weather_query", "slots": {"location": "Paris"}, "text": "What is the weather in Paris today"}
+{"intent": "weather_query", "slots": {"location": "Tokyo"}, "text": "Will it rain in Tokyo this afternoon"}
+{"intent": "weather_query", "slots": {"location": "Berlin"}, "text": "柏林明天天气怎么样"}
+{"intent": "weather_query", "slots": {"location": "Seattle"}, "text": "Show the forecast for Seattle this weekend"}
+{"intent": "weather_query", "slots": {"location": "Shanghai"}, "text": "上海今天会下雨吗"}
+{"intent": "translate", "slots": {"query": "good morning", "target": "Japanese"}, "text": "Translate good morning into Japanese"}
+{"intent": "translate", "slots": {"query": "thank you", "target": "French"}, "text": "How do you say thank you in French"}
+{"intent": "translate", "slots": {"query": "这段文字", "target": "German"}, "text": "把这段文字翻译成德语"}
+{"intent": "translate", "slots": {"query": "see you soon", "target": "Spanish"}, "text": "Translate see you soon to Spanish"}
+{"intent": "translate", "slots": {"query": "你好", "target": "Italian"}, "text": "请把你好翻译成意大利语"}
+{"intent": "chitchat", "slots": {}, "text": "How is your day going"}
+{"intent": "chitchat", "slots": {}, "text": "Tell me something fun"}
+{"intent": "chitchat", "slots": {}, "text": "今天过得开心吗"}
+{"intent": "chitchat", "slots": {}, "text": "What should we talk about next"}
+{"intent": "chitchat", "slots": {}, "text": "陪我随便聊聊天吧"}
+{"intent": "unsupported", "slots": {}, "text": "Book me a flight to Lisbon"}
+{"intent": "unsupported", "slots": {}, "text": "Close the garage door now"}
+{"intent": "unsupported", "slots": {}, "text": "帮我把客厅的灯关掉"}
+{"intent": "unsupported", "slots": {}, "text": "Order two large pizzas"}
+{"intent": "unsupported", "slots": {}, "text": "给我的邻居发一封纸质信件"}
+{"intent": "calendar_add", "slots": {"target": "dentist visit", "time": "Friday 15:00"}, "text": "Schedule a dentist visit on Friday at 3 pm"}
+{"intent": "calendar_add", "slots": {"target": "team sync", "time": "next Monday morning"}, "text": "Add a team sync next Monday morning"}
+{"intent": "calendar_add", "slots": {"target": "产品评审", "time": "Wednesday 14:00"}, "text": "在周三下午两点安排产品评审"}
+{"intent": "calendar_add", "slots": {"target": "lunch with Ana", "time": "noon"}, "text": "Put a lunch with Ana on my calendar for noon"}
+{"intent": "calendar_add", "slots": {"target": "生日聚会", "time": "October 9"}, "text": "帮我在十月九号加一个生日聚会"}
+{"intent": "reminder_add", "slots": {"query": "water the plants", "time": "tonight"}, "text": "Remind me to water the plants tonight"}
+{"intent": "reminder_add", "slots": {"query": "library books", "time": "tomorrow"}, "text": "Remind me about the library books tomorrow"}
+{"intent": "reminder_add", "slots": {"query": "给妈妈打电话", "time": "tomorrow"}, "text": "提醒我明天给妈妈打电话"}
+{"intent": "reminder_add", "slots": {"query": "take out the recycling", "time": "20:00"}, "text": "Set a reminder to take out the recycling at 8 pm"}
+{"intent": "reminder_add", "slots": {"query": "续费会员", "time": "Friday"}, "text": "提醒我周五续费会员"}
+{"intent": "navigation_query", "slots": {"location": "central station"}, "text": "How do I get to the central station"}
+{"intent": "navigation_query", "slots": {"location": "nearest pharmacy"}, "text": "Navigate to the nearest pharmacy"}
+{"intent": "navigation_query", "slots": {"location": "市图书馆"}, "text": "导航到市图书馆"}
+{"intent": "navigation_query", "slots": {"location": "the museum"}, "text": "Give me walking directions to the museum"}
+{"intent": "navigation_query", "slots": {"location": "最近的地铁站"}, "text": "带我去最近的地铁站"}
+{"intent": "call_contact", "slots": {"target": "brother"}, "text": "Call my brother now"}
+{"intent": "call_contact", "slots": {"target": "office reception"}, "text": "Dial the office reception"}
+{"intent": "call_contact", "slots": {"target": "李明"}, "text": "给李明打个电话"}
+{"intent": "call_contact", "slots": {"target": "Ana"}, "text": "Call Ana on speaker"}
+{"intent": "call_contact", "slots": {"target": "快递员"}, "text": "拨电话给快递员"}
+{"intent": "unit_convert", "slots": {"target": "miles", "value": "12"}, "text": "Convert 12 kilometers to miles"}
+{"intent": "unit_convert", "slots": {"target": "grams", "value": "5"}, "text": "How many grams are in five ounces"}
+{"intent": "unit_convert", "slots": {"target": "公里", "value": "3"}, "text": "把三英里换算成公里"}
+{"intent": "unit_convert", "slots": {"target": "celsius", "value": "72"}, "text": "Convert 72 fahrenheit to celsius"}
+{"intent": "unit_convert", "slots": {"target": "磅", "value": "2"}, "text": "帮我把两公斤换算成磅"}

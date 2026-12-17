@@ -1,0 +1,27 @@
+# Chat template shared by training rendering and inference prompting.
+# Placeholders: {text} (the document), {answer} (the reference JSON answer).
+chat:
+  - role: system
+    content: |-
+      You extract structured order fields from short synthetic documents.
+      Respond with only a JSON object like
+      {"intent": "extract", "slots": {"order_id": "EX-1001", "total": "42.50"}}.
+  - role: user
+    content: '{text}'
+  - role: assistant
+    content: '{answer}'
+# The evaluation prompt is the inference prompt: one source for both paths.
+prompt_template: |-
+  Extract the six order fields from the document.
+  Respond with only a JSON object {"intent": "extract", "slots": {...}}.
+  Document: {text}
+eval:
+  prompt_template: |-
+    Extract the six order fields from the document.
+    Respond with only a JSON object {"intent": "extract", "slots": {...}}.
+    Document: {text}
+inference:
+  prompt_template: |-
+    Extract the six order fields from the document.
+    Respond with only a JSON object {"intent": "extract", "slots": {...}}.
+    Document: {text}

@@ -1,0 +1,41 @@
+{
+  "name": "distill-studio-workspace",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Monorepo for Distill Studio: web app, CLI, Python server and pipeline.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "workspaces": [
+    "packages/web",
+    "packages/cli",
+    "packages/create-distill-studio"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:lib": "npm run build:lib --workspaces --if-present",
+    "lint": "eslint packages/web/src packages/web/*.ts packages/cli/src packages/cli/bin packages/cli/test packages/create-distill-studio/src packages/create-distill-studio/bin packages/create-distill-studio/test eslint.config.js",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "scan": "bash scripts/desensitize-scan.sh",
+    "scan:test": "bash scripts/desensitize-scan.sh --self-test",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release:check": "node scripts/release/sync-versions.mjs check",
+    "release:rehearse": "bash scripts/release-rehearsal.sh"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2",
+    "@eslint/js": "^9",
+    "@types/node": "^22",
+    "eslint": "^9",
+    "globals": "^16",
+    "prettier": "^3",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8"
+  }
+}

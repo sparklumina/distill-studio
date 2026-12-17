@@ -1,0 +1,38 @@
+# @sparklumina/distill-studio
+
+## 0.1.0
+
+### Minor Changes
+
+- 798dc27: Train on Apple silicon: `doctor` now detects an Apple MPS GPU (not only
+  NVIDIA) and the Wizard labels the `sft` adapter with what the machine can do.
+  The pipeline records `device: "mps"` truthfully along with peak MPS memory,
+  writes `metrics.json` where the train stage expects it, and its `train` extra
+  now installs `accelerate`, which `transformers.Trainer` imports.
+- f51ca38: Build the Distill Studio workbench UI on the real Studio API: the application
+  shell with navigation, embed sub-navigation and status bar; pages for overview,
+  the seven-step wizard, data, training, evaluation, reports, models, playground
+  and operations; generic UI primitives (dialog with focus trap, drawer, tabs,
+  toasts, badges, tables, empty/error states) and domain components that render
+  gate results, metric comparisons, pipeline stages, sample previews and config
+  diffs without ever computing a verdict client-side. The embeddable build now
+  mounts the same UI with a whitelisted theme override surface, and the package
+  gains `exports` for `.` and `./embed`.
+
+### Patch Changes
+
+- e491dfd: Add the repository foundation: buildable monorepo skeleton (web app, embeddable
+  entry, CLI, Python server and pipeline), CI with lint/typecheck/test/build plus a
+  desensitization and secret scan, and contributor documentation.
+- 1fd75e2: Host the Studio UI from an independent install: `serve` accepts `--static-dir`,
+  finds an installed `@sparklumina/distill-studio` automatically, and falls back to
+  a JSON hint only when no built app is available. Model presets now record
+  verified licence metadata, and the API docs align the error codes with the
+  gateway contract.
+- f55fdcf: Keep dialogs and drawers inside the Studio token scope (including embedded mounts), let evaluation suite chips show their full pass rate, follow the shell container breakpoint in the Playground, translate the report headline numbers, and show the gateway's effective CORS defaults in the operations config view.
+- 3fc6b65: Show the navigation drawer contents on narrow viewports and keep the Tab focus loop inside the dialog: the drawer sidebar is no longer hidden by the shell breakpoint rule, hidden or inert links are skipped when trapping focus, and the embed shell keeps its single-column layout with the compact subnav in the first row at every host container width.
+- 283d5b3: Fix the Studio interaction issues found in the design review: the Playground
+  calls generation through the same-origin proxy so the default CORS setup works,
+  the shell and navigation behave correctly at narrow widths, and the Ops, Data,
+  Eval, Train, Reports, Overview and Playground pages now expose the deep links,
+  states and wording from the design baseline.

@@ -1,0 +1,26 @@
+# Chat template shared by training rendering and inference prompting.
+# Placeholders: {text} (the user request), {answer} (the reference JSON answer).
+chat:
+  - role: system
+    content: |-
+      You classify user requests into one intent and extract its slots.
+      Respond with only a JSON object like {"intent": "alarm_set", "slots": {"time": "07:30"}}.
+  - role: user
+    content: '{text}'
+  - role: assistant
+    content: '{answer}'
+# The evaluation prompt is the inference prompt: one source for both paths.
+prompt_template: |-
+  Classify the request into one intent and extract its slots.
+  Respond with a JSON object {"intent": "...", "slots": {...}}.
+  Request: {text}
+eval:
+  prompt_template: |-
+    Classify the request into one intent and extract its slots.
+    Respond with a JSON object {"intent": "...", "slots": {...}}.
+    Request: {text}
+inference:
+  prompt_template: |-
+    Classify the request into one intent and extract its slots.
+    Respond with a JSON object {"intent": "...", "slots": {...}}.
+    Request: {text}

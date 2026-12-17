@@ -1,0 +1,129 @@
+# 快速上手 — 5–10 分钟跑通第一次
+
+[English](../QUICKSTART.md) | **简体中文** | [返回索引](README.md)
+
+给第一次使用、想在读其他任何东西之前先拿到一份可用的蒸馏报告的人。下面每条命令都离线运行，使用内置的 mock 训练适配器和 mock 评测目标；不需要 GPU、不需要权重、不需要任何 API key。
+
+**这一页是五分钟的 mock 版本。** 想在自有硬件上真实训练 — Apple 芯片、带 NVIDIA GPU 的 Linux、把结果放到网关后面服务并评测 — 请改看 [TRAINING.md](TRAINING.md)：它从同样的安装步骤开始，再加上训练依赖、模型权重和一次模型下载。
+
+有两条路径：从 npm 包创建项目，或者在仓库检出里工作。选一条。
+
+## 1. 创建项目
+
+### 路径 A — 从 npm（推荐）
+
+```sh
+npm create distill-studio@latest my-studio -- --template toy-nlu
+cd my-studio
+```
+
+`npm create distill-studio` 会解析到 `create-distill-studio` 包。它复制一个自包含的项目 — `distill.yaml`、一个 `domain/` 领域包、一个 README 和 `.gitignore` — 不安装任何东西。其他模板是 `structured-extract`、`chat-assistant` 和 `minimal`，用 `--template <id>` 指定。退出码 0，并打印 `Created 12 file(s)`（`toy-nlu` 模板）。
+
+### 路径 B — 从仓库检出
+
+```sh
+git clone https://github.com/sparklumina/distill-studio.git
+cd distill-studio
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e ./packages/server -e ./packages/pipeline
+node packages/cli/bin/distill-studio.js init my-studio --template toy-nlu
+cd my-studio
+```
+
+如果你已经全局安装了 CLI，可以用 `distill-studio` 代替 `node packages/cli/bin/distill-studio.js`。
+
+## 2. 安装 Python 引擎和 CLI
+
+Python 引擎是两个发行包，CLI 和 Studio 界面是两个独立的 npm 包：
+
+```sh
+pip install distill-studio-server distill-studio-pipeline
+npm install -g distill-studio @sparklumina/distill-studio
+# 或者用 npx 运行 CLI，并把界面装进项目：
+#   npm install @sparklumina/distill-studio
+```
+
+两个 npm 包都装上后，`distill-studio serve` 会自动找到并托管 Studio 界面，无论它们是全局安装还是在项目的 `node_modules` 下。没有 web 包时，`serve` 仍然启动 API，`/` 返回一段 JSON 提示，说明该装什么。
+
+在仓库检出里，第一条 `pip install` 换成 `pip install -e ./packages/server -e ./packages/pipeline`。如果引擎装在虚拟环境里，让 CLI 指向那个解释器：
+
+```sh
+export DISTILL_STUDIO_PYTHON="$PWD/.venv/bin/python"
+```
+
+确认环境。退出码 0 表示所有必需项都是 `ok`；对这次 mock 演示来说，`gpu`、`model_weights` 和 `vllm` 是 `warn` 也正常。
+
+```sh
+distill-studio doctor --json
+```
+
+## 3. 跑通 toy 流水线
+
+在项目目录里执行：
+
+```sh
+distill-studio validate
+```
+
+退出码 0 打印 `Configuration is valid: <path>`。配置错误退出 2，并指出要改的字段。
+
+```sh
+distill-studio data freeze --name toy-v1 --source template:toy-nlu
+```
+
+退出码 0 会把内置数据冻结成一个按内容寻址的数据版本。JSON 里给出类似 `v-935968af447639` 的版本号和一份守卫摘要，6 项检查全部通过。
+
+```sh
+distill-studio run --adapter mock
+```
+
+退出码 0 表示 run 跑完且所有门禁通过。toy NLU 数据在 30 条 heldout 上命中 28 条，通过率 0.9333，对应 `pass_rate` 门禁（`>= 0.85`）。退出码 3 表示 run 跑完了但有门禁没通过。
+
+```sh
+distill-studio report
+```
+
+退出码 0 会重新生成 `work/reports/<run-id>/REPORT.md` 和 `report.json`。Markdown 报告先给结论，再给数字、门禁表和失败样例。
+
+以上命令都接受 `--json`，并只打印一个信封：
+
+```json
+{
+  "ok": true,
+  "exit_code": 0,
+  "command": "run",
+  "stage": null,
+  "error": null,
+  "artifacts": ["reports/run-.../REPORT.md", "..."],
+  "next": ["..."],
+  "data": { "run_id": "run-...", "verdict": "pass" }
+}
+```
+
+## 4. 打开 Studio（可选）
+
+```sh
+distill-studio serve
+```
+
+Studio API 和界面默认监听 <http://127.0.0.1:8427>（`service.host` / `service.port`）。这是一条前台长驻命令，不是 `--json` 命令。`distill-studio gateway` 在 `inference.port`（8440）上启动 OpenAI 兼容端点。
+
+当 `serve` 找到已安装的 `@sparklumina/distill-studio`、含 `index.html` 的 `service.static_dir`，或仓库里的 `packages/web/dist` 时，它会自动托管界面。用 `--static-dir <dir>` 或 `DISTILL_STUDIO_STATIC_DIR` 指向自定义构建。在仓库检出里先跑一次 `npm run build`，构建产物就会被自动找到，不需要改配置。
+
+## 接下来做什么
+
+上面的 mock run 证明了工具链是通的。从 [TRAINING.md](TRAINING.md) 里挑下一个场景：
+
+| 场景                              | 你要做的事                                                     | 位置                                                                           |
+| --------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 0. 准备机器                       | 安装、`doctor`、第一次 mock run                                | [TRAINING.md 场景 0](TRAINING.md#场景-0--准备机器看清全貌)                     |
+| 1. 在 Mac 上训练                  | 在 Apple 芯片上用 MPS 跑真实 `sft`，产出 checkpoint 和 metrics | [TRAINING.md 场景 1](TRAINING.md#场景-1--没有-nvidia-gpu-的-mac慢但真实的训练) |
+| 2. 在 Linux + NVIDIA 上训练并服务 | CUDA 上跑 SFT、vLLM 推理线、网关、评测 checkpoint              | [TRAINING.md 场景 2](TRAINING.md#场景-2--linux--nvidia-gpu训练服务评测)        |
+| 3. 接入智能体                     | skill/AGENTS.md 安装器、MCP 服务、提示词                       | [AGENT.md](AGENT.md)                                                           |
+
+- [`docs/CONCEPTS.md`](../CONCEPTS.md) — 一个 run、一个数据版本和一道门禁如何组合（英文）。
+- [`docs/CONFIG.md`](../CONFIG.md) — 每个 `distill.yaml` 键及默认值。
+- [`docs/API.md`](../API.md) — Studio HTTP API 与 CLI/MCP 信封。
+- [`docs/HARNESSES.md`](../HARNESSES.md) 和 [`docs/MCP.md`](../MCP.md) — 从智能体驱动同一套流程。
+- [`docs/FAQ.md`](../FAQ.md) — 常见安装失败及其修法。

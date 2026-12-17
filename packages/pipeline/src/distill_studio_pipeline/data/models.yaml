@@ -1,0 +1,228 @@
+# Model presets — the single source of truth for the eight supported base models.
+#
+# Every preset describes a public base model: identity, public weight repository,
+# licence (verified 2026-12-17 against the public model cards: Apache-2.0 for the
+# six Qwen/MiniCPM presets and the LFM Open License v1.0 for the two LFM presets;
+# `license_verified` records that fact), recommended starting point, a default
+# training recipe and download command templates. Weights are never bundled and
+# never downloaded automatically; `distill-studio models download-guide <id>`
+# only prints commands and checks whether a local copy is already present.
+#
+# Copies of this file ship inside the pipeline package (package data) and the
+# CLI package; tests assert every copy is byte-identical to this file.
+#
+# Download templates use two placeholders:
+#   {models_dir}  the configured models directory (default ./work/models)
+#   {preset_id}   the preset id, used as the local directory name
+
+version: 1
+presets:
+  - id: qwen3.5-0.8b
+    display_name: Qwen3.5-0.8B
+    family: qwen3.5
+    params_b: 0.8
+    hf_repo: Qwen/Qwen3.5-0.8B
+    modelscope_repo: Qwen/Qwen3.5-0.8B
+    license: apache-2.0
+    license_verified: true
+    license_display: Apache-2.0
+    recommended_for: "edge default: smallest footprint for NLU and small tasks"
+    default_recipe:
+      epochs: 10
+      lr: 2.0e-5
+      min_lr: 5.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 1024
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml."
+    download:
+      hf_cli: "huggingface-cli download Qwen/Qwen3.5-0.8B --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model Qwen/Qwen3.5-0.8B --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download Qwen/Qwen3.5-0.8B --local-dir {models_dir}/{preset_id}"
+
+  - id: qwen3-0.6b
+    display_name: Qwen3-0.6B
+    family: qwen3
+    params_b: 0.6
+    hf_repo: Qwen/Qwen3-0.6B
+    modelscope_repo: Qwen/Qwen3-0.6B
+    license: apache-2.0
+    license_verified: true
+    license_display: Apache-2.0
+    recommended_for: "ultra-small alternative when compute or memory is the tightest constraint"
+    default_recipe:
+      epochs: 10
+      lr: 2.0e-5
+      min_lr: 5.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 1024
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml."
+    download:
+      hf_cli: "huggingface-cli download Qwen/Qwen3-0.6B --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model Qwen/Qwen3-0.6B --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download Qwen/Qwen3-0.6B --local-dir {models_dir}/{preset_id}"
+
+  - id: qwen3-1.7b
+    display_name: Qwen3-1.7B
+    family: qwen3
+    params_b: 1.7
+    hf_repo: Qwen/Qwen3-1.7B
+    modelscope_repo: Qwen/Qwen3-1.7B
+    license: apache-2.0
+    license_verified: true
+    license_display: Apache-2.0
+    recommended_for: "small base upper arm for accuracy-sensitive tasks"
+    default_recipe:
+      epochs: 3
+      lr: 1.0e-5
+      min_lr: 2.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 2048
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml."
+    download:
+      hf_cli: "huggingface-cli download Qwen/Qwen3-1.7B --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model Qwen/Qwen3-1.7B --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download Qwen/Qwen3-1.7B --local-dir {models_dir}/{preset_id}"
+
+  - id: qwen3.5-2b
+    display_name: Qwen3.5-2B
+    family: qwen3.5
+    params_b: 2.0
+    hf_repo: Qwen/Qwen3.5-2B
+    modelscope_repo: Qwen/Qwen3.5-2B
+    license: apache-2.0
+    license_verified: true
+    license_display: Apache-2.0
+    recommended_for: "main edge base and agentic tasks"
+    default_recipe:
+      epochs: 5
+      lr: 1.0e-5
+      min_lr: 2.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 2048
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml."
+    download:
+      hf_cli: "huggingface-cli download Qwen/Qwen3.5-2B --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model Qwen/Qwen3.5-2B --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download Qwen/Qwen3.5-2B --local-dir {models_dir}/{preset_id}"
+
+  - id: qwen3.5-4b
+    display_name: Qwen3.5-4B
+    family: qwen3.5
+    params_b: 4.0
+    hf_repo: Qwen/Qwen3.5-4B
+    modelscope_repo: Qwen/Qwen3.5-4B
+    license: apache-2.0
+    license_verified: true
+    license_display: Apache-2.0
+    recommended_for: "larger distillation target and teacher reference"
+    default_recipe:
+      epochs: 2
+      lr: 1.0e-5
+      min_lr: 2.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 4096
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml."
+    download:
+      hf_cli: "huggingface-cli download Qwen/Qwen3.5-4B --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model Qwen/Qwen3.5-4B --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download Qwen/Qwen3.5-4B --local-dir {models_dir}/{preset_id}"
+
+  - id: minicpm5-1b
+    display_name: MiniCPM5-1B
+    family: minicpm5
+    params_b: 1.0
+    hf_repo: openbmb/MiniCPM5-1B
+    modelscope_repo: openbmb/MiniCPM5-1B
+    license: apache-2.0
+    license_verified: true
+    license_display: Apache-2.0
+    recommended_for: "edge alternative from a different model family"
+    default_recipe:
+      epochs: 4
+      lr: 1.0e-5
+      min_lr: 2.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 1024
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml."
+    download:
+      hf_cli: "huggingface-cli download openbmb/MiniCPM5-1B --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model openbmb/MiniCPM5-1B --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download openbmb/MiniCPM5-1B --local-dir {models_dir}/{preset_id}"
+
+  - id: lfm2.5-1.2b-instruct
+    display_name: LFM2.5-1.2B-Instruct
+    family: lfm2.5
+    params_b: 1.2
+    hf_repo: LiquidAI/LFM2.5-1.2B-Instruct
+    modelscope_repo: LiquidAI/LFM2.5-1.2B-Instruct
+    license: other
+    license_name: lfm1.0
+    license_display: "LFM Open License v1.0"
+    license_verified: true
+    recommended_for: "edge alternative with an instruct-tuned checkpoint"
+    default_recipe:
+      epochs: 4
+      lr: 1.0e-5
+      min_lr: 2.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 1024
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml. Commercial use requires reading the upstream LICENSE."
+    download:
+      hf_cli: "huggingface-cli download LiquidAI/LFM2.5-1.2B-Instruct --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model LiquidAI/LFM2.5-1.2B-Instruct --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download LiquidAI/LFM2.5-1.2B-Instruct --local-dir {models_dir}/{preset_id}"
+
+  - id: lfm2-700m
+    display_name: LFM2-700M
+    family: lfm2
+    params_b: 0.7
+    hf_repo: LiquidAI/LFM2-700M
+    modelscope_repo: LiquidAI/LFM2-700M
+    license: other
+    license_name: lfm1.0
+    license_display: "LFM Open License v1.0"
+    license_verified: true
+    recommended_for: "ultra-small alternative for latency-critical use"
+    default_recipe:
+      epochs: 10
+      lr: 2.0e-5
+      min_lr: 5.0e-6
+      warmup_steps: 20
+      global_batch: 32
+      micro_batch: 8
+      max_len: 1024
+      full_length_mode: false
+    chat_template: tokenizer
+    notes: "Starting recipe only, not a guarantee; override under training.params in distill.yaml. Commercial use requires reading the upstream LICENSE."
+    download:
+      hf_cli: "huggingface-cli download LiquidAI/LFM2-700M --local-dir {models_dir}/{preset_id}"
+      modelscope_cli: "modelscope download --model LiquidAI/LFM2-700M --local_dir {models_dir}/{preset_id}"
+      mirror: "HF_ENDPOINT=https://hf-mirror.com huggingface-cli download LiquidAI/LFM2-700M --local-dir {models_dir}/{preset_id}"

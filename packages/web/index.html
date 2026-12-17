@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <title>Distill Studio</title>
+    <style>
+      /*
+       * Page reset for the standalone app only. It lives here rather than in
+       * app.css so the embed build, which injects that file into a host page,
+       * never resets the host document.
+       */
+      html,
+      body,
+      #root {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+    </style>
+    <script>
+      // Runtime configuration injected by the host page or a static wrapper.
+      // Never put a token here: tokens stay in memory or sessionStorage.
+      window.__DISTILL_CONFIG__ = window.__DISTILL_CONFIG__ || {};
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "distill-studio",
+  "version": "0.1.0",
+  "description": "Distill Studio command line interface.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparklumina/distill-studio.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/sparklumina/distill-studio#readme",
+  "bugs": {
+    "url": "https://github.com/sparklumina/distill-studio/issues"
+  },
+  "type": "module",
+  "bin": {
+    "distill-studio": "./bin/distill-studio.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "presets",
+    "skills",
+    "harnesses",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  }
+}

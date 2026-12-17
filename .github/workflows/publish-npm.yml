@@ -1,0 +1,139 @@
+name: Publish npm
+
+# Publishes the npm workspace packages to the public registry, guarded so that
+# the repository cannot publish while it is private or while the caller has not
+# explicitly asked for a real publish. The default is a dry run: pack only.
+#
+# Before the first real publish the owner must:
+#   - make the repository public,
+#   - create or join the npm organisation that owns the `@sparklumina` scope,
+#   - configure npm trusted publishing (OIDC) for each package, pointing at this
+#     workflow file; no long-lived npm token is stored in the repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Really publish (only honoured when the repository is public)'
+        required: false
+        default: false
+        type: boolean
+      tag:
+        description: 'Git tag to publish, for example v0.1.0 (defaults to the checked-out ref)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: publish-npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Decide whether a real publish is allowed
+        id: guard
+        env:
+          VISIBILITY: ${{ github.event.repository.visibility }}
+          PUBLISH_INPUT: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          echo "repository visibility: $VISIBILITY"
+          if [ "$VISIBILITY" != "public" ]; then
+            echo "::notice::The repository is not public; this run only packs the packages."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          elif [ "$PUBLISH_INPUT" != "true" ]; then
+            echo "::notice::publish input is not true; this run only packs the packages."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check npm supports trusted publishing
+        run: |
+          set -euo pipefail
+          npm install --global npm@^11.5.1
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify release versions
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TAG_INPUT" ]; then
+            case "$TAG_INPUT" in
+              v[0-9]*) EXPECTED="${TAG_INPUT#v}" ;;
+              *)
+                echo "::error::tag input must look like v<semver>; got '$TAG_INPUT'."
+                exit 1
+                ;;
+            esac
+            if ! node scripts/release/sync-versions.mjs check --expect "$EXPECTED" --json; then
+              echo "::error::Release units do not match tag $TAG_INPUT. Run 'node scripts/release/sync-versions.mjs sync --version $EXPECTED' and commit before publishing."
+              exit 1
+            fi
+          else
+            node scripts/release/sync-versions.mjs check --json
+          fi
+
+      - name: Build the web app and the embed library
+        run: |
+          npm run build
+          npm run build:lib
+
+      - name: Pack every publishable workspace
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          node scripts/release/sync-versions.mjs list --names > packages.txt
+          cat packages.txt
+          while IFS= read -r name; do
+            npm pack --workspace "$name" --pack-destination dist
+          done < packages.txt
+
+      - name: Dry run (pack only, nothing is uploaded)
+        if: steps.guard.outputs.publish != 'true'
+        run: |
+          set -euo pipefail
+          while IFS= read -r name; do
+            npm publish --workspace "$name" --access public --provenance --dry-run
+          done < packages.txt
+          echo "::notice::Dry run only. Set publish=true on a public repository to upload."
+
+      - name: Publish to npm
+        if: steps.guard.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          while IFS= read -r name; do
+            npm publish --workspace "$name" --access public --provenance
+          done < packages.txt
+
+      - name: Upload the packed tarballs for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarballs-${{ github.run_id }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

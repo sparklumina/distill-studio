@@ -1,0 +1,120 @@
+# Synthesis tasks for the toy-nlu domain pack.
+#
+# Each entry describes one intent the teacher should help expand. `slots` names
+# the slot fields the intent accepts; `constraints` are passed to the teacher
+# verbatim. Seed examples from seeds/seed.jsonl are used when present; inline
+# `seed_examples` are a fallback so a task can run on its own.
+tasks:
+  - id: alarm-time
+    intent: alarm_set
+    description: Ask to set an alarm at a particular time.
+    slots: [time]
+    constraints:
+      - Use a clock time that appears in the seed or task definition.
+      - Keep the request short and natural.
+    seed_examples:
+      - text: Set an alarm for 06:45 tomorrow
+        slots: {time: "06:45"}
+  - id: timer-countdown
+    intent: timer_start
+    description: Ask to start a countdown timer.
+    slots: [duration]
+    constraints:
+      - Use a duration such as 5m or 45s.
+      - Do not introduce other numbers.
+    seed_examples:
+      - text: Start a 10m timer
+        slots: {duration: 10m}
+  - id: music-request
+    intent: music_play
+    description: Ask to play music, a playlist or ambient audio.
+    slots: [target]
+    constraints:
+      - Name a generic track, artist or playlist.
+      - Do not use real people or brands.
+    seed_examples:
+      - text: Play some quiet piano music
+        slots: {target: quiet piano music}
+  - id: weather-location
+    intent: weather_query
+    description: Ask about the weather or a forecast for a place.
+    slots: [location]
+    constraints:
+      - Use a generic city name such as Springfield or Rivertown.
+    seed_examples:
+      - text: Will it rain in Rivertown today
+        slots: {location: Rivertown}
+  - id: translate-phrase
+    intent: translate
+    description: Ask to translate a short phrase into another language.
+    slots: [target, query]
+    constraints:
+      - Keep the phrase generic and harmless.
+      - Name a language in `target`.
+    seed_examples:
+      - text: Translate good morning into French
+        slots: {target: French, query: good morning}
+  - id: small-talk
+    intent: chitchat
+    description: Make casual conversation with no action attached.
+    slots: []
+    constraints:
+      - No imperative action and no slot values.
+    seed_examples:
+      - text: That sounds like a nice plan
+        slots: {}
+  - id: out-of-scope
+    intent: unsupported
+    description: Ask for something outside the supported action set.
+    slots: []
+    constraints:
+      - The request must stay clearly outside the twelve intents.
+    seed_examples:
+      - text: Order a pizza for the whole office
+        slots: {}
+  - id: calendar-event
+    intent: calendar_add
+    description: Add an event to the calendar with a time and title.
+    slots: [time, target]
+    constraints:
+      - Reuse a time from the seed or a simple weekday reference.
+    seed_examples:
+      - text: Add a planning meeting at 15:00 on Friday
+        slots: {time: "15:00", target: planning meeting}
+  - id: reminder-task
+    intent: reminder_add
+    description: Create a reminder for a task at a time.
+    slots: [time, query]
+    constraints:
+      - Reuse the time from the seed or the task definition.
+    seed_examples:
+      - text: Remind me to water the plants at 18:30
+        slots: {time: "18:30", query: water the plants}
+  - id: route-request
+    intent: navigation_query
+    description: Ask for directions or a route to a place.
+    slots: [location]
+    constraints:
+      - Use a generic place name such as the central library.
+    seed_examples:
+      - text: Give me directions to the central library
+        slots: {location: central library}
+  - id: phone-call
+    intent: call_contact
+    description: Ask to call a person or a service.
+    slots: [target]
+    constraints:
+      - Use a generic contact such as the front desk.
+    seed_examples:
+      - text: Call the front desk
+        slots: {target: front desk}
+  - id: unit-conversion
+    intent: unit_convert
+    description: Ask to convert a value between units.
+    slots: [value, target]
+    constraints:
+      - Reuse the numeric value from the seed.
+      - Name a common unit in `target`.
+    seed_examples:
+      - text: Convert 12 kilometers to miles
+        slots: {value: "12", target: miles}

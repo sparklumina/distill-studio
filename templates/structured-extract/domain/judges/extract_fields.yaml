@@ -1,0 +1,10 @@
+name: extract_fields
+kind: rule
+description: The intent must match exactly and every extracted field must match.
+extract: first_json_object
+fields:
+  intent:
+    kind: exact
+  slots:
+    kind: slot_map
+pass_when: all_fields_match

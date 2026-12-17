@@ -1,0 +1,2 @@
+{"intent": "note", "slots": {"topic": "reading"}, "text": "Keep a note about the reading list for next month"}
+{"intent": "note", "slots": {"topic": "repairs"}, "text": "Write a note about the kitchen repairs"}

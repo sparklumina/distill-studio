@@ -1,0 +1,3 @@
+{"intent": "note", "slots": {"topic": "garden"}, "text": "Make a note about the garden watering schedule"}
+{"intent": "note", "slots": {"topic": "travel"}, "text": "Add a note about the travel checklist"}
+{"intent": "note", "slots": {"topic": "budget"}, "text": "Start a note about the monthly budget"}

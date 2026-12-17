@@ -1,0 +1,11 @@
+# Companion rules for llm_default.md. They are hashed into the judge cache key,
+# so editing them invalidates cached verdicts. This judge is not the default;
+# the pack uses the assistant_rule YAML judge unless the eval stage selects
+# `judge: llm` or models.judge.kind is `llm`.
+name: llm_default
+version: 1
+pass_threshold: 0.5
+criteria:
+  - intent must match the reference intent
+  - reply or tool-call slots must match the reference slot map
+  - extra keys in the prediction are acceptable only when the slots still match

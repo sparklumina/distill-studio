@@ -1,0 +1,46 @@
+id: structured-extract
+name: Structured extraction (structured-extract)
+description: Extract six order fields from short synthetic documents.
+prompt_template: |-
+  Extract the six order fields from the document.
+  Respond with only a JSON object {"intent": "extract", "slots": {...}}.
+  Document: {text}
+judge: extract_fields
+eval_suite: structured-extract-heldout
+splits:
+  train: train
+  heldout: heldout
+intents:
+  extract:
+    description: A short order or invoice-like document with the six fields below.
+    slots:
+      - name: order_id
+        description: Synthetic order identifier such as EX-1001.
+      - name: date
+        description: Document date in YYYY-MM-DD form.
+      - name: currency
+        description: Three-letter currency code.
+      - name: total
+        description: Document total as a decimal string.
+      - name: vendor
+        description: Name of the fictional vendor.
+      - name: status
+        description: Order status such as shipped or pending.
+  unsupported:
+    description: A request or document outside the extraction task.
+    slots: []
+schema:
+  required: [text, intent, slots]
+  fields:
+    text:
+      type: string
+      required: true
+      description: The document text to extract from.
+    intent:
+      type: string
+      required: true
+      description: extract for documents in scope, otherwise unsupported.
+    slots:
+      type: object
+      required: true
+      description: The six extracted fields, or an empty object when unsupported.

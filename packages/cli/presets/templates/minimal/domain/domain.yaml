@@ -1,0 +1,33 @@
+id: minimal
+name: Minimal project (minimal)
+description: A tiny synthetic note-classification pack with five example rows.
+prompt_template: |-
+  Classify the note request into the note intent and extract its topic.
+  Respond with only a JSON object {"intent": "note", "slots": {"topic": "..."}}.
+  Request: {text}
+judge: minimal_rule
+eval_suite: minimal-heldout
+splits:
+  train: train
+  heldout: heldout
+intents:
+  note:
+    description: A short note request about one topic.
+    slots:
+      - name: topic
+        description: The subject of the note.
+schema:
+  required: [text, intent, slots]
+  fields:
+    text:
+      type: string
+      required: true
+      description: The user's request.
+    intent:
+      type: string
+      required: true
+      description: The note intent.
+    slots:
+      type: object
+      required: true
+      description: The extracted topic.

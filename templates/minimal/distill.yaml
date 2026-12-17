@@ -1,0 +1,52 @@
+project: minimal
+version: 1
+paths:
+  work_root: ./work
+  domain_pack: ./domain
+  models_dir: ./work/models
+stages:
+  - id: ingest
+    kind: builtin
+  - id: render
+    kind: builtin
+  - id: mix
+    kind: builtin
+  - id: train
+    kind: adapter
+    adapter: mock
+  - id: eval
+    kind: builtin
+  - id: gate
+    kind: builtin
+    gates:
+      - pass_rate
+  - id: report
+    kind: builtin
+gates:
+  pass_rate:
+    metric: pass_rate
+    op: '>='
+    value: 0.85
+data:
+  format: jsonl
+training:
+  adapter: mock
+  preset: qwen3.5-0.8b
+eval:
+  target: mock
+inference:
+  port: 8440
+  lines:
+    - name: default
+      mode: mock
+      model_name: minimal
+      prompt_template: '{query}'
+      defaults:
+        temperature: 0
+        top_p: 1
+        max_tokens: 256
+        system_prompt: ''
+service:
+  host: 127.0.0.1
+  port: 8427
+  static_dir: web/dist

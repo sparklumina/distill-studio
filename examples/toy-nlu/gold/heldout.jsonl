@@ -1,0 +1,30 @@
+{"intent": "alarm_set", "slots": {"time": "09:10"}, "text": "Alarm at 9:10 on Saturday please"}
+{"intent": "alarm_set", "slots": {"time": "16:50"}, "text": "闹钟设在下午四点五十"}
+{"intent": "alarm_set", "slots": {"time": "06:05"}, "text": "Set the wake up alarm for 6:05"}
+{"intent": "timer_start", "slots": {"duration": "90s"}, "text": "Run a timer for 90 seconds"}
+{"intent": "timer_start", "slots": {"duration": "12m"}, "text": "帮我倒计时十二分钟"}
+{"intent": "music_play", "slots": {"target": "morning coffee playlist"}, "text": "Stream the morning coffee playlist"}
+{"intent": "music_play", "slots": {"target": "钢琴曲"}, "text": "放点轻松的钢琴曲"}
+{"intent": "weather_query", "slots": {"location": "Madrid"}, "text": "Is it sunny in Madrid right now"}
+{"intent": "weather_query", "slots": {"location": "杭州"}, "text": "杭州今晚冷不冷"}
+{"intent": "weather_query", "slots": {"location": "Oslo"}, "text": "What is the temperature in Oslo"}
+{"intent": "translate", "slots": {"query": "good night", "target": "Korean"}, "text": "Translate good night into Korean"}
+{"intent": "translate", "slots": {"query": "这句话", "target": "Portuguese"}, "text": "这句话用葡萄牙语怎么说"}
+{"intent": "chitchat", "slots": {}, "text": "Got any weekend plans"}
+{"intent": "chitchat", "slots": {}, "text": "说点有趣的事情吧"}
+{"intent": "unsupported", "slots": {}, "text": "Water the garden for twenty minutes"}
+{"intent": "unsupported", "slots": {}, "text": "帮我把冰箱温度调低"}
+{"intent": "calendar_add", "slots": {"target": "haircut", "time": "Saturday 11:00"}, "text": "Book a haircut on Saturday at 11 am"}
+{"intent": "calendar_add", "slots": {"target": "面试", "time": "Thursday 10:00"}, "text": "在周四上午十点安排面试"}
+{"intent": "reminder_add", "slots": {"query": "charge the bike light", "time": "tonight"}, "text": "Remind me to charge the bike light tonight"}
+{"intent": "reminder_add", "slots": {"query": "买猫粮", "time": "Sunday"}, "text": "提醒我周日买猫粮"}
+{"intent": "navigation_query", "slots": {"location": "riverside park"}, "text": "Take me to the riverside park"}
+{"intent": "navigation_query", "slots": {"location": "最近的加油站"}, "text": "去最近的加油站怎么走"}
+{"intent": "navigation_query", "slots": {"location": "train museum"}, "text": "Directions to the train museum please"}
+{"intent": "call_contact", "slots": {"target": "sister"}, "text": "Phone my sister"}
+{"intent": "call_contact", "slots": {"target": "王芳"}, "text": "给王芳打电话"}
+{"intent": "unit_convert", "slots": {"target": "kilograms", "value": "18"}, "text": "Convert 18 pounds to kilograms"}
+{"intent": "unit_convert", "slots": {"target": "小时", "value": "45"}, "text": "四十五分钟等于多少小时"}
+{"intent": "unit_convert", "slots": {"target": "liters", "value": "3"}, "text": "How many liters is 3 gallons"}
+{"intent": "chitchat", "slots": {}, "text": "What is a fun fact about the ocean"}
+{"intent": "unsupported", "slots": {}, "text": "Print a photo of the sunset"}

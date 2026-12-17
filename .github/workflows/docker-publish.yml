@@ -1,0 +1,153 @@
+name: Docker publish
+
+# Builds and pushes the runtime image to GHCR. Guarded like the other publish
+# workflows: the push only happens for a public repository with an explicit
+# publish=true. On a base branch that has no docker/Dockerfile yet the job
+# reports the absence and exits successfully so the branch is not red.
+#
+# Before the first real push the owner must:
+#   - make the repository public,
+#   - allow the package to be written by Actions (`packages: write` is granted
+#     below; the `ghcr.io` package inherits repository permissions),
+#   - have a `docker/Dockerfile` in the tree.
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Really push the image (only honoured when the repository is public)'
+        required: false
+        default: false
+        type: boolean
+      tag:
+        description: 'Git tag to build, for example v0.1.0 (defaults to the checked-out ref)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  docker:
+    name: docker
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Check for the Dockerfile
+        id: dockerfile
+        run: |
+          if [ -f docker/Dockerfile ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::docker/Dockerfile is not present on this base; skipping the image build."
+          fi
+
+      - name: Decide whether a push is allowed
+        id: guard
+        env:
+          VISIBILITY: ${{ github.event.repository.visibility }}
+          PUBLISH_INPUT: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [ "$VISIBILITY" = "public" ] && [ "$PUBLISH_INPUT" = "true" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not a public repository or publish is not true; the image is built but not pushed."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve the version tag
+        id: version
+        if: steps.dockerfile.outputs.present == 'true'
+        env:
+          REF_NAME: ${{ inputs.tag || github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$REF_NAME"
+          case "$tag" in
+            v[0-9]*) version="${tag#v}" ;;
+            *)
+              echo "::error::Expected a v<semver> tag; got '$tag'."
+              exit 1
+              ;;
+          esac
+          # GHCR image names must be lowercase.
+          image="ghcr.io/$(printf '%s' "$REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          major=$(printf '%s' "$version" | cut -d. -f1)
+          minor=$(printf '%s' "$version" | cut -d. -f2)
+          tags="$image:$version"
+          if [ "$major" -ge 1 ]; then
+            tags="$tags"$'\n'"$image:$major.$minor"
+            tags="$tags"$'\n'"$image:latest"
+          else
+            echo "::notice::0.x release; tagging only the exact version and not latest."
+          fi
+          {
+            echo "tags<<EOF"
+            printf '%s\n' "$tags"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js for the version check
+        if: steps.dockerfile.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify the release units against the tag
+        if: steps.dockerfile.outputs.present == 'true'
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TAG_INPUT" ]; then
+            case "$TAG_INPUT" in
+              v[0-9]*) EXPECTED="${TAG_INPUT#v}" ;;
+              *)
+                echo "::error::tag input must look like v<semver>; got '$TAG_INPUT'."
+                exit 1
+                ;;
+            esac
+            if ! node scripts/release/sync-versions.mjs check --expect "$EXPECTED" --json; then
+              echo "::error::Release units do not match tag $TAG_INPUT. Run 'node scripts/release/sync-versions.mjs sync --version $EXPECTED' and commit before building the image."
+              exit 1
+            fi
+          else
+            node scripts/release/sync-versions.mjs check --json
+          fi
+
+      - name: Set up Docker Buildx
+        if: steps.dockerfile.outputs.present == 'true'
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: steps.dockerfile.outputs.present == 'true' && steps.guard.outputs.publish == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build (and push when allowed)
+        if: steps.dockerfile.outputs.present == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: ${{ steps.guard.outputs.publish == 'true' }}
+          tags: ${{ steps.version.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

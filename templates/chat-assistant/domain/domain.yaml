@@ -1,0 +1,44 @@
+id: chat-assistant
+name: Chat assistant (chat-assistant)
+description: A small synthetic multi-turn assistant with optional tool calls.
+prompt_template: |-
+  Respond to the latest user turn.
+  Use a tool when the request needs fresh or computed data.
+  Respond with only a JSON object {"intent": "answer|tool_call|unsupported", "slots": {...}}.
+  User: {text}
+judge: assistant_rule
+eval_suite: chat-assistant-heldout
+splits:
+  train: train
+  heldout: heldout
+intents:
+  answer:
+    description: Reply directly to the user without calling a tool.
+    slots:
+      - name: reply
+        description: The short assistant reply.
+  tool_call:
+    description: Choose one synthetic tool and its argument.
+    slots:
+      - name: tool
+        description: Tool name such as lookup_weather or convert_units.
+      - name: argument
+        description: The single argument passed to the tool.
+  unsupported:
+    description: A request outside the assistant's supported actions.
+    slots: []
+schema:
+  required: [text, intent, slots]
+  fields:
+    text:
+      type: string
+      required: true
+      description: The latest user turn.
+    intent:
+      type: string
+      required: true
+      description: answer, tool_call or unsupported.
+    slots:
+      type: object
+      required: true
+      description: The reply, the tool call fields, or an empty object.

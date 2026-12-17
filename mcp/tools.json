@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "server": {
+    "name": "distill-studio",
+    "transport": "stdio"
+  },
+  "tools": [
+    {
+      "name": "ds_project_init",
+      "title": "Create a Distill Studio project",
+      "description": "Write a distill.yaml into a directory (default: cwd) so the project can be validated and run. Refuses to overwrite an existing file. Returns the written path.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "dir": {
+            "type": "string",
+            "description": "Directory to create the project in, relative to cwd (default: cwd)."
+          },
+          "template": {
+            "type": "string",
+            "enum": ["minimal", "toy-nlu", "structured-extract", "chat-assistant"],
+            "description": "Project template. `minimal` writes only distill.yaml; `toy-nlu`, `structured-extract` and `chat-assistant` also copy a domain pack and README, so their target directory must be new or empty."
+          },
+          "preset": {
+            "type": "string",
+            "description": "Model preset id from `ds_models_list` (default: the catalogue default)."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "Report the planned path without writing anything."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_config_validate",
+      "title": "Validate distill.yaml",
+      "description": "Validate the project configuration and the domain pack. Returns field-path errors with hints when the file is invalid.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "path": {
+            "type": "string",
+            "description": "Configuration file or project directory to validate (default: the resolved config)."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_doctor",
+      "title": "Check the local environment",
+      "description": "Run the environment self-check: Node, Python, the pipeline package, GPU, disk, ports, model weights and vLLM. Every item carries a copy-paste fix when it is not ok.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_models_list",
+      "title": "List model presets",
+      "description": "List the bundled base-model presets with family, size, licence status and recommended use. Weights are never downloaded by this tool.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_providers_check",
+      "title": "Check cloud providers",
+      "description": "Send one lightweight request per configured OpenAI-compatible provider. Reports reachability and latency; keys are only reported as present or absent, never printed.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Only check this provider."
+          },
+          "timeout": {
+            "type": "number",
+            "description": "Per-provider timeout in seconds."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_synthesize",
+      "title": "Run teacher-driven synthesis",
+      "description": "Generate teacher candidates and validate them. A real (non dry-run) call requires `yes: true`; without it the tool refuses and explains the confirmation rule.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "Estimate teacher calls and tokens without calling the provider."
+          },
+          "sample": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Only use the first N tasks."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Synthesis run id to reuse."
+          },
+          "yes": {
+            "type": "boolean",
+            "description": "Required for a non dry-run call: confirms that teacher calls are allowed."
+          },
+          "resume": {
+            "type": "boolean",
+            "description": "Resume an interrupted synthesis run."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_data_validate",
+      "title": "Validate a data source",
+      "description": "Read one data source and report every issue without writing anything. Accepts template:<id>, dir:<path>, file:<path> or synth:<run> sources.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "source": {
+            "type": "string",
+            "description": "Data source, for example template:toy-nlu or dir:./samples."
+          },
+          "schema": {
+            "type": "string",
+            "description": "Inline JSON schema or a path to a schema file that overlays the domain pack for this check."
+          },
+          "merge": {
+            "type": "string",
+            "description": "Merge template name, for example template:toy-nlu."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_data_freeze",
+      "title": "Freeze a data version",
+      "description": "Validate one data source and freeze it as a content-addressed Data Version under the work root. Warnings do not block; errors do.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable name for this data version (required)."
+          },
+          "source": {
+            "type": "string",
+            "description": "Data source, for example template:toy-nlu or dir:./samples."
+          },
+          "merge": {
+            "type": "string",
+            "description": "Merge template name, for example template:toy-nlu."
+          },
+          "include_warnings": {
+            "type": "boolean",
+            "description": "Keep rows that only produce warnings."
+          },
+          "ignore_errors": {
+            "type": "boolean",
+            "description": "Freeze despite validation errors (not recommended)."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "ds_train",
+      "title": "Run the training stage",
+      "description": "Plan or run the training stage for the latest (or named) run. `dry_run` shows the dataset, adapter and preset without training.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "Plan the training stage without training."
+          },
+          "adapter": {
+            "type": "string",
+            "description": "Override the training adapter: mock, sft or command."
+          },
+          "preset": {
+            "type": "string",
+            "description": "Override the model preset id."
+          },
+          "data_version": {
+            "type": "string",
+            "description": "Train on this frozen data version instead of the latest one."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Attach the stage to an existing run."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_eval",
+      "title": "Run the evaluation stage",
+      "description": "Evaluate a run against the heldout suite and write predictions plus a summary.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Evaluate this run instead of the latest one."
+          },
+          "target": {
+            "type": "string",
+            "description": "Evaluation target override: mock, local, openai_proxy or a line name."
+          },
+          "data_version": {
+            "type": "string",
+            "description": "Evaluate against this frozen data version."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_gate",
+      "title": "Evaluate the quality gates",
+      "description": "Re-evaluate the configured gates for a run and report every gate with its measured value, operator, threshold and status.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Evaluate the gates for this run instead of the latest one."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_report",
+      "title": "Build the run report",
+      "description": "Rebuild REPORT.md and report.json for a run: verdict, numbers, gate table and failed examples.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Build the report for this run instead of the latest one."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_run",
+      "title": "Run the pipeline",
+      "description": "Execute the configured stages from ingest to report and return per-stage status, verdict and artifact paths. Mock adapters need no GPU or network.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "from": {
+            "type": "string",
+            "description": "First stage to run: ingest, synthesize, render, mix, train, eval, gate or report."
+          },
+          "to": {
+            "type": "string",
+            "description": "Last stage to run (inclusive)."
+          },
+          "run_id": {
+            "type": "string",
+            "description": "Run id. With both `from` and `to` an existing run is resumed over that stage range."
+          },
+          "data_version": {
+            "type": "string",
+            "description": "Run against this frozen data version instead of the latest one."
+          },
+          "adapter": {
+            "type": "string",
+            "description": "Override the training adapter: mock, sft or command."
+          },
+          "preset": {
+            "type": "string",
+            "description": "Override the model preset id."
+          },
+          "created_by": {
+            "type": "string",
+            "enum": [
+              "cli",
+              "ui",
+              "agent"
+            ],
+            "description": "Who started the run; defaults to agent."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_status",
+      "title": "Show project status",
+      "description": "Read-only project summary: configuration path, work root, data-version count and the latest runs with status and verdict.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_serve_info",
+      "title": "Describe the local services",
+      "description": "Read-only aggregate without starting anything: project and config paths, Studio and gateway ports, work root, latest runs, and whether the Studio API and the gateway currently answer on loopback. Fields are documented in mcp/README.md.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "timeout_s": {
+            "type": "number",
+            "description": "Per-probe timeout in seconds (default 0.75, maximum 5)."
+          }
+        }
+      }
+    },
+    {
+      "name": "ds_gateway_action",
+      "title": "Switch, reload or auto-update an inference line",
+      "description": "Ask the running Studio API to switch a line to a checkpoint, reload a line, or toggle its auto-update flag. The Studio proxy applies the gateway admin key from its own keys file; this tool never accepts or stores an admin key. Unreachable service returns a readable error and next steps.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cwd": {
+            "type": "string",
+            "description": "Project directory the command runs in (default: the MCP server working directory)."
+          },
+          "config": {
+            "type": "string",
+            "description": "Configuration path relative to cwd (default: <cwd>/distill.yaml)."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "switch",
+              "reload",
+              "auto-update"
+            ],
+            "description": "Admin action to request."
+          },
+          "line": {
+            "type": "string",
+            "description": "Inference line name from distill.yaml (for example default)."
+          },
+          "candidate": {
+            "type": "string",
+            "description": "Candidate checkpoint directory name for switch, relative to the line checkpoint root."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Required for auto-update: turn auto-update on or off."
+          },
+          "path": {
+            "type": "string",
+            "description": "Checkpoint path for switch, absolute or relative to the line checkpoint root. Use either candidate or path."
+          }
+        },
+        "required": [
+          "action",
+          "line"
+        ]
+      }
+    }
+  ]
+}

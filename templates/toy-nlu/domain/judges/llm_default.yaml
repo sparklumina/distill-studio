@@ -1,0 +1,10 @@
+# Companion rules for llm_default.md. They are hashed into the judge cache key,
+# so editing them invalidates cached verdicts. The provider sees the template
+# only; these notes document how the score should be read.
+name: llm_default
+version: 1
+pass_threshold: 0.5
+criteria:
+  - intent must match the reference intent
+  - slots must match the reference slot map
+  - extra keys in the prediction are acceptable only when the slots still match

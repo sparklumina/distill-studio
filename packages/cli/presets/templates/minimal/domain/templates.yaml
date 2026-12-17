@@ -1,0 +1,26 @@
+# Chat template shared by training rendering and inference prompting.
+# Placeholders: {text} (the request), {answer} (the reference JSON answer).
+chat:
+  - role: system
+    content: |-
+      You classify a short note request and extract its topic.
+      Respond with only a JSON object like {"intent": "note", "slots": {"topic": "garden"}}.
+  - role: user
+    content: '{text}'
+  - role: assistant
+    content: '{answer}'
+# The evaluation prompt is the inference prompt: one source for both paths.
+prompt_template: |-
+  Classify the note request into the note intent and extract its topic.
+  Respond with only a JSON object {"intent": "note", "slots": {"topic": "..."}}.
+  Request: {text}
+eval:
+  prompt_template: |-
+    Classify the note request into the note intent and extract its topic.
+    Respond with only a JSON object {"intent": "note", "slots": {"topic": "..."}}.
+    Request: {text}
+inference:
+  prompt_template: |-
+    Classify the note request into the note intent and extract its topic.
+    Respond with only a JSON object {"intent": "note", "slots": {"topic": "..."}}.
+    Request: {text}
