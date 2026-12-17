@@ -109,5 +109,5 @@ test/                          node:test suite, including template parity
 npm test        # node --test test/*.test.js
 ```
 
-Version `0.0.1` until a changeset bumps it. The package is ESM, requires Node 18
-or newer and has no dependencies.
+Version `0.1.0`. The package is ESM, requires Node 18 or newer and has no
+dependencies.
