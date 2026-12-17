@@ -8,11 +8,13 @@ Distill Studio 本来就是给智能体驱动的：每条 CLI 命令都接受 `-
 
 ```sh
 # 1. 安装 CLI（二选一）
-npm install -g distill-studio
+npm install -g ./dist/distill-studio-0.1.0.tgz      # Release 资产；发布到 npm 后可用 distill-studio
 node packages/cli/bin/distill-studio.js --version   # 仓库检出里
 
 # 2. 让 CLI 指向装有 pipeline 的 Python 3.10+
 export DISTILL_STUDIO_PYTHON=/path/to/python3
+# Release 资产：pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+# 或仓库检出：pip install -e ./packages/pipeline -e ./packages/server
 distill-studio doctor --json
 ```
 
@@ -124,15 +126,15 @@ scripts/verify-harness.sh all --allow-skip
 
 ## 常见问题
 
-| 现象                                          | 原因                                             | 修法                                                                                          |
-| --------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `doctor` 的 `python` 是 `fail`                | `PATH` 上没有 Python 3.10+。                     | 装 Python，或设 `DISTILL_STUDIO_PYTHON`。                                                     |
-| `env_pipeline_missing`                        | Python 可用，但没装 pipeline。                   | `python3 -m pip install distill-studio-pipeline`（检出里用 `-e ./packages/pipeline`）。       |
-| `serve`/`gateway` 报 `env_server_missing`     | server 包不可导入。                              | `python3 -m pip install distill-studio-server`。                                              |
-| 安装到处报 `manual`                           | 没找到 skill 源（旧 CLI，或拷来的目录树）。      | 重装 `distill-studio`、在检出里运行，或设 `DISTILL_STUDIO_SOURCE`。                           |
-| 安装器拒绝已存在的 skill                      | 那个文件不是 Distill Studio 写的。               | 手工合并，或用 `--project` 装到别处。                                                         |
-| `ds_gateway_action` 返回 `studio_unreachable` | Studio API 没运行。                              | `distill-studio serve` 后重试。                                                               |
-| MCP 客户端看不到工具                          | 服务启动时带了额外参数，或 stdout 被包装器吃掉。 | 不带参数启动 `distill-studio mcp`，别碰 stdout。                                              |
-| Windows / WSL                                 | 路径和解释器不在同一侧。                         | 在 WSL2 里装 Node 和 Python，`DISTILL_STUDIO_PYTHON` 指向 Linux 解释器，MCP 也在 WSL 里配置。 |
+| 现象                                          | 原因                                             | 修法                                                                                                                                                                    |
+| --------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `doctor` 的 `python` 是 `fail`                | `PATH` 上没有 Python 3.10+。                     | 装 Python，或设 `DISTILL_STUDIO_PYTHON`。                                                                                                                               |
+| `env_pipeline_missing`                        | Python 可用，但没装 pipeline。                   | 装 Release 的 wheel（`./dist/distill_studio_pipeline-*.whl`），或发布到 PyPI 后 `python3 -m pip install distill-studio-pipeline`（检出里用 `-e ./packages/pipeline`）。 |
+| `serve`/`gateway` 报 `env_server_missing`     | server 包不可导入。                              | 装 Release 的 wheel（`./dist/distill_studio_server-*.whl`），或发布到 PyPI 后 `python3 -m pip install distill-studio-server`。                                          |
+| 安装到处报 `manual`                           | 没找到 skill 源（旧 CLI，或拷来的目录树）。      | 重装 `distill-studio`、在检出里运行，或设 `DISTILL_STUDIO_SOURCE`。                                                                                                     |
+| 安装器拒绝已存在的 skill                      | 那个文件不是 Distill Studio 写的。               | 手工合并，或用 `--project` 装到别处。                                                                                                                                   |
+| `ds_gateway_action` 返回 `studio_unreachable` | Studio API 没运行。                              | `distill-studio serve` 后重试。                                                                                                                                         |
+| MCP 客户端看不到工具                          | 服务启动时带了额外参数，或 stdout 被包装器吃掉。 | 不带参数启动 `distill-studio mcp`，别碰 stdout。                                                                                                                        |
+| Windows / WSL                                 | 路径和解释器不在同一侧。                         | 在 WSL2 里装 Node 和 Python，`DISTILL_STUDIO_PYTHON` 指向 Linux 解释器，MCP 也在 WSL 里配置。                                                                           |
 
 权限提示：智能体执行 `distill-studio` 可能需要授权，按项目目录授予即可；CLI 只写项目的 work root。完整表格见 [`docs/HARNESSES.md`](../HARNESSES.md)。

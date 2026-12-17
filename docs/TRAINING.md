@@ -55,18 +55,25 @@ shows up immediately.
 
 ### 0.2 Install the Python engine
 
-Install from PyPI, not from a repository checkout, when you are a user rather
-than a contributor:
+Until the packages are published on PyPI, install the two wheels attached to the
+GitHub Release (see the repository README Quickstart):
 
 ```sh
-python3 -m pip install distill-studio-server distill-studio-pipeline
+gh release download v0.1.0 -R sparklumina/distill-studio -D ./dist
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
 ```
+
+Once published on PyPI, `python3 -m pip install distill-studio-server distill-studio-pipeline`
+is the equivalent command; from a repository checkout, contributors install
+editable with `pip install -e ./packages/server -e ./packages/pipeline`.
 
 That is the mock-capable engine. Real training additionally needs the training
 extra, which pulls `torch`, `transformers`, `trl` and `peft`:
 
 ```sh
 python3 -m pip install 'distill-studio-pipeline[train]'
+# from the downloaded wheels instead:
+#   python3 -m pip install --find-links ./dist 'distill-studio-pipeline[train]'
 ```
 
 Run both commands with the same interpreter, and use the one named by
@@ -75,8 +82,12 @@ the MPS-capable `torch` build; there is nothing else to configure.
 
 ### 0.3 Install the CLI and the Studio UI
 
+From the same release assets (current):
+
 ```sh
-npm install -g distill-studio @sparklumina/distill-studio
+npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
+# equivalent, once published on npm:
+#   npm install -g distill-studio @sparklumina/distill-studio
 ```
 
 `distill-studio` is the CLI; `@sparklumina/distill-studio` is the Studio web app.
@@ -107,19 +118,16 @@ and the container image always share that number — see `docs/RELEASE.md`.
 
 ### 0.4 Create a project
 
+From the release assets (current):
+
 ```sh
-npx create-distill-studio demo --template toy-nlu
+npx ./dist/create-distill-studio-0.1.0.tgz demo --template toy-nlu
 cd demo
 ```
 
-The generator is offline: it copies a self-contained project (`distill.yaml`, a
-`domain/` pack, a README, `.gitignore`) and installs nothing.
-
-From an unpublished checkout, use the packed tarball instead:
-
-```sh
-npx /path/to/create-distill-studio-<version>.tgz demo --template toy-nlu
-```
+Once published on npm, `npx create-distill-studio demo --template toy-nlu` is
+the equivalent. The generator is offline: it copies a self-contained project
+(`distill.yaml`, a `domain/` pack, a README, `.gitignore`) and installs nothing.
 
 Inside a repository checkout you can also skip npm entirely:
 
@@ -164,16 +172,16 @@ distill-studio doctor --json
 Exit code 0 means no item is `fail`. `warn` items are normal on a demo machine.
 The envelope's `data.items` is an array; read it one row at a time.
 
-| Item               | `ok` means                                                 | `warn` / `fail` means                                     | What to do                                                                   |
-| ------------------ | ---------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `node`             | Node.js 18 or newer                                        | `fail`: older than 18                                     | Install Node 18+ (CI uses 22).                                               |
-| `python`           | A usable Python 3.10+ was found                            | `fail`: none found or `DISTILL_STUDIO_PYTHON` is unusable | Install Python 3.10+, or export `DISTILL_STUDIO_PYTHON`.                     |
-| `pipeline_package` | That interpreter imports `distill_studio_pipeline`         | `fail`: package missing for that interpreter              | `python3 -m pip install distill-studio-pipeline`, into the same interpreter. |
-| `gpu`              | A usable accelerator was found: NVIDIA, or Apple MPS       | `warn`: no usable accelerator for that interpreter        | See the three outcomes below.                                                |
-| `disk`             | The work root is writable and has free space               | `warn`: under 1 GiB free; `fail`: not writable            | Free space or fix `paths.work_root`.                                         |
-| `ports`            | `service.port` (8427) and `inference.port` (8440) are free | `warn`: one is busy; `skip`: probing unsupported          | Stop the process or change the port in `distill.yaml`.                       |
-| `model_weights`    | `paths.models_dir/<training.preset>` exists                | `warn`: weights missing; `skip`: no preset set            | `distill-studio models download-guide <preset>` and run a printed command.   |
-| `vllm`             | `import vllm` worked in the same interpreter               | `warn`: vLLM not installed                                | Only needed for `mode: vllm` lines: `python3 -m pip install vllm`.           |
+| Item               | `ok` means                                                 | `warn` / `fail` means                                     | What to do                                                                                                                                                  |
+| ------------------ | ---------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node`             | Node.js 18 or newer                                        | `fail`: older than 18                                     | Install Node 18+ (CI uses 22).                                                                                                                              |
+| `python`           | A usable Python 3.10+ was found                            | `fail`: none found or `DISTILL_STUDIO_PYTHON` is unusable | Install Python 3.10+, or export `DISTILL_STUDIO_PYTHON`.                                                                                                    |
+| `pipeline_package` | That interpreter imports `distill_studio_pipeline`         | `fail`: package missing for that interpreter              | `python3 -m pip install distill-studio-pipeline` (or the Release wheel `./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl`), into the same interpreter. |
+| `gpu`              | A usable accelerator was found: NVIDIA, or Apple MPS       | `warn`: no usable accelerator for that interpreter        | See the three outcomes below.                                                                                                                               |
+| `disk`             | The work root is writable and has free space               | `warn`: under 1 GiB free; `fail`: not writable            | Free space or fix `paths.work_root`.                                                                                                                        |
+| `ports`            | `service.port` (8427) and `inference.port` (8440) are free | `warn`: one is busy; `skip`: probing unsupported          | Stop the process or change the port in `distill.yaml`.                                                                                                      |
+| `model_weights`    | `paths.models_dir/<training.preset>` exists                | `warn`: weights missing; `skip`: no preset set            | `distill-studio models download-guide <preset>` and run a printed command.                                                                                  |
+| `vllm`             | `import vllm` worked in the same interpreter               | `warn`: vLLM not installed                                | Only needed for `mode: vllm` lines: `python3 -m pip install vllm`.                                                                                          |
 
 `warn` is informational: a mock demo passes with `gpu`, `model_weights` and
 `vllm` all warning. Only `fail` sets exit code 4.
@@ -448,9 +456,14 @@ people are using.
 
 ### 2.2 Install the engine and the training extra
 
+Install the engine from the release wheels (see 0.2), or once published on PyPI
+run `python3 -m pip install distill-studio-server distill-studio-pipeline`,
+then the training extra:
+
 ```sh
-python3 -m pip install distill-studio-server distill-studio-pipeline
-python3 -m pip install 'distill-studio-pipeline[train]'
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+# training extra from the downloaded wheels (once published on PyPI: pip install 'distill-studio-pipeline[train]')
+python3 -m pip install --find-links ./dist 'distill-studio-pipeline[train]'
 ```
 
 Use a virtual environment (`python3 -m venv .venv && . .venv/bin/activate`) or a
@@ -847,8 +860,8 @@ directories.
 | `ports` warns: inference 8440 busy                                          | A gateway is already running, or another service took the port.                                                                                  | Reuse the running gateway, or change `inference.port` (and `--port` for `gateway`).                                                                                                                       |
 | Supervisor exits: `Address already in use` on 8443                          | An older gateway still owns the supervisor control port.                                                                                         | Stop that process (`lsof -i :8443`), then start again. The wrapper does not forward `--control-port`; use `distill-studio-gateway` or `serve_gateway.sh --control-port N` if you truly need another port. |
 | `error [invalid_value]: No data version is frozen yet` on `run`             | The project has no frozen data version.                                                                                                          | `distill-studio data freeze --name toy-v1 --source template:toy-nlu`, then `run` again.                                                                                                                   |
-| `env_python_missing` / `env_pipeline_missing`                               | The CLI cannot find Python 3.10+, or that interpreter lacks the pipeline.                                                                        | Install both, or `export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python`.                                                                                                                                 |
-| `env_server_missing` from `serve` / `gateway`                               | The server package is not installed for the selected interpreter.                                                                                | `python3 -m pip install distill-studio-server`.                                                                                                                                                           |
+| `env_python_missing` / `env_pipeline_missing`                               | The CLI cannot find Python 3.10+, or that interpreter lacks the pipeline.                                                                        | Install both (Release wheels, or `pip install distill-studio-server distill-studio-pipeline`), or `export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python`.                                                |
+| `env_server_missing` from `serve` / `gateway`                               | The server package is not installed for the selected interpreter.                                                                                | Install the Release wheel `./dist/distill_studio_server-0.1.0-py3-none-any.whl` (or `python3 -m pip install distill-studio-server` once published on PyPI).                                               |
 | A run is slow and the step bar barely moves                                 | Micro batch 1 with a large `max_len`, or MPS.                                                                                                    | Raise `micro_batch` on CUDA, lower `max_len`, and expect a Mac to be slow.                                                                                                                                |
 
 Exit codes are the same everywhere: `0` ok, `1` execution failure, `2`

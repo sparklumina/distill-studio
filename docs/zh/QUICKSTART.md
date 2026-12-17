@@ -6,18 +6,30 @@
 
 **这一页是五分钟的 mock 版本。** 想在自有硬件上真实训练 — Apple 芯片、带 NVIDIA GPU 的 Linux、把结果放到网关后面服务并评测 — 请改看 [TRAINING.md](TRAINING.md)：它从同样的安装步骤开始，再加上训练依赖、模型权重和一次模型下载。
 
-有两条路径：从 npm 包创建项目，或者在仓库检出里工作。选一条。
+有两条路径：从 Release 资产安装（当前可用），或者在仓库检出里工作。选一条。
 
 ## 1. 创建项目
 
-### 路径 A — 从 npm（推荐）
+### 路径 A — 从 Release 资产（当前可用）
+
+每个 GitHub Release 附带 3 个 npm tarball 和 2 个 Python wheel。先下载一次，之后全程离线：
 
 ```sh
-npm create distill-studio@latest my-studio -- --template toy-nlu
+gh release download v0.1.0 -R sparklumina/distill-studio -D ./dist
+# 或者从 release 页面下载同样的 5 个文件：
+# https://github.com/sparklumina/distill-studio/releases/latest
+```
+
+用生成器的 tarball 创建项目：
+
+```sh
+npx ./dist/create-distill-studio-0.1.0.tgz my-studio --template toy-nlu
 cd my-studio
 ```
 
-`npm create distill-studio` 会解析到 `create-distill-studio` 包。它复制一个自包含的项目 — `distill.yaml`、一个 `domain/` 领域包、一个 README 和 `.gitignore` — 不安装任何东西。其他模板是 `structured-extract`、`chat-assistant` 和 `minimal`，用 `--template <id>` 指定。退出码 0，并打印 `Created 12 file(s)`（`toy-nlu` 模板）。
+`create-distill-studio` 复制一个自包含的项目 — `distill.yaml`、一个 `domain/` 领域包、一个 README 和 `.gitignore` — 不安装任何东西。其他模板是 `structured-extract`、`chat-assistant` 和 `minimal`，用 `--template <id>` 指定。退出码 0，并打印 `Created 12 file(s)`（`toy-nlu` 模板）。
+
+等包发布到 npm 之后，`npm create distill-studio@latest my-studio -- --template toy-nlu` 是等价的一行命令。
 
 ### 路径 B — 从仓库检出
 
@@ -35,21 +47,22 @@ cd my-studio
 
 ## 2. 安装 Python 引擎和 CLI
 
-Python 引擎是两个发行包，CLI 和 Studio 界面是两个独立的 npm 包：
+Python 引擎是两个发行包，CLI 和 Studio 界面是两个独立的 npm 包。registry 发布之前，从第 1 步下载的 Release 资产安装（在项目目录 `my-studio` 里，下载的 `dist/` 是 `../dist`）：
 
 ```sh
-pip install distill-studio-server distill-studio-pipeline
-npm install -g distill-studio @sparklumina/distill-studio
-# 或者用 npx 运行 CLI，并把界面装进项目：
-#   npm install @sparklumina/distill-studio
+pip install ../dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ../dist/distill_studio_server-0.1.0-py3-none-any.whl
+npm install -g ../dist/distill-studio-0.1.0.tgz ../dist/sparklumina-distill-studio-0.1.0.tgz
+# 发布到 PyPI 和 npm 之后等价于：
+#   pip install distill-studio-server distill-studio-pipeline
+#   npm install -g distill-studio @sparklumina/distill-studio
 ```
 
-两个 npm 包都装上后，`distill-studio serve` 会自动找到并托管 Studio 界面，无论它们是全局安装还是在项目的 `node_modules` 下。没有 web 包时，`serve` 仍然启动 API，`/` 返回一段 JSON 提示，说明该装什么。
+`pip install --find-links ../dist distill-studio-server distill-studio-pipeline` 安装的是同样的两个 wheel。两个 npm 包都装上后，`distill-studio serve` 会自动找到并托管 Studio 界面，无论它们是全局安装还是在项目的 `node_modules` 下。没有 web 包时，`serve` 仍然启动 API，`/` 返回一段 JSON 提示，说明该装什么。
 
-在仓库检出里，第一条 `pip install` 换成 `pip install -e ./packages/server -e ./packages/pipeline`。如果引擎装在虚拟环境里，让 CLI 指向那个解释器：
+在仓库检出里，第一条 `pip install` 换成 `pip install -e ../packages/server -e ../packages/pipeline`。如果引擎装在虚拟环境里，让 CLI 指向那个解释器：
 
 ```sh
-export DISTILL_STUDIO_PYTHON="$PWD/.venv/bin/python"
+export DISTILL_STUDIO_PYTHON="$PWD/../.venv/bin/python"
 ```
 
 确认环境。退出码 0 表示所有必需项都是 `ok`；对这次 mock 演示来说，`gpu`、`model_weights` 和 `vllm` 是 `warn` 也正常。

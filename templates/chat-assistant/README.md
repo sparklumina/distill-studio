@@ -64,8 +64,9 @@ even when `models.judge.kind` is set to `llm`.
 ## Run it
 
 ```sh
-python3 -m pip install distill-studio-pipeline distill-studio-server
-npm install -g distill-studio @sparklumina/distill-studio
+# run from the folder that holds the downloaded release assets (./dist); once published on PyPI and npm the package names work directly
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
 distill-studio validate
 distill-studio data freeze --name chat-v1 --source template:chat-assistant
 distill-studio run --json

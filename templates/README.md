@@ -28,15 +28,21 @@ Every template contains:
 ## Scaffold one
 
 ```sh
-npx create-distill-studio my-studio --template toy-nlu
+# install from the release assets (download them first; see the repository README Quickstart)
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
+npx ./dist/create-distill-studio-0.1.0.tgz my-studio --template toy-nlu
 cd my-studio
-python3 -m pip install distill-studio-pipeline distill-studio-server
-npm install -g distill-studio @sparklumina/distill-studio
 distill-studio validate
 distill-studio data freeze --name toy-v1 --source template:toy-nlu
 distill-studio run --json
 distill-studio serve
 ```
+
+Once the packages are published on npm and PyPI, `npx create-distill-studio`,
+`pip install distill-studio-pipeline distill-studio-server` and
+`npm install -g distill-studio @sparklumina/distill-studio` are the equivalent
+registry commands.
 
 Replace `toy-nlu` with `structured-extract`, `chat-assistant` or `minimal`, and
 use `--template <id>` the same way with `distill-studio init <dir>`. The freeze

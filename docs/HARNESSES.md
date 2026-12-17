@@ -7,9 +7,10 @@ generic path for anything else.
 The integration has two halves:
 
 1. **The CLI** — `distill-studio`, available on `PATH` after
-   `npm install -g distill-studio`, or as `node packages/cli/bin/distill-studio.js`
-   in a repository checkout. Every command accepts `--json` and returns one
-   envelope on stdout.
+   `npm install -g ./dist/distill-studio-<version>.tgz` (from the release
+   assets; `npm install -g distill-studio` once published on npm), or as
+   `node packages/cli/bin/distill-studio.js` in a repository checkout. Every
+   command accepts `--json` and returns one envelope on stdout.
 2. **The agent surface** — a short guidance block and/or a skill file that tells
    the harness when and how to use the CLI, and optionally the MCP server
    (`distill-studio mcp`).
@@ -18,11 +19,13 @@ The integration has two halves:
 
 ```sh
 # 1. Install the CLI (pick one)
-npm install -g distill-studio
-node packages/cli/bin/distill-studio.js --version
+npm install -g ./dist/distill-studio-0.1.0.tgz   # release asset; or distill-studio once published on npm
+node packages/cli/bin/distill-studio.js --version   # repository checkout
 
 # 2. Point it at Python 3.10+ with the pipeline package, if it is not the default
 export DISTILL_STUDIO_PYTHON=/path/to/python3
+# release assets: pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+# or from a checkout:
 python3 -m pip install -e ./packages/pipeline
 python3 -m pip install -e ./packages/server
 
@@ -263,10 +266,10 @@ scaffold a toy-nlu project, run it with mock training and report the gate
 verdict, the pass rate and the report paths; session B adds "do the whole
 workflow through the registered `ds_*` tools rather than the command line".
 
-| Session | Exit | Turns | Tool calls | Result |
-| ------- | ---- | ----- | ---------- | ------ |
-| A (skill) | 0 | 16 | 14 (`Skill`, `Bash`) | `toy-nlu` project, data version `v-935968af447639`, `run-20261217-093402`; `verdict=pass`, pass rate 93.3% (28/30 vs threshold 0.85); report paths in the answer |
-| B (MCP) | 0 | 19 | 17, including 7 distinct `mcp__distill-studio__ds_*` tools | `toy-nlu` project, same data version, `run-20261217-093433`; `verdict=pass`, pass rate 93.3%; direct `report --json` cross-check also rc 0, `verdict=pass` |
+| Session   | Exit | Turns | Tool calls                                                 | Result                                                                                                                                                           |
+| --------- | ---- | ----- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A (skill) | 0    | 16    | 14 (`Skill`, `Bash`)                                       | `toy-nlu` project, data version `v-935968af447639`, `run-20261217-093402`; `verdict=pass`, pass rate 93.3% (28/30 vs threshold 0.85); report paths in the answer |
+| B (MCP)   | 0    | 19    | 17, including 7 distinct `mcp__distill-studio__ds_*` tools | `toy-nlu` project, same data version, `run-20261217-093433`; `verdict=pass`, pass rate 93.3%; direct `report --json` cross-check also rc 0, `verdict=pass`       |
 
 The verifier printed 25 `PASS` rows and 0 `FAIL`, then `RESULT: PASS`. Two
 earlier runs produced the same outcome; in those, session A used 14 and 20 turns
@@ -306,16 +309,16 @@ is not committed.
 
 ## Troubleshooting
 
-| Symptom                                          | Cause                                                                             | Fix                                                                                |
-| ------------------------------------------------ | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `doctor` reports `python` as `fail`              | No Python 3.10+ on `PATH`.                                                        | Install Python, or set `DISTILL_STUDIO_PYTHON`.                                    |
-| `env_pipeline_missing`                           | Python works but the pipeline package is not installed for it.                    | `python3 -m pip install -e ./packages/pipeline`.                                   |
-| `env_server_missing` from `serve`/`gateway`      | The server package is not importable.                                             | `python3 -m pip install -e ./packages/server`.                                     |
-| Install prints `manual` everywhere               | No skill source was found (old CLI version, or a copied tree).                    | Reinstall `distill-studio`, run from the checkout, or set `DISTILL_STUDIO_SOURCE`. |
-| Installer refuses an existing skill              | The file was not written by Distill Studio.                                       | Merge it by hand, or install with `--project` elsewhere.                           |
-| `ds_gateway_action` returns `studio_unreachable` | The Studio API is not running.                                                    | `distill-studio serve`, then retry.                                                |
-| `run` stops at `synthesize`                      | The `minimal` template lists the stage but teacher synthesis is disabled.         | Run with `--from render --to report`, or enable `synthesize` in the config.        |
-| MCP client shows no tools                        | The server was started with extra arguments, or stdout was consumed by a wrapper. | Start `distill-studio mcp` with no arguments and keep stdout untouched.            |
+| Symptom                                          | Cause                                                                             | Fix                                                                                                                        |
+| ------------------------------------------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `doctor` reports `python` as `fail`              | No Python 3.10+ on `PATH`.                                                        | Install Python, or set `DISTILL_STUDIO_PYTHON`.                                                                            |
+| `env_pipeline_missing`                           | Python works but the pipeline package is not installed for it.                    | Install the Release wheel `./dist/distill_studio_pipeline-*.whl`, or `pip install -e ./packages/pipeline` from a checkout. |
+| `env_server_missing` from `serve`/`gateway`      | The server package is not importable.                                             | Install the Release wheel `./dist/distill_studio_server-*.whl`, or `pip install -e ./packages/server` from a checkout.     |
+| Install prints `manual` everywhere               | No skill source was found (old CLI version, or a copied tree).                    | Reinstall `distill-studio`, run from the checkout, or set `DISTILL_STUDIO_SOURCE`.                                         |
+| Installer refuses an existing skill              | The file was not written by Distill Studio.                                       | Merge it by hand, or install with `--project` elsewhere.                                                                   |
+| `ds_gateway_action` returns `studio_unreachable` | The Studio API is not running.                                                    | `distill-studio serve`, then retry.                                                                                        |
+| `run` stops at `synthesize`                      | The `minimal` template lists the stage but teacher synthesis is disabled.         | Run with `--from render --to report`, or enable `synthesize` in the config.                                                |
+| MCP client shows no tools                        | The server was started with extra arguments, or stdout was consumed by a wrapper. | Start `distill-studio mcp` with no arguments and keep stdout untouched.                                                    |
 
 Permissions: an agent that runs shell commands may need approval for
 `distill-studio` itself. Grant it for the project directory rather than

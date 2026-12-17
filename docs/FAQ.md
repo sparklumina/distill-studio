@@ -21,7 +21,9 @@ Python works, but that interpreter cannot import `distill_studio_pipeline`.
 Install the engine into the same interpreter:
 
 ```sh
-pip install distill-studio-pipeline distill-studio-server   # or: pip install -e ./packages/pipeline
+pip install ./dist/distill_studio_pipeline-*.whl ./dist/distill_studio_server-*.whl   # release assets
+# or, once published on PyPI: pip install distill-studio-pipeline distill-studio-server
+# or from a checkout: pip install -e ./packages/pipeline
 ```
 
 `distill-studio doctor --json` shows which item failed and prints a fix.
@@ -29,9 +31,11 @@ pip install distill-studio-pipeline distill-studio-server   # or: pip install -e
 ### `template_not_found`
 
 The template id was valid but no template directory was on disk. Reinstall the
-CLI (`npm install -g distill-studio@latest`), or run inside a repository
-checkout. A truly unknown id reports `unsupported_template` and lists the four
-valid ids: `toy-nlu`, `structured-extract`, `chat-assistant`, `minimal`.
+CLI from the release tarball (`npm install -g ./dist/distill-studio-<version>.tgz`,
+or `npm install -g distill-studio@latest` once published on npm), or run inside
+a repository checkout. A truly unknown id reports `unsupported_template` and
+lists the four valid ids: `toy-nlu`, `structured-extract`, `chat-assistant`,
+`minimal`.
 
 ### `skills install` reports `manual` for everything
 
@@ -171,15 +175,24 @@ exit code: 0 ok, 1 execution failure, 2 config/usage, 3 gate failed,
 
 ### How do I upgrade or roll back?
 
-Install the explicit release version:
+Until the registries are published, download the release assets for that version
+from the release page and install them explicitly:
+
+```sh
+gh release download v<version> -R sparklumina/distill-studio -D ./dist
+npm install -g ./dist/distill-studio-<version>.tgz ./dist/sparklumina-distill-studio-<version>.tgz
+pip install ./dist/distill_studio_server-<version>-py3-none-any.whl ./dist/distill_studio_pipeline-<version>-py3-none-any.whl
+```
+
+Once published on npm and PyPI, the explicit-version commands are:
 
 ```sh
 npm install -g distill-studio@<version>
 pip install distill-studio-server==<version> distill-studio-pipeline==<version>
 ```
 
-All three release surfaces share one version number; see `docs/RELEASE.md` for
-the rollback rules. Project data stays compatible within the version-1
+All release surfaces share one version number; see `docs/RELEASE.md` for the
+rollback rules. Project data stays compatible within the version-1
 configuration contract.
 
 ## Related

@@ -10,23 +10,37 @@ behind the gateway and evaluating it — follow `docs/TRAINING.md` instead; it
 starts from the same install and adds the training extra, the weights and the
 model download.
 
-There are two ways in: scaffold a project from the npm package, or work inside a
-repository checkout. Pick one.
+There are two ways in: install from the release assets (current), or work
+inside a repository checkout. Pick one.
 
 ## 1. Create a project
 
-### Path A — from npm (recommended)
+### Path A — from the release assets (current)
+
+Each GitHub Release ships three npm tarballs and two Python wheels. Download
+them once; from here on everything runs offline:
 
 ```sh
-npm create distill-studio@latest my-studio -- --template toy-nlu
+gh release download v0.1.0 -R sparklumina/distill-studio -D ./dist
+# or download the same five files from
+# https://github.com/sparklumina/distill-studio/releases/latest
+```
+
+Scaffold a project from the scaffolder tarball:
+
+```sh
+npx ./dist/create-distill-studio-0.1.0.tgz my-studio --template toy-nlu
 cd my-studio
 ```
 
-`npm create distill-studio` resolves to the `create-distill-studio` package. It
-copies a self-contained project — `distill.yaml`, a `domain/` pack, a README and
-`.gitignore` — and installs nothing. The other templates are
-`structured-extract`, `chat-assistant` and `minimal`; pass
+`create-distill-studio` copies a self-contained project — `distill.yaml`, a
+`domain/` pack, a README and `.gitignore` — and installs nothing. The other
+templates are `structured-extract`, `chat-assistant` and `minimal`; pass
 `--template <id>`. Exit code 0 prints `Created 12 file(s)` for `toy-nlu`.
+
+Once the packages are published on npm,
+`npm create distill-studio@latest my-studio -- --template toy-nlu` is the
+equivalent one-liner.
 
 ### Path B — from a repository checkout
 
@@ -46,26 +60,31 @@ you installed the CLI globally.
 ## 2. Install the Python engine and the CLI
 
 The Python engine ships as two packages and the CLI and Studio UI are separate
-npm packages:
+npm packages. Until the registries are published, install them from the release
+assets downloaded in step 1 (from the project directory `my-studio`, the
+downloaded `dist/` is `../dist`):
 
 ```sh
-pip install distill-studio-server distill-studio-pipeline
-npm install -g distill-studio @sparklumina/distill-studio
-# or run the CLI with npx and install the UI in the project:
-#   npm install @sparklumina/distill-studio
+pip install ../dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ../dist/distill_studio_server-0.1.0-py3-none-any.whl
+npm install -g ../dist/distill-studio-0.1.0.tgz ../dist/sparklumina-distill-studio-0.1.0.tgz
+# equivalent, once published on PyPI and npm:
+#   pip install distill-studio-server distill-studio-pipeline
+#   npm install -g distill-studio @sparklumina/distill-studio
 ```
 
-Installing both npm packages lets `distill-studio serve` find and host the Studio
-UI automatically, whether they are installed globally or under the project's
-`node_modules`. Without the web package, `serve` still starts the API and `/`
-returns a JSON hint that names the install command.
+`pip install --find-links ../dist distill-studio-server distill-studio-pipeline`
+installs the same two wheels. Installing both npm packages lets
+`distill-studio serve` find and host the Studio UI automatically, whether they
+are installed globally or under the project's `node_modules`. Without the web
+package, `serve` still starts the API and `/` returns a JSON hint that names the
+install command.
 
-Inside the repository checkout, `pip install -e ./packages/server -e
-./packages/pipeline` replaces the first line. If the engine is installed in a
+Inside the repository checkout, `pip install -e ../packages/server -e
+../packages/pipeline` replaces the first line. If the engine is installed in a
 virtual environment, point the CLI at that interpreter:
 
 ```sh
-export DISTILL_STUDIO_PYTHON="$PWD/.venv/bin/python"
+export DISTILL_STUDIO_PYTHON="$PWD/../.venv/bin/python"
 ```
 
 Confirm the setup. Exit code 0 means every required item is `ok`; `gpu`,

@@ -22,12 +22,13 @@ independent of the monorepo.
 
 ## Run it
 
-Install the Python engine and the Node CLI (public names, or editable from the
-monorepo):
+Install the Python engine and the Node CLI from the release assets (or with the
+public names once published on PyPI and npm, or editable from the monorepo):
 
 ```sh
-python3 -m pip install distill-studio-pipeline distill-studio-server
-npm install -g distill-studio @sparklumina/distill-studio
+# run from the folder that holds the downloaded release assets (./dist); once published on PyPI and npm the package names work directly
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
 ```
 
 The Studio UI ships separately from the CLI. Installing both npm packages lets

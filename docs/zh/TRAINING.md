@@ -39,24 +39,33 @@ export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python
 
 ### 0.2 安装 Python 引擎
 
-如果你是使用者而不是贡献者，从 PyPI 安装，而不是从仓库检出：
+在包发布到 PyPI 之前，从 GitHub Release 附带的两个 wheel 安装（见仓库 README 的快速开始）：
 
 ```sh
-python3 -m pip install distill-studio-server distill-studio-pipeline
+gh release download v0.1.0 -R sparklumina/distill-studio -D ./dist
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
 ```
+
+发布到 PyPI 之后，`python3 -m pip install distill-studio-server distill-studio-pipeline` 是等价命令；从仓库检出开发的贡献者可以用 `pip install -e ./packages/server -e ./packages/pipeline` 以可编辑方式安装。
 
 这是能跑 mock 的引擎。真实训练还需要训练附加依赖（`[train]`），它会拉入 `torch`、`transformers`、`trl` 和 `peft`：
 
 ```sh
 python3 -m pip install 'distill-studio-pipeline[train]'
+# 用下载好的 wheel 时：
+#   python3 -m pip install --find-links ./dist 'distill-studio-pipeline[train]'
 ```
 
 两条命令用同一个解释器，如果你设置了 `DISTILL_STUDIO_PYTHON`，就用它指定的那个。在 Apple 芯片上，同一个附加依赖装的就是支持 MPS 的 `torch` 构建，不需要额外配置。
 
 ### 0.3 安装 CLI 和 Studio 界面
 
+从同一批 Release 资产安装（当前可用）：
+
 ```sh
-npm install -g distill-studio @sparklumina/distill-studio
+npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
+# 发布到 npm 之后等价于：
+#   npm install -g distill-studio @sparklumina/distill-studio
 ```
 
 `distill-studio` 是 CLI；`@sparklumina/distill-studio` 是 Studio web 应用。两个都装，`distill-studio serve` 就能自动托管界面。没有 web 包时，`serve` 仍然启动 API，`/` 返回一段 JSON 提示，说明安装命令。
@@ -81,18 +90,14 @@ distill-studio --version
 
 ### 0.4 创建项目
 
+从 Release 资产创建（当前可用）：
+
 ```sh
-npx create-distill-studio demo --template toy-nlu
+npx ./dist/create-distill-studio-0.1.0.tgz demo --template toy-nlu
 cd demo
 ```
 
-生成器是离线的：它复制一个自包含项目（`distill.yaml`、`domain/` 领域包、README、`.gitignore`），不安装任何东西。
-
-在没有 npm 安装的情况下，也可以用打包好的 tarball：
-
-```sh
-npx /path/to/create-distill-studio-<version>.tgz demo --template toy-nlu
-```
+发布到 npm 之后，`npx create-distill-studio demo --template toy-nlu` 与之等价。生成器是离线的：它复制一个自包含项目（`distill.yaml`、`domain/` 领域包、README、`.gitignore`），不安装任何东西。
 
 在仓库检出内部，也可以完全绕过 npm：
 
@@ -130,16 +135,16 @@ distill-studio doctor --json
 
 退出码 0 表示没有任何一项是 `fail`。在演示机器上 `warn` 是正常的。信封里的 `data.items` 是一个数组，逐行阅读。
 
-| 项                 | `ok` 的含义                                           | `warn` / `fail` 的含义                            | 怎么做                                                                |
-| ------------------ | ----------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------- |
-| `node`             | Node.js 18 或更高                                     | `fail`：低于 18                                   | 装 Node 18+（CI 用 22）。                                             |
-| `python`           | 找到了可用的 Python 3.10+                             | `fail`：没找到，或 `DISTILL_STUDIO_PYTHON` 不可用 | 装 Python 3.10+，或 `export DISTILL_STUDIO_PYTHON`。                  |
-| `pipeline_package` | 该解释器能导入 `distill_studio_pipeline`              | `fail`：该解释器里没有这个包                      | `python3 -m pip install distill-studio-pipeline`，装进同一个解释器。  |
-| `gpu`              | 找到了可用的加速器：NVIDIA 或 Apple MPS               | `warn`：该解释器找不到可用加速器                  | 见下面三种情况。                                                      |
-| `disk`             | work root 可写且有剩余空间                            | `warn`：剩余不足 1 GiB；`fail`：不可写            | 腾空间或修 `paths.work_root`。                                        |
-| `ports`            | `service.port`（8427）和 `inference.port`（8440）空闲 | `warn`：某个被占用；`skip`：不支持探测            | 停掉那个进程，或在 `distill.yaml` 里改端口。                          |
-| `model_weights`    | `paths.models_dir/<training.preset>` 存在             | `warn`：权重缺失；`skip`：没设 preset             | `distill-studio models download-guide <preset>`，再执行它打印的命令。 |
-| `vllm`             | 同一个解释器里 `import vllm` 成功                     | `warn`：没装 vLLM                                 | 只有 `mode: vllm` 的推理线需要：`python3 -m pip install vllm`。       |
+| 项                 | `ok` 的含义                                           | `warn` / `fail` 的含义                            | 怎么做                                                                                                                                              |
+| ------------------ | ----------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node`             | Node.js 18 或更高                                     | `fail`：低于 18                                   | 装 Node 18+（CI 用 22）。                                                                                                                           |
+| `python`           | 找到了可用的 Python 3.10+                             | `fail`：没找到，或 `DISTILL_STUDIO_PYTHON` 不可用 | 装 Python 3.10+，或 `export DISTILL_STUDIO_PYTHON`。                                                                                                |
+| `pipeline_package` | 该解释器能导入 `distill_studio_pipeline`              | `fail`：该解释器里没有这个包                      | `python3 -m pip install distill-studio-pipeline`（或 Release 的 wheel `./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl`），装进同一个解释器。 |
+| `gpu`              | 找到了可用的加速器：NVIDIA 或 Apple MPS               | `warn`：该解释器找不到可用加速器                  | 见下面三种情况。                                                                                                                                    |
+| `disk`             | work root 可写且有剩余空间                            | `warn`：剩余不足 1 GiB；`fail`：不可写            | 腾空间或修 `paths.work_root`。                                                                                                                      |
+| `ports`            | `service.port`（8427）和 `inference.port`（8440）空闲 | `warn`：某个被占用；`skip`：不支持探测            | 停掉那个进程，或在 `distill.yaml` 里改端口。                                                                                                        |
+| `model_weights`    | `paths.models_dir/<training.preset>` 存在             | `warn`：权重缺失；`skip`：没设 preset             | `distill-studio models download-guide <preset>`，再执行它打印的命令。                                                                               |
+| `vllm`             | 同一个解释器里 `import vllm` 成功                     | `warn`：没装 vLLM                                 | 只有 `mode: vllm` 的推理线需要：`python3 -m pip install vllm`。                                                                                     |
 
 `warn` 只是提示：mock 演示在 `gpu`、`model_weights`、`vllm` 都 warn 的情况下照样通过。只有 `fail` 才会让退出码变成 4。
 
@@ -330,9 +335,12 @@ export CUDA_VISIBLE_DEVICES=0
 
 ### 2.2 安装引擎和训练附加依赖
 
+引擎从 Release 的 wheel 安装（见 0.2），发布到 PyPI 之后也可以跑 `python3 -m pip install distill-studio-server distill-studio-pipeline`，然后再装训练附加依赖：
+
 ```sh
-python3 -m pip install distill-studio-server distill-studio-pipeline
-python3 -m pip install 'distill-studio-pipeline[train]'
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+# 训练附加依赖从已下载的 wheel 安装（发布到 PyPI 后：pip install 'distill-studio-pipeline[train]'）
+python3 -m pip install --find-links ./dist 'distill-studio-pipeline[train]'
 ```
 
 用虚拟环境（`python3 -m venv .venv && . .venv/bin/activate`）或专用环境；CUDA 版 `torch` 很大，不要混进系统 Python。
@@ -616,8 +624,8 @@ scripts/verify-harness.sh all --allow-skip
 | `ports` warn：inference 8440 被占用                                         | 已有网关在跑，或别的服务占了端口。                                                                            | 复用正在跑的网关，或改 `inference.port`（`gateway` 传 `--port`）。                                                                                           |
 | 监管进程退出：8443 上 `Address already in use`                              | 旧网关还占着监管控制端口。                                                                                    | 停掉那个进程（`lsof -i :8443`）再启动。包装器不转发 `--control-port`；确实需要别的端口就用 `distill-studio-gateway` 或 `serve_gateway.sh --control-port N`。 |
 | `run` 报 `error [invalid_value]: No data version is frozen yet`             | 项目还没有冻结的数据版本。                                                                                    | `distill-studio data freeze --name toy-v1 --source template:toy-nlu`，再 `run`。                                                                             |
-| `env_python_missing` / `env_pipeline_missing`                               | CLI 找不到 Python 3.10+，或那个解释器没有 pipeline。                                                          | 两个都装，或 `export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python`。                                                                                       |
-| `serve` / `gateway` 报 `env_server_missing`                                 | 选中的解释器里没装 server 包。                                                                                | `python3 -m pip install distill-studio-server`。                                                                                                             |
+| `env_python_missing` / `env_pipeline_missing`                               | CLI 找不到 Python 3.10+，或那个解释器没有 pipeline。                                                          | 两个都装（Release 的 wheel，或 `pip install distill-studio-server distill-studio-pipeline`），或 `export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python`。   |
+| `serve` / `gateway` 报 `env_server_missing`                                 | 选中的解释器里没装 server 包。                                                                                | `python3 -m pip install distill-studio-server`（或 Release 的 wheel `./dist/distill_studio_server-0.1.0-py3-none-any.whl`）。                                |
 | run 很慢，步进条几乎不动                                                    | `max_len` 很大却用 micro batch 1，或者是 MPS。                                                                | CUDA 上加大 `micro_batch`，降低 `max_len`，并接受 Mac 本来就慢。                                                                                             |
 
 退出码到处一致：`0` 成功，`1` 执行失败，`2` 配置/用法错误，`3` 门禁未通过，`4` 环境缺失。

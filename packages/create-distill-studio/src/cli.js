@@ -48,7 +48,11 @@ export const USAGE = [
   '  --json            print exactly one JSON object on stdout',
   '  -h, --help        print this help and exit 0',
   '',
-  'The generated project is offline by design. Install the engine and CLI later:',
+  'The generated project is offline by design. Install the engine and CLI later from',
+  'the release assets (download them into ./dist first):',
+  '  pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl',
+  '  npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz',
+  'Once published on PyPI and npm, the equivalent commands are:',
   '  pip install distill-studio-server distill-studio-pipeline',
   '  npm install -g distill-studio   # or: npx distill-studio',
 ].join('\n');
@@ -352,8 +356,12 @@ export function scaffold(options, context = {}) {
 
   const planned = files.map((file) => path.join(target, ...file.relative.split('/')));
   const next = [
-    'Install the Python engine and the Node CLI: pip install distill-studio-server ' +
-      'distill-studio-pipeline, then npm install -g distill-studio (or run it with ' +
+    'Install the Python engine and the Node CLI from the release assets: ' +
+      'pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ' +
+      './dist/distill_studio_server-0.1.0-py3-none-any.whl, then npm install -g ' +
+      './dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz ' +
+      '(once published on PyPI and npm: pip install distill-studio-server ' +
+      'distill-studio-pipeline, then npm install -g distill-studio, or run it with ' +
       'npx distill-studio). No packages were installed by this command.',
     'distill-studio validate',
     `distill-studio data freeze --name ${options.template}-v1 --source template:${options.template}`,

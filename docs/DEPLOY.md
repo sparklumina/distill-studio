@@ -106,7 +106,12 @@ training needs the extra:
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
-pip install distill-studio-server distill-studio-pipeline 'distill-studio-pipeline[train]'
+# from the release assets (download the two wheels into ./dist first):
+pip install --find-links ./dist 'distill-studio-pipeline[train]' distill-studio-server
+# or from a repository checkout:
+#   pip install -e ./packages/pipeline[train] -e ./packages/server
+# or once published on PyPI:
+#   pip install distill-studio-server distill-studio-pipeline 'distill-studio-pipeline[train]'
 python3 -m pip install vllm        # only for `mode: vllm` lines
 ```
 
@@ -198,9 +203,11 @@ Versions are one number across npm, PyPI and the image; see `docs/RELEASE.md`
 for the version flow and the publish gates.
 
 ```sh
-# npm CLI
+# from the release assets for <version> (download them into ./dist first):
+npm install -g ./dist/distill-studio-<version>.tgz ./dist/sparklumina-distill-studio-<version>.tgz
+pip install ./dist/distill_studio_pipeline-<version>-py3-none-any.whl ./dist/distill_studio_server-<version>-py3-none-any.whl
+# once the packages are published on npm and PyPI:
 npm install -g distill-studio@<version>
-# Python engine
 pip install --upgrade distill-studio-server distill-studio-pipeline
 ```
 

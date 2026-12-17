@@ -8,6 +8,10 @@ scripts and agents drive it the same way.
 
 ## Usage
 
+Install it from the release assets with `npm install -g ./dist/distill-studio-0.1.0.tgz`
+(or `npm install -g distill-studio` once the package is published on npm). Inside
+this repository the `npx --no-install` form below uses the workspace copy.
+
 ```sh
 npx --no-install distill-studio --version
 npx --no-install distill-studio --help

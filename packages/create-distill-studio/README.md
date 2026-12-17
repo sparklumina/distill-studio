@@ -6,16 +6,22 @@ configuration lines, and optionally runs `git init`. It never installs packages 
 never contacts the network.
 
 ```sh
-npm create distill-studio@latest my-project
-# or, once installed:
-npx create-distill-studio my-project --template structured-extract
+# from the v0.1.0 release assets (npm tarballs and Python wheels in ./dist):
+npx ./dist/create-distill-studio-0.1.0.tgz my-project --template structured-extract
+# once published on npm, the registry equivalents are:
+#   npm create distill-studio@latest my-project
+#   npx create-distill-studio my-project --template structured-extract
 ```
 
-The generated project needs the Python engine and the Node CLI, installed separately:
+The generated project needs the Python engine and the Node CLI, installed separately
+from the same release assets:
 
 ```sh
-python3 -m pip install distill-studio-server distill-studio-pipeline
-npm install -g distill-studio @sparklumina/distill-studio
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
+# once published on PyPI and npm:
+#   python3 -m pip install distill-studio-server distill-studio-pipeline
+#   npm install -g distill-studio @sparklumina/distill-studio
 cd my-project
 distill-studio validate
 distill-studio data freeze --name toy-nlu-v1 --source template:toy-nlu
