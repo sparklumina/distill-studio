@@ -10,7 +10,7 @@ from __future__ import annotations
 
 __all__ = ["STAGE_IDS", "__version__", "stage_ids"]
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 STAGE_IDS: tuple[str, ...] = (
     "ingest",

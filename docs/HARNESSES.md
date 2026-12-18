@@ -20,13 +20,13 @@ The integration has two halves:
 
 ```sh
 # 1. Install the CLI (pick one)
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz   # release asset; no sudo
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.3.tgz   # release asset; no sudo
 export PATH="$HOME/.local/bin:$PATH"   # plain `npm install -g` works if your global dir is user-writable
 node packages/cli/bin/distill-studio.js --version   # repository checkout
 
 # 2. Point it at Python 3.10+ with the pipeline package, if it is not the default
 export DISTILL_STUDIO_PYTHON=/path/to/python3
-# release assets: pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
+# release assets: pip install ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl ./dist/distill_studio_server-0.1.3-py3-none-any.whl
 # or from a checkout:
 python3 -m pip install -e ./packages/pipeline
 python3 -m pip install -e ./packages/server

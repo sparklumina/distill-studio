@@ -73,13 +73,13 @@ docker run --rm -p 127.0.0.1:8427:8427 \
 ```
 
 The image is published on GHCR; substitute the release version for the tag
-(`ghcr.io/sparklumina/distill-studio:0.1.2` is the current one):
+(`ghcr.io/sparklumina/distill-studio:0.1.3` is the current one):
 
 ```sh
 docker run -p 8427:8427 \
   -v ./work:/work \
   -v ./config:/config \
-  ghcr.io/sparklumina/distill-studio:0.1.2
+  ghcr.io/sparklumina/distill-studio:0.1.3
 ```
 
 The publish workflow pushes `ghcr.io/sparklumina/distill-studio:<version>` to

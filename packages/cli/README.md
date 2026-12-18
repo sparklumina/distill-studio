@@ -9,7 +9,7 @@ scripts and agents drive it the same way.
 ## Usage
 
 Install it from the release assets with
-`npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz`
+`npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.3.tgz`
 followed by `export PATH="$HOME/.local/bin:$PATH"` — no administrator rights
 needed; plain `npm install -g` works when your npm global directory is
 user-writable — or with `npm install -g distill-studio` once the package is

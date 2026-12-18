@@ -6,8 +6,8 @@ configuration lines, and optionally runs `git init`. It never installs packages 
 never contacts the network.
 
 ```sh
-# from the v0.1.2 release assets (npm tarballs and Python wheels in ./dist):
-npx ./dist/create-distill-studio-0.1.2.tgz my-project --template structured-extract
+# from the v0.1.3 release assets (npm tarballs and Python wheels in ./dist):
+npx ./dist/create-distill-studio-0.1.3.tgz my-project --template structured-extract
 # once published on npm, the registry equivalents are:
 #   npm create distill-studio@latest my-project
 #   npx create-distill-studio my-project --template structured-extract
@@ -18,8 +18,8 @@ from the same release assets (installation fetches the declared dependencies onc
 after that the project runs offline):
 
 ```sh
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl ./dist/distill_studio_server-0.1.3-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.3.tgz ./dist/sparklumina-distill-studio-0.1.3.tgz
 export PATH="$HOME/.local/bin:$PATH"   # no sudo; plain `npm install -g` works if your global dir is user-writable
 # once published on PyPI and npm:
 #   python3 -m pip install distill-studio-server distill-studio-pipeline
@@ -111,5 +111,5 @@ test/                          node:test suite, including template parity
 npm test        # node --test test/*.test.js
 ```
 
-Version `0.1.2`. The package is ESM, requires Node 18 or newer and has no
+Version `0.1.3`. The package is ESM, requires Node 18 or newer and has no
 dependencies.

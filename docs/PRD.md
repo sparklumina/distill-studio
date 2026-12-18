@@ -1,7 +1,7 @@
 # Distill Studio — Product Requirements Document (v0.1)
 
 - Date: 2026-12-16
-- Status: approved for v0.1 implementation; v0.1.2 released
+- Status: approved for v0.1 implementation; v0.1.3 released
 - Related: [`docs/ROADMAP.md`](ROADMAP.md) — task breakdown and milestones; `docs/QUICKSTART.md`, `docs/CONCEPTS.md`, `docs/CONFIG.md`, `docs/API.md`, `docs/DEPLOY.md`, `docs/FAQ.md`, `docs/MCP.md`, `docs/HARNESSES.md`, `docs/ADAPTERS.md`, `docs/CLOUD.md` — user-facing documentation shipped with this version
 
 ---

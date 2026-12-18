@@ -6,7 +6,7 @@ bridge and a thin forwarder to the inference gateway.
 
 ```sh
 # from the release assets (download the two wheels first):
-pip install ./dist/distill_studio_server-0.1.2-py3-none-any.whl ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl
+pip install ./dist/distill_studio_server-0.1.3-py3-none-any.whl ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl
 # or from a repository checkout:
 pip install -e ./packages/server -e ./packages/pipeline
 distill-studio-server --version

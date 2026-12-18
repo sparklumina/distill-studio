@@ -15,7 +15,7 @@ Keys are read only from the environment variables named in `distill.yaml`.
 
 ```sh
 # from the release assets (download the wheel first):
-pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl
+pip install ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl
 # or from a repository checkout:
 pip install -e ./packages/pipeline
 pytest packages/pipeline

@@ -12,7 +12,7 @@ release, and each step names what you should see when it worked.
 
 ## What this release does
 
-Both paths work end to end in v0.1.2: the mock path needs nothing but Node and
+Both paths work end to end in v0.1.3: the mock path needs nothing but Node and
 Python, and the real-training path works as soon as the `[train]` extra and a
 checkpoint are in place.
 
@@ -59,8 +59,8 @@ Until the packages are published on PyPI, install the two wheels attached to the
 GitHub Release (see the repository README Quickstart):
 
 ```sh
-gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
+gh release download v0.1.3 -R sparklumina/distill-studio -D ./dist
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl ./dist/distill_studio_server-0.1.3-py3-none-any.whl
 ```
 
 Once published on PyPI, `python3 -m pip install distill-studio-server distill-studio-pipeline`
@@ -85,7 +85,7 @@ the MPS-capable `torch` build; there is nothing else to configure.
 From the same release assets (current):
 
 ```sh
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.3.tgz ./dist/sparklumina-distill-studio-0.1.3.tgz
 export PATH="$HOME/.local/bin:$PATH"
 # equivalent, once published on npm:
 #   npm install -g distill-studio @sparklumina/distill-studio
@@ -129,7 +129,7 @@ and the container image always share that number — see `docs/RELEASE.md`.
 From the release assets (current):
 
 ```sh
-npx ./dist/create-distill-studio-0.1.2.tgz demo --template toy-nlu
+npx ./dist/create-distill-studio-0.1.3.tgz demo --template toy-nlu
 cd demo
 ```
 
@@ -184,7 +184,7 @@ The envelope's `data.items` is an array; read it one row at a time.
 | ------------------ | ---------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `node`             | Node.js 18 or newer                                        | `fail`: older than 18                                     | Install Node 18+ (CI uses 22).                                                                                                                              |
 | `python`           | A usable Python 3.10+ was found                            | `fail`: none found or `DISTILL_STUDIO_PYTHON` is unusable | Install Python 3.10+, or export `DISTILL_STUDIO_PYTHON`.                                                                                                    |
-| `pipeline_package` | That interpreter imports `distill_studio_pipeline`         | `fail`: package missing for that interpreter              | `python3 -m pip install distill-studio-pipeline` (or the Release wheel `./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl`), into the same interpreter. |
+| `pipeline_package` | That interpreter imports `distill_studio_pipeline`         | `fail`: package missing for that interpreter              | `python3 -m pip install distill-studio-pipeline` (or the Release wheel `./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl`), into the same interpreter. |
 | `gpu`              | A usable accelerator was found: NVIDIA, or Apple MPS       | `warn`: no usable accelerator for that interpreter        | See the three outcomes below.                                                                                                                               |
 | `disk`             | The work root is writable and has free space               | `warn`: under 1 GiB free; `fail`: not writable            | Free space or fix `paths.work_root`.                                                                                                                        |
 | `ports`            | `service.port` (8427) and `inference.port` (8440) are free | `warn`: one is busy; `skip`: probing unsupported          | Stop the process or change the port in `distill.yaml`.                                                                                                      |
@@ -469,7 +469,7 @@ run `python3 -m pip install distill-studio-server distill-studio-pipeline`,
 then the training extra:
 
 ```sh
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl ./dist/distill_studio_server-0.1.3-py3-none-any.whl
 # training extra from the downloaded wheels (once published on PyPI: pip install 'distill-studio-pipeline[train]')
 python3 -m pip install --find-links ./dist 'distill-studio-pipeline[train]'
 ```
@@ -869,7 +869,7 @@ directories.
 | Supervisor exits: `Address already in use` on 8443                          | An older gateway still owns the supervisor control port.                                                                                         | Stop that process (`lsof -i :8443`), then start again. The wrapper does not forward `--control-port`; use `distill-studio-gateway` or `serve_gateway.sh --control-port N` if you truly need another port. |
 | `error [invalid_value]: No data version is frozen yet` on `run`             | The project has no frozen data version.                                                                                                          | `distill-studio data freeze --name toy-v1 --source template:toy-nlu`, then `run` again.                                                                                                                   |
 | `env_python_missing` / `env_pipeline_missing`                               | The CLI cannot find Python 3.10+, or that interpreter lacks the pipeline.                                                                        | Install both (Release wheels, or `pip install distill-studio-server distill-studio-pipeline`), or `export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python`.                                                |
-| `env_server_missing` from `serve` / `gateway`                               | The server package is not installed for the selected interpreter.                                                                                | Install the Release wheel `./dist/distill_studio_server-0.1.2-py3-none-any.whl` (or `python3 -m pip install distill-studio-server` once published on PyPI).                                               |
+| `env_server_missing` from `serve` / `gateway`                               | The server package is not installed for the selected interpreter.                                                                                | Install the Release wheel `./dist/distill_studio_server-0.1.3-py3-none-any.whl` (or `python3 -m pip install distill-studio-server` once published on PyPI).                                               |
 | A run is slow and the step bar barely moves                                 | Micro batch 1 with a large `max_len`, or MPS.                                                                                                    | Raise `micro_batch` on CUDA, lower `max_len`, and expect a Mac to be slow.                                                                                                                                |
 
 Exit codes are the same everywhere: `0` ok, `1` execution failure, `2`

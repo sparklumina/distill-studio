@@ -9,7 +9,7 @@ from __future__ import annotations
 
 __all__ = ["__version__", "health"]
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 
 def health() -> dict[str, str]:

@@ -1,7 +1,7 @@
 # Docker
 
 One image serves the built web app and the Python API from the same origin. The
-image is published on GHCR as `ghcr.io/sparklumina/distill-studio:0.1.2`
+image is published on GHCR as `ghcr.io/sparklumina/distill-studio:0.1.3`
 (`linux/amd64`; 0.x releases publish only the exact version tag — there is no
 `latest`). The publish workflow pushes
 `ghcr.io/sparklumina/distill-studio:<version>` when the workflow is started with
@@ -54,7 +54,7 @@ as in the local steps — uid 10001 — before starting it):
 docker run --rm -p 127.0.0.1:8427:8427 \
   -v ./work:/work \
   -v ./config:/config \
-  ghcr.io/sparklumina/distill-studio:0.1.2
+  ghcr.io/sparklumina/distill-studio:0.1.3
 ```
 
 Substitute the release version for other tags; 0.x releases publish only the

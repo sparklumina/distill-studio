@@ -30,10 +30,10 @@ Every template contains:
 ```sh
 # install from the release assets (download them first; see the repository README Quickstart).
 # Installing fetches the declared dependencies once; afterwards the template runs offline.
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl ./dist/distill_studio_server-0.1.3-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.3.tgz ./dist/sparklumina-distill-studio-0.1.3.tgz
 export PATH="$HOME/.local/bin:$PATH"   # no sudo; plain `npm install -g` works if your global dir is user-writable
-npx ./dist/create-distill-studio-0.1.2.tgz my-studio --template toy-nlu
+npx ./dist/create-distill-studio-0.1.3.tgz my-studio --template toy-nlu
 cd my-studio
 distill-studio validate
 distill-studio data freeze --name toy-v1 --source template:toy-nlu

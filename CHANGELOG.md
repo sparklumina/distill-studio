@@ -15,6 +15,58 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `scripts/desensitize-scan.sh`: working-tree and commit-message scanner with a
   base64-encoded pattern list and a self-test.
 
+## [0.1.3] - 2026-12-18
+
+Patch release focused on first impressions and one-line installation.
+
+### Added
+
+- **One-line installer (`scripts/install.sh`).** A POSIX `sh` script for
+  `curl -fsSL https://raw.githubusercontent.com/sparklumina/distill-studio/main/scripts/install.sh | sh`.
+  It checks for `curl` (or `wget`), `tar`, Node.js 18+ with npm, and Python
+  3.10+, and prints a clear error with upgrade instructions when Python 3.9 is
+  the only interpreter found, or when Node.js or npm is missing. It downloads
+  the five release assets straight from the GitHub Release for the pinned
+  version (no GitHub API call), creates or reuses a Python virtual environment
+  at `$HOME/.local/share/distill-studio/venv`, installs both Python wheels into
+  it, installs the CLI and Studio UI npm tarballs under `$HOME/.local` without
+  sudo, writes `$HOME/.local/share/distill-studio/env.sh` and prints the next
+  steps. It never edits shell profile or rc files, is safe to re-run, and
+  accepts `--version <x.y.z>`, `--from-dir <dir>` (local assets for offline
+  installs) and `--help`.
+- **Real demo GIF (`docs/assets/agent-demo.gif`).** A short clip built from a
+  real 0.1.3 run: the terminal shows real CLI and OpenAI-compatible gateway
+  output for the `toy-nlu` mock demo, and the right side shows the Studio web
+  UI evaluation and gate page reporting a passing gate.
+- **README (English and Simplified Chinese) restructured** around a centered
+  hero with a slogan, minimal badges and anchor navigation, followed by a
+  three-column comparison ("Why Distill Studio"), a live Mermaid flowchart of
+  the agent-driven loop (ingest, synthesize, render, mix, train, eval, gate,
+  report, then serve or the gateway), a minimal three-step Quickstart, four
+  vertical scenario cards mapped to the real templates and presets, three real
+  extension snippets (custom Python judge, command training adapter,
+  embedding), a "Contribute" section and a roadmap checklist. Package details,
+  the status notes, the download-selection table and troubleshooting moved
+  into a folded `<details>` block inside Quickstart instead of the first
+  screen.
+- **Community roadmap.** `docs/ROADMAP.md` gains a checked/unchecked community
+  checklist that mirrors the README, alongside the existing task and milestone
+  tables.
+- **Installer documentation.** `docs/QUICKSTART.md` and
+  `docs/zh/QUICKSTART.md` add the one-line installer as the recommended path
+  first, `docs/FAQ.md` adds installer troubleshooting entries (Python 3.9 only,
+  missing Node.js or npm, changing the version or uninstalling), and the agent
+  guides mention the one-line install.
+
+### Changed
+
+- **Release docs.** `docs/RELEASE.md` notes that the `VERSION` constant in
+  `scripts/install.sh` and the README one-line install command must be bumped
+  with every release, since the installer is not a version-discovery unit.
+- **Version strings aligned to 0.1.3** across the READMEs, guides, template
+  READMEs and their byte-identical mirrors, the scaffolder help and next
+  steps, and the release documentation.
+
 ## [0.1.2] - 2026-12-18
 
 Patch release with an evaluation fix, clearer first-run documentation and refreshed screenshots.

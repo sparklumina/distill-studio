@@ -1,5 +1,11 @@
 # distill-studio
 
+## 0.1.3
+
+### Patch Changes
+
+- Add a one-line installer (`scripts/install.sh`), restructure the README (English and Simplified Chinese) around an agent-native distillation loop with a diagram, vertical scenario cards, real extension snippets and a co-creation roadmap, and add a short demo GIF built from a real 0.1.3 run.
+
 ## 0.1.2
 
 ### Patch Changes
