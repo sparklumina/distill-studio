@@ -14,7 +14,7 @@ gates, and serve the result behind an OpenAI-compatible gateway.
 
 The repository is the v0.1 implementation: the pipeline, CLI, Studio API,
 inference gateway, agent interfaces and project templates work end to end
-against the version-1 configuration contract. v0.1.1 is released on GitHub
+against the version-1 configuration contract. v0.1.2 is released on GitHub
 Releases, the repository is public, and the container image is published on
 GHCR; the npm, PyPI and GHCR publish workflows upload only while the repository
 is public and `publish: true` is passed. Do

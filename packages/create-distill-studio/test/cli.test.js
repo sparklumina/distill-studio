@@ -95,7 +95,7 @@ test('--help lists the published Python and npm install commands', () => {
       'help shows the no-sudo install form',
     );
     assert.ok(
-      result.stdout.includes('distill-studio-0.1.1.tgz'),
+      result.stdout.includes('distill-studio-0.1.2.tgz'),
       'help names the current release asset',
     );
   } finally {
@@ -114,7 +114,7 @@ test('next steps list the published install commands, not the stale one', () => 
     assert.ok(steps.includes(CLI_INSTALL), 'next lists the Node CLI install');
     assert.ok(!steps.includes(STALE_INSTALL), 'next drops the stale combined command');
     assert.ok(steps.includes('--prefix "$HOME/.local"'), 'next shows the no-sudo install form');
-    assert.ok(steps.includes('distill-studio-0.1.1.tgz'), 'next names the current release asset');
+    assert.ok(steps.includes('distill-studio-0.1.2.tgz'), 'next names the current release asset');
   } finally {
     rmSync(parent, { recursive: true, force: true });
   }

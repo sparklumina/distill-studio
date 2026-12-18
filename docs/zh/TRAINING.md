@@ -8,7 +8,7 @@
 
 ## 本版本能做到什么
 
-v0.1.1 里两条路径都能端到端跑通：mock 路径只需要 Node 和 Python，真实训练路径在装好 `[train]` 附加依赖、备好 checkpoint 之后即可使用。
+v0.1.2 里两条路径都能端到端跑通：mock 路径只需要 Node 和 Python，真实训练路径在装好 `[train]` 附加依赖、备好 checkpoint 之后即可使用。
 
 | 环节                            | 本版本的行为                                                                                                                                                   | 你需要什么                                       |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
@@ -42,8 +42,8 @@ export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python
 在包发布到 PyPI 之前，从 GitHub Release 附带的两个 wheel 安装（见仓库 README 的快速开始）：
 
 ```sh
-gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
 ```
 
 发布到 PyPI 之后，`python3 -m pip install distill-studio-server distill-studio-pipeline` 是等价命令；从仓库检出开发的贡献者可以用 `pip install -e ./packages/server -e ./packages/pipeline` 以可编辑方式安装。
@@ -63,7 +63,7 @@ python3 -m pip install 'distill-studio-pipeline[train]'
 从同一批 Release 资产安装（当前可用）：
 
 ```sh
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 # 发布到 npm 之后等价于：
 #   npm install -g distill-studio @sparklumina/distill-studio
@@ -97,7 +97,7 @@ distill-studio --version
 从 Release 资产创建（当前可用）：
 
 ```sh
-npx ./dist/create-distill-studio-0.1.1.tgz demo --template toy-nlu
+npx ./dist/create-distill-studio-0.1.2.tgz demo --template toy-nlu
 cd demo
 ```
 
@@ -143,7 +143,7 @@ distill-studio doctor --json
 | ------------------ | ----------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `node`             | Node.js 18 或更高                                     | `fail`：低于 18                                   | 装 Node 18+（CI 用 22）。                                                                                                                           |
 | `python`           | 找到了可用的 Python 3.10+                             | `fail`：没找到，或 `DISTILL_STUDIO_PYTHON` 不可用 | 装 Python 3.10+，或 `export DISTILL_STUDIO_PYTHON`。                                                                                                |
-| `pipeline_package` | 该解释器能导入 `distill_studio_pipeline`              | `fail`：该解释器里没有这个包                      | `python3 -m pip install distill-studio-pipeline`（或 Release 的 wheel `./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl`），装进同一个解释器。 |
+| `pipeline_package` | 该解释器能导入 `distill_studio_pipeline`              | `fail`：该解释器里没有这个包                      | `python3 -m pip install distill-studio-pipeline`（或 Release 的 wheel `./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl`），装进同一个解释器。 |
 | `gpu`              | 找到了可用的加速器：NVIDIA 或 Apple MPS               | `warn`：该解释器找不到可用加速器                  | 见下面三种情况。                                                                                                                                    |
 | `disk`             | work root 可写且有剩余空间                            | `warn`：剩余不足 1 GiB；`fail`：不可写            | 腾空间或修 `paths.work_root`。                                                                                                                      |
 | `ports`            | `service.port`（8427）和 `inference.port`（8440）空闲 | `warn`：某个被占用；`skip`：不支持探测            | 停掉那个进程，或在 `distill.yaml` 里改端口。                                                                                                        |
@@ -342,7 +342,7 @@ export CUDA_VISIBLE_DEVICES=0
 引擎从 Release 的 wheel 安装（见 0.2），发布到 PyPI 之后也可以跑 `python3 -m pip install distill-studio-server distill-studio-pipeline`，然后再装训练附加依赖：
 
 ```sh
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
 # 训练附加依赖从已下载的 wheel 安装（发布到 PyPI 后：pip install 'distill-studio-pipeline[train]'）
 python3 -m pip install --find-links ./dist 'distill-studio-pipeline[train]'
 ```
@@ -629,7 +629,7 @@ scripts/verify-harness.sh all --allow-skip
 | 监管进程退出：8443 上 `Address already in use`                              | 旧网关还占着监管控制端口。                                                                                    | 停掉那个进程（`lsof -i :8443`）再启动。包装器不转发 `--control-port`；确实需要别的端口就用 `distill-studio-gateway` 或 `serve_gateway.sh --control-port N`。 |
 | `run` 报 `error [invalid_value]: No data version is frozen yet`             | 项目还没有冻结的数据版本。                                                                                    | `distill-studio data freeze --name toy-v1 --source template:toy-nlu`，再 `run`。                                                                             |
 | `env_python_missing` / `env_pipeline_missing`                               | CLI 找不到 Python 3.10+，或那个解释器没有 pipeline。                                                          | 两个都装（Release 的 wheel，或 `pip install distill-studio-server distill-studio-pipeline`），或 `export DISTILL_STUDIO_PYTHON=/path/to/venv/bin/python`。   |
-| `serve` / `gateway` 报 `env_server_missing`                                 | 选中的解释器里没装 server 包。                                                                                | `python3 -m pip install distill-studio-server`（或 Release 的 wheel `./dist/distill_studio_server-0.1.1-py3-none-any.whl`）。                                |
+| `serve` / `gateway` 报 `env_server_missing`                                 | 选中的解释器里没装 server 包。                                                                                | `python3 -m pip install distill-studio-server`（或 Release 的 wheel `./dist/distill_studio_server-0.1.2-py3-none-any.whl`）。                                |
 | run 很慢，步进条几乎不动                                                    | `max_len` 很大却用 micro batch 1，或者是 MPS。                                                                | CUDA 上加大 `micro_batch`，降低 `max_len`，并接受 Mac 本来就慢。                                                                                             |
 
 退出码到处一致：`0` 成功，`1` 执行失败，`2` 配置/用法错误，`3` 门禁未通过，`4` 环境缺失。

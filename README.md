@@ -1,7 +1,7 @@
 # Distill Studio
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Release: v0.1.1](https://img.shields.io/badge/release-v0.1.1-green.svg)](https://github.com/sparklumina/distill-studio/releases/latest)
+[![Release: v0.1.2](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/sparklumina/distill-studio/releases/latest)
 ![Node.js 18+](https://img.shields.io/badge/node-18%2B-3c873a.svg)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)
 
@@ -28,12 +28,12 @@ gateway — all visible in one web UI and drivable end-to-end by your coding age
 | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | <img src="docs/assets/report.png" width="360" alt="Run report page">      | <img src="docs/assets/train.png" width="360" alt="Training progress page"> |
 
-> **Status — v0.1.1 is released.** The CLI, Studio UI and API, inference gateway, pipeline and
+> **Status — v0.1.2 is released.** The CLI, Studio UI and API, inference gateway, pipeline and
 > agent interfaces work end to end against the version-1 configuration contract. Each GitHub
 > Release carries **five install packages**: three npm tarballs (`distill-studio`,
 > `@sparklumina/distill-studio`, `create-distill-studio`) and two Python wheels
 > (`distill-studio-server`, `distill-studio-pipeline`). The container image is published on GHCR as
-> `ghcr.io/sparklumina/distill-studio:0.1.1` (`linux/amd64`, exact version tag per release). The npm registry and PyPI are **not published yet** — install
+> `ghcr.io/sparklumina/distill-studio:0.1.2` (`linux/amd64`, exact version tag per release). The npm registry and PyPI are **not published yet** — install
 > from the Release assets below; the registry commands become equivalent once the packages are
 > published (see [`docs/RELEASE.md`](docs/RELEASE.md)).
 
@@ -87,22 +87,22 @@ plain JavaScript. There are no OS-specific downloads.
 
 | Release file   | Package | What it is | Who needs it |
 | --- | --- | --- | --- |
-| `distill-studio-0.1.1.tgz` | `distill-studio` | The command-line tool: `init`, `doctor`, `validate`, `data`, `run`, `report`, `serve`, `gateway`, `skills install`, `mcp` | Everyone — it is the entry point for the Quickstart, scripts and coding agents |
-| `sparklumina-distill-studio-0.1.1.tgz` | `@sparklumina/distill-studio` | The Studio web UI and the embeddable UI library | Everyone following the Quickstart — `distill-studio serve` hosts the UI automatically when this package is installed (optional only for pure CLI/agent use) |
-| `create-distill-studio-0.1.1.tgz` | `create-distill-studio` | The project scaffolder with the four bundled templates (`toy-nlu`, `structured-extract`, `chat-assistant`, `minimal`) | Anyone starting a new project |
-| `distill_studio_pipeline-0.1.1-py3-none-any.whl` | `distill-studio-pipeline` | The Python engine: data versions, eight-stage pipeline, training/eval/gate stages, adapters and judges | Everyone — required by every CLI command |
-| `distill_studio_server-0.1.1-py3-none-any.whl` | `distill-studio-server` | The Python server: Studio API, inference gateway and supervisor | Everyone following the Quickstart — required for `serve` and `gateway` |
+| `distill-studio-0.1.2.tgz` | `distill-studio` | The command-line tool: `init`, `doctor`, `validate`, `data`, `run`, `report`, `serve`, `gateway`, `skills install`, `mcp` | Everyone — it is the entry point for the Quickstart, scripts and coding agents |
+| `sparklumina-distill-studio-0.1.2.tgz` | `@sparklumina/distill-studio` | The Studio web UI and the embeddable UI library | Everyone following the Quickstart — `distill-studio serve` hosts the UI automatically when this package is installed (optional only for pure CLI/agent use) |
+| `create-distill-studio-0.1.2.tgz` | `create-distill-studio` | The project scaffolder with the four bundled templates (`toy-nlu`, `structured-extract`, `chat-assistant`, `minimal`) | Anyone starting a new project |
+| `distill_studio_pipeline-0.1.2-py3-none-any.whl` | `distill-studio-pipeline` | The Python engine: data versions, eight-stage pipeline, training/eval/gate stages, adapters and judges | Everyone — required by every CLI command |
+| `distill_studio_server-0.1.2-py3-none-any.whl` | `distill-studio-server` | The Python server: Studio API, inference gateway and supervisor | Everyone following the Quickstart — required for `serve` and `gateway` |
 | `Source code (zip)` / `Source code (tar.gz)` | — | Auto-generated snapshots of the repository source, attached by GitHub | Contributors and local Docker builds only — **ignore these for a normal install** |
 
 **Typical user: download all five.** One command fetches them:
 
 ```sh
-gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
 ```
 
 Or download the same files from the
 [releases page](https://github.com/sparklumina/distill-studio/releases/latest). The Docker image is
-separate: `ghcr.io/sparklumina/distill-studio:0.1.1` is built for `linux/amd64` only — see
+separate: `ghcr.io/sparklumina/distill-studio:0.1.2` is built for `linux/amd64` only — see
 [Docker](#docker).
 
 ## Quickstart
@@ -129,21 +129,21 @@ network, no GPU, no model weights and no API key.
 > pipeline and the Studio run offline.
 
 ```sh
-# 1. Download the v0.1.1 release assets (three npm tarballs + two Python wheels)
-gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+# 1. Download the v0.1.2 release assets (three npm tarballs + two Python wheels)
+gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
 #    or download the same five files from
 #    https://github.com/sparklumina/distill-studio/releases/latest
 
 # 2. Python engine (two wheels, into the interpreter you will use)
 python3 -m venv .venv && . .venv/bin/activate
-pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
 
 # 3. CLI + Studio UI (two npm tarballs), no sudo
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 
 # 4. Scaffold a project (the generator itself is offline; it installs nothing)
-npx ./dist/create-distill-studio-0.1.1.tgz my-studio --template toy-nlu
+npx ./dist/create-distill-studio-0.1.2.tgz my-studio --template toy-nlu
 cd my-studio
 
 # 5. Validate, freeze data, run the pipeline, read the report, open the Studio
@@ -159,12 +159,12 @@ distill-studio serve        # http://127.0.0.1:8427
 > npm packages under your home directory without administrator rights; adding `$HOME/.local/bin` to
 > `PATH` (or `export PATH="$HOME/.local/bin:$PATH"` in your shell profile) puts `distill-studio` on
 > your path. If your npm global directory is already user-writable, plain
-> `npm install -g ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz`
+> `npm install -g ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz`
 > works as well. Prefer another style? Use `sudo npm install -g ...` for a system-wide install, or
 > install inside the project:
 >
 > ```sh
-> npm install --prefix .tools ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+> npm install --prefix .tools ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
 > export PATH="$PWD/.tools/node_modules/.bin:$PATH"
 > ```
 
@@ -253,7 +253,7 @@ Everything lives in the project directory: `distill.yaml`, `domain/` and `work/`
 ## Docker
 
 A single image serves the Studio API and the built web app from one origin. The image is published
-on GHCR as `ghcr.io/sparklumina/distill-studio:0.1.1` (`linux/amd64`; 0.x releases publish only the
+on GHCR as `ghcr.io/sparklumina/distill-studio:0.1.2` (`linux/amd64`; 0.x releases publish only the
 exact version tag — there is no `latest`). Pull it and run it against a work directory and a
 configuration directory (the host directories must be writable by uid 10001):
 
@@ -266,7 +266,7 @@ chown -R 10001:10001 docker/work docker/config
 cd docker
 docker run --rm -p 127.0.0.1:8427:8427 \
   -v ./work:/work -v ./config:/config \
-  ghcr.io/sparklumina/distill-studio:0.1.1
+  ghcr.io/sparklumina/distill-studio:0.1.2
 ```
 
 The image is `linux/amd64` only. On Apple silicon, Docker Desktop's amd64 emulation runs it, or

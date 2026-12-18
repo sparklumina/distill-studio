@@ -15,7 +15,7 @@ that interpreter:
 ```sh
 python3 --version                      # must report 3.10 or newer
 python3 -m venv .venv && . .venv/bin/activate
-pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
 ```
 
 If several Python versions are installed, call the newer one explicitly (for example

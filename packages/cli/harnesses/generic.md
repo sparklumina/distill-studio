@@ -4,7 +4,7 @@ Any harness that can run a shell command and read Markdown can use Distill
 Studio. Nothing is installed automatically for this target.
 
 1. Make the CLI available:
-   `npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz`
+   `npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz`
    and `export PATH="$HOME/.local/bin:$PATH"` (no sudo; plain `npm install -g`
    works when your npm global directory is user-writable) — from the release
    assets, or `npm install -g distill-studio` once published on npm — or run it

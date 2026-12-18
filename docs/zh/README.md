@@ -1,7 +1,7 @@
 # Distill Studio
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
-[![Release: v0.1.1](https://img.shields.io/badge/release-v0.1.1-green.svg)](https://github.com/sparklumina/distill-studio/releases/latest)
+[![Release: v0.1.2](https://img.shields.io/badge/release-v0.1.2-green.svg)](https://github.com/sparklumina/distill-studio/releases/latest)
 ![Node.js 18+](https://img.shields.io/badge/node-18%2B-3c873a.svg)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)
 
@@ -22,7 +22,7 @@ Distill Studio 是一个自托管的蒸馏工作台：选一个小基座模型�
 | --------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | <img src="../assets/report.png" width="360" alt="run 报告页">         | <img src="../assets/train.png" width="360" alt="训练进度页">         |
 
-> **状态 — v0.1.1 已发布。** toy 演示、CLI、Studio 界面和 API、推理网关、流水线和智能体接口都能按 version-1 配置契约端到端跑通。每个 GitHub Release 附带 **5 个安装包**：3 个 npm tarball（`distill-studio`、`@sparklumina/distill-studio`、`create-distill-studio`）和 2 个 Python wheel（`distill-studio-server`、`distill-studio-pipeline`）。容器镜像已发布在 GHCR：`ghcr.io/sparklumina/distill-studio:0.1.1`（仅 `linux/amd64`，每次发布只打确切版本号）。npm registry 和 PyPI **尚未发布** — 请先从下面的 Release 资产安装；等这些包发布到 registry 后，registry 命令与之一致（见 [`docs/RELEASE.md`](../RELEASE.md)）。
+> **状态 — v0.1.2 已发布。** toy 演示、CLI、Studio 界面和 API、推理网关、流水线和智能体接口都能按 version-1 配置契约端到端跑通。每个 GitHub Release 附带 **5 个安装包**：3 个 npm tarball（`distill-studio`、`@sparklumina/distill-studio`、`create-distill-studio`）和 2 个 Python wheel（`distill-studio-server`、`distill-studio-pipeline`）。容器镜像已发布在 GHCR：`ghcr.io/sparklumina/distill-studio:0.1.2`（仅 `linux/amd64`，每次发布只打确切版本号）。npm registry 和 PyPI **尚未发布** — 请先从下面的 Release 资产安装；等这些包发布到 registry 后，registry 命令与之一致（见 [`docs/RELEASE.md`](../RELEASE.md)）。
 
 > **界面语言说明：** Studio Web 界面目前仅提供简体中文；CLI、`--json` 输出、REST API 和生成的报告（`REPORT.md`）为英文。
 
@@ -63,20 +63,20 @@ Distill Studio 是一个自托管的蒸馏工作台：选一个小基座模型�
 
 | Release 文件 | 包 | 是什么 | 谁需要 |
 | --- | --- | --- | --- |
-| `distill-studio-0.1.1.tgz` | `distill-studio` | 命令行工具：`init`、`doctor`、`validate`、`data`、`run`、`report`、`serve`、`gateway`、`skills install`、`mcp` | 所有人 —— 快速开始、脚本和编码智能体的入口 |
-| `sparklumina-distill-studio-0.1.1.tgz` | `@sparklumina/distill-studio` | Studio Web 界面和可嵌入的界面库 | 所有跟着快速开始做的人 —— 装上后 `distill-studio serve` 会自动托管界面（只做 CLI 或只给智能体用时可省） |
-| `create-distill-studio-0.1.1.tgz` | `create-distill-studio` | 项目脚手架，内置 4 个模板（`toy-nlu`、`structured-extract`、`chat-assistant`、`minimal`） | 要新建项目的人 |
-| `distill_studio_pipeline-0.1.1-py3-none-any.whl` | `distill-studio-pipeline` | Python 引擎：数据版本、八阶段流水线、训练/评测/门禁阶段、适配器和判分器 | 所有人 —— 每条 CLI 命令都需要 |
-| `distill_studio_server-0.1.1-py3-none-any.whl` | `distill-studio-server` | Python 服务端：Studio API、推理网关和 supervisor | 所有跟着快速开始做的人 —— `serve` 和 `gateway` 需要 |
+| `distill-studio-0.1.2.tgz` | `distill-studio` | 命令行工具：`init`、`doctor`、`validate`、`data`、`run`、`report`、`serve`、`gateway`、`skills install`、`mcp` | 所有人 —— 快速开始、脚本和编码智能体的入口 |
+| `sparklumina-distill-studio-0.1.2.tgz` | `@sparklumina/distill-studio` | Studio Web 界面和可嵌入的界面库 | 所有跟着快速开始做的人 —— 装上后 `distill-studio serve` 会自动托管界面（只做 CLI 或只给智能体用时可省） |
+| `create-distill-studio-0.1.2.tgz` | `create-distill-studio` | 项目脚手架，内置 4 个模板（`toy-nlu`、`structured-extract`、`chat-assistant`、`minimal`） | 要新建项目的人 |
+| `distill_studio_pipeline-0.1.2-py3-none-any.whl` | `distill-studio-pipeline` | Python 引擎：数据版本、八阶段流水线、训练/评测/门禁阶段、适配器和判分器 | 所有人 —— 每条 CLI 命令都需要 |
+| `distill_studio_server-0.1.2-py3-none-any.whl` | `distill-studio-server` | Python 服务端：Studio API、推理网关和 supervisor | 所有跟着快速开始做的人 —— `serve` 和 `gateway` 需要 |
 | `Source code (zip)` / `Source code (tar.gz)` | — | GitHub 自动附加的仓库源码快照 | 只给贡献者和本地 Docker 构建用 —— **普通安装请忽略** |
 
 **典型用户：5 个全下。** 一条命令即可：
 
 ```sh
-gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
 ```
 
-也可以从 [releases 页面](https://github.com/sparklumina/distill-studio/releases/latest) 下载同样的文件。Docker 镜像是另一条路径：`ghcr.io/sparklumina/distill-studio:0.1.1` 只有 `linux/amd64` 版本 — 见 [Docker](#docker)。
+也可以从 [releases 页面](https://github.com/sparklumina/distill-studio/releases/latest) 下载同样的文件。Docker 镜像是另一条路径：`ghcr.io/sparklumina/distill-studio:0.1.2` 只有 `linux/amd64` 版本 — 见 [Docker](#docker)。
 
 ## 快速开始
 
@@ -92,21 +92,21 @@ gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
 > **网络说明：** 安装时会联网下载这些包声明的依赖，且只下载一次 —— CLI 需要 `yaml`；Studio 界面需要 `react`、`react-dom`、`react-router-dom`；Python wheel 需要 `pydantic`、`PyYAML`、`fastapi`、`uvicorn`、`httpx` 和 `distill-studio-pipeline`。之后就绪后，mock 流水线和 Studio 可以离线运行。
 
 ```sh
-# 1. 下载 v0.1.1 的 Release 资产（3 个 npm tarball + 2 个 Python wheel）
-gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+# 1. 下载 v0.1.2 的 Release 资产（3 个 npm tarball + 2 个 Python wheel）
+gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
 #    或者从 release 页面下载同样的 5 个文件：
 #    https://github.com/sparklumina/distill-studio/releases/latest
 
 # 2. Python 引擎（两个 wheel，装进你要用的解释器）
 python3 -m venv .venv && . .venv/bin/activate
-pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
 
 # 3. CLI + Studio 界面（两个 npm tarball），不需要 sudo
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 
 # 4. 创建项目（生成器本身离线，不安装任何东西）
-npx ./dist/create-distill-studio-0.1.1.tgz my-studio --template toy-nlu
+npx ./dist/create-distill-studio-0.1.2.tgz my-studio --template toy-nlu
 cd my-studio
 
 # 5. 校验、冻结数据、跑流水线、读报告、打开 Studio
@@ -119,10 +119,10 @@ distill-studio serve        # http://127.0.0.1:8427
 ```
 
 > **安装方式（默认不需要 sudo）。** `--prefix "$HOME/.local"` 把两个 npm 包装在你自己的主目录下，不需要管理员权限；把 `$HOME/.local/bin` 加进 `PATH`（或在 shell 配置里 `export PATH="$HOME/.local/bin:$PATH"`）之后，`distill-studio` 就在路径里了。如果你的 npm 全局目录本来就对当前用户可写，直接
-> `npm install -g ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz` 也可以。想换安装方式？系统级安装可以用 `sudo npm install -g ...`，或者装在项目内：
+> `npm install -g ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz` 也可以。想换安装方式？系统级安装可以用 `sudo npm install -g ...`，或者装在项目内：
 >
 > ```sh
-> npm install --prefix .tools ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+> npm install --prefix .tools ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
 > export PATH="$PWD/.tools/node_modules/.bin:$PATH"
 > ```
 
@@ -192,7 +192,7 @@ English readers start at [`README.md`](../../README.md).
 
 ## Docker
 
-单个镜像在同一源下同时提供 Studio API 和构建好的 Web 应用。镜像已发布在 GHCR：`ghcr.io/sparklumina/distill-studio:0.1.1`（仅 `linux/amd64`；0.x 版本只发布确切版本号 — 没有 `latest`）。拉取后用工作目录和配置目录运行（宿主机目录必须对 uid 10001 可写）：
+单个镜像在同一源下同时提供 Studio API 和构建好的 Web 应用。镜像已发布在 GHCR：`ghcr.io/sparklumina/distill-studio:0.1.2`（仅 `linux/amd64`；0.x 版本只发布确切版本号 — 没有 `latest`）。拉取后用工作目录和配置目录运行（宿主机目录必须对 uid 10001 可写）：
 
 ```sh
 git clone https://github.com/sparklumina/distill-studio.git && cd distill-studio
@@ -203,7 +203,7 @@ chown -R 10001:10001 docker/work docker/config
 cd docker
 docker run --rm -p 127.0.0.1:8427:8427 \
   -v ./work:/work -v ./config:/config \
-  ghcr.io/sparklumina/distill-studio:0.1.1
+  ghcr.io/sparklumina/distill-studio:0.1.2
 ```
 
 镜像只有 `linux/amd64`。Apple 芯片上可以用 Docker Desktop 的 amd64 模拟运行，或者从仓库本地构建（`docker compose -f docker/docker-compose.yml up --build`）；Windows 请在 WSL2 里使用。挂载目录、uid 10001 所有权和环境变量见 [`docker/README.md`](../../docker/README.md)。

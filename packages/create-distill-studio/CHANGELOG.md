@@ -1,5 +1,11 @@
 # create-distill-studio
 
+## 0.1.2
+
+### Patch Changes
+
+- Fixed evaluation failure counts in the Studio API and UI so only failed samples are reported, added prerequisites and Studio UI language notes to the README, Quickstarts and FAQ, and refreshed the screenshots for 0.1.2.
+
 ## 0.1.1
 
 ### Patch Changes

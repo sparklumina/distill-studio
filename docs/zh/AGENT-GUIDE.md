@@ -9,9 +9,9 @@
 两条命令装好两半 —— Node CLI 和 Python 引擎；然后选一种智能体接入面，贴一条提示词。
 
 ```sh
-# 1. 从 v0.1.1 Release 资产安装 CLI 和 Python 引擎
-pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+# 1. 从 v0.1.2 Release 资产安装 CLI 和 Python 引擎
+pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 
 # 2. 给智能体一种接入面
@@ -19,7 +19,7 @@ distill-studio skills install --for claude    # 或：codex | workbuddy | deepse
 # 或者注册 MCP 服务：distill-studio mcp
 ```
 
-如果还没下载 Release 资产，一条命令即可：`gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist`；完整安装步骤和离线说明见 [README 快速开始](README.md#快速开始)。
+如果还没下载 Release 资产，一条命令即可：`gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist`；完整安装步骤和离线说明见 [README 快速开始](README.md#快速开始)。
 
 然后贴一条[第 4 节](#4-可直接复制的提示词)里的提示词。整个接入就这些：智能体读装好的 skill（或调用 `ds_*` MCP 工具），跑非交互 CLI，然后把结论和产物路径回报给你。
 

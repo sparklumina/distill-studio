@@ -3,7 +3,7 @@
 Derived from [PRD](PRD.md) v0.1. Tasks R-01…R-14 are executed in dependency order; all are
 required for the first release candidate.
 
-> Status: R-01…R-14 are complete; v0.1.1 is publicly released as a GitHub Release
+> Status: R-01…R-14 are complete; v0.1.2 is publicly released as a GitHub Release
 > with the npm tarballs and the Python wheels attached, and the container image
 > is published on GHCR. Publication to the npm registry and PyPI remains.
 

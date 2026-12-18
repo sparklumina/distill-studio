@@ -15,9 +15,9 @@ Two commands install the two halves — the Node CLI and the Python engine; then
 surface and paste a prompt.
 
 ```sh
-# 1. Install the CLI and the Python engine from the v0.1.1 release assets
-pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
-npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+# 1. Install the CLI and the Python engine from the v0.1.2 release assets
+pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.2.tgz ./dist/sparklumina-distill-studio-0.1.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 
 # 2. Give the agent one surface
@@ -26,7 +26,7 @@ distill-studio skills install --for claude    # or: codex | workbuddy | deepseek
 ```
 
 If you have not downloaded the release assets yet, the one-liner is
-`gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist`; see the
+`gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist`; see the
 [README Quickstart](../README.md#quickstart) for the full setup and the offline note.
 
 Then paste one of the prompts in [section 4](#4-prompts-you-can-copy-paste). That is the whole

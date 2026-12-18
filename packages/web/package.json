@@ -1,6 +1,6 @@
 {
   "name": "@sparklumina/distill-studio",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Distill Studio web application and embeddable library.",
   "license": "MIT",
   "repository": {

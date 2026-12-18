@@ -36,7 +36,7 @@ them once; installing fetches the packages' declared dependencies once, and
 after that the mock flow runs offline:
 
 ```sh
-gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
 # or download the same five files from
 # https://github.com/sparklumina/distill-studio/releases/latest
 ```
@@ -44,7 +44,7 @@ gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
 Scaffold a project from the scaffolder tarball:
 
 ```sh
-npx ./dist/create-distill-studio-0.1.1.tgz my-studio --template toy-nlu
+npx ./dist/create-distill-studio-0.1.2.tgz my-studio --template toy-nlu
 cd my-studio
 ```
 
@@ -80,8 +80,8 @@ assets downloaded in step 1 (from the project directory `my-studio`, the
 downloaded `dist/` is `../dist`):
 
 ```sh
-pip install ../dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ../dist/distill_studio_server-0.1.1-py3-none-any.whl
-npm install -g --prefix "$HOME/.local" ../dist/distill-studio-0.1.1.tgz ../dist/sparklumina-distill-studio-0.1.1.tgz
+pip install ../dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ../dist/distill_studio_server-0.1.2-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ../dist/distill-studio-0.1.2.tgz ../dist/sparklumina-distill-studio-0.1.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 # if your npm global directory is user-writable, plain `npm install -g` works too;
 # system-wide installs can use `sudo npm install -g`.

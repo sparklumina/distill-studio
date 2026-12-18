@@ -15,6 +15,33 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `scripts/desensitize-scan.sh`: working-tree and commit-message scanner with a
   base64-encoded pattern list and a self-test.
 
+## [0.1.2] - 2026-12-18
+
+Patch release with an evaluation fix, clearer first-run documentation and refreshed screenshots.
+
+### Fixed
+
+- **Evaluation failure counts.** The evaluation detail endpoint (`GET /api/eval/runs/<run>`)
+  reported every prediction row as a failure, so the toy demo (28 passing, 2 failing samples)
+  showed 30 failures in the Studio UI. `failure_summary` and `failures` now count only rows whose
+  status is `fail`, matching the `/failures` endpoint's default (`only_fail=true`);
+  `/failures?only_fail=false` still returns every row.
+
+### Added
+
+- **Prerequisites and troubleshooting.** The English and Chinese README and Quickstart now list
+  Node.js 18+, Python 3.10+ (macOS ships Python 3.9, which needs an upgrade first), the optional
+  `gh` CLI with the releases-page fallback, and optional Docker. The FAQ explains the Python 3.9
+  `pip` error and a missing `gh` command.
+- **Studio UI language note.** The English README and Quickstart state that the Studio web UI is
+  currently Simplified Chinese only, while the CLI, `--json` output, REST API and reports are in
+  English.
+
+### Changed
+
+- Refreshed the README screenshots from a 0.1.2 build: the overview shows service version 0.1.2
+  and the evaluation page shows 2 failed samples for the toy demo instead of 30.
+
 ## [0.1.1] - 2026-12-18
 
 Patch release focused on documentation and first-run experience; runtime

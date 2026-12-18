@@ -22,7 +22,7 @@
 每个 GitHub Release 附带 3 个 npm tarball 和 2 个 Python wheel。先下载一次；安装时会联网下载这些包声明的依赖一次，之后 mock 流程即可离线运行：
 
 ```sh
-gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
 # 或者从 release 页面下载同样的 5 个文件：
 # https://github.com/sparklumina/distill-studio/releases/latest
 ```
@@ -30,7 +30,7 @@ gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
 用生成器的 tarball 创建项目：
 
 ```sh
-npx ./dist/create-distill-studio-0.1.1.tgz my-studio --template toy-nlu
+npx ./dist/create-distill-studio-0.1.2.tgz my-studio --template toy-nlu
 cd my-studio
 ```
 
@@ -57,8 +57,8 @@ cd my-studio
 Python 引擎是两个发行包，CLI 和 Studio 界面是两个独立的 npm 包。registry 发布之前，从第 1 步下载的 Release 资产安装（在项目目录 `my-studio` 里，下载的 `dist/` 是 `../dist`）：
 
 ```sh
-pip install ../dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ../dist/distill_studio_server-0.1.1-py3-none-any.whl
-npm install -g --prefix "$HOME/.local" ../dist/distill-studio-0.1.1.tgz ../dist/sparklumina-distill-studio-0.1.1.tgz
+pip install ../dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ../dist/distill_studio_server-0.1.2-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ../dist/distill-studio-0.1.2.tgz ../dist/sparklumina-distill-studio-0.1.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 # npm 全局目录本来就对当前用户可写时，直接 npm install -g 也可以；系统级安装可用 sudo npm install -g。
 # 发布到 PyPI 和 npm 之后等价于：

@@ -28,9 +28,9 @@ its own.
 
 ```sh
 node scripts/release/sync-versions.mjs check                 # exits 1 on drift
-node scripts/release/sync-versions.mjs check --expect 0.1.1  # also compares the tag
+node scripts/release/sync-versions.mjs check --expect 0.1.2  # also compares the tag
 node scripts/release/sync-versions.mjs sync --from-changesets
-node scripts/release/sync-versions.mjs sync --version 0.1.1  # explicit override
+node scripts/release/sync-versions.mjs sync --version 0.1.2  # explicit override
 ```
 
 Discovery is dynamic: every non-private npm workspace, every
@@ -112,9 +112,9 @@ without the container package is not red.
 ## Public release setup (remaining maintainer steps)
 
 The repository is public, the clean-history snapshot is published and the
-GitHub Release v0.1.1 carries the five offline install packages (three npm
+GitHub Release v0.1.2 carries the five offline install packages (three npm
 tarballs and two Python wheels). The GHCR image is published too
-(`ghcr.io/sparklumina/distill-studio:0.1.1`;
+(`ghcr.io/sparklumina/distill-studio:0.1.2`;
 `linux/amd64`; 0.x publishes the exact version tag only). The npm registry and
 PyPI are not published yet. Everything below is account and organisation setup
 performed by a maintainer; no credential or account detail is stored in this
@@ -172,7 +172,7 @@ documentation in December 2026.
    claim it until the first real upload.
 
 4. **GHCR permissions (done).** The image is published:
-   `ghcr.io/sparklumina/distill-studio:0.1.1` is public. The workflow already
+   `ghcr.io/sparklumina/distill-studio:0.1.2` is public. The workflow already
    has `packages: write`; a maintainer confirms that Actions may create packages
    under the account. The package created by the first push is **private** by
    default — linking it to the repository inherits permissions, not
