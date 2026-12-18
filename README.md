@@ -110,7 +110,7 @@ distill-studio serve      # Studio: http://127.0.0.1:8427
 distill-studio gateway    # OpenAI-compatible gateway: http://127.0.0.1:8440
 ```
 
-The mock adapter hits 28 of 30 heldout rows (93.3%), the gate passes 1/1, and `report` writes `work/reports/<run-id>/REPORT.md`. `gateway` serves a `mock` inference line by default; before calling endpoints that need auth, create the key file once with `distill-studio-gateway -c ./distill.yaml --init-keys` (printed once; never commit the key file).
+The mock adapter hits 28 of 30 heldout rows (93.3%), the gate passes 1/1, and `report` writes `work/reports/<run-id>/REPORT.md`. `gateway` serves a `mock` inference line whose model name is `toy-nlu`; it needs the key file even for that line — without it every `/v1/*` call returns 401 — so create it once with `distill-studio-gateway -c ./distill.yaml --init-keys` (on `PATH` after sourcing `env.sh`; printed once, never commit it) and have clients send `Authorization: Bearer <infer key>`.
 
 > **Network:** installing fetches the packages' declared dependencies once — `yaml` for the CLI;
 > `react`, `react-dom` and `react-router-dom` for the Studio UI; `pydantic`, `PyYAML`, `fastapi`,
@@ -207,7 +207,7 @@ When a hosted API is too expensive, too slow, or your data cannot leave the buil
 | **Lightweight vertical support** | Three intents `answer` / `tool_call` / `unsupported` plus tool and argument slots; bring your FAQ and tools to a small edge model | `chat-assistant` · `qwen3.5-2b` | `distill-studio init support --template chat-assistant --preset qwen3.5-2b` · [template notes](templates/chat-assistant/README.md) |
 | **Edge-device intent routing** | A minimal starter with one `note` intent, or grow intents on `toy-nlu`; route requests to the right device or service | `minimal` starter or `toy-nlu` extension · `qwen3-1.7b` / `qwen3.5-2b` | `distill-studio init router --template minimal --preset qwen3-1.7b` · [template notes](templates/minimal/README.md) |
 
-`distill-studio init --template minimal` writes only `distill.yaml`; for a runnable starter with one `note` intent and a few seed rows, run `npx ./dist/create-distill-studio-0.1.3.tgz router --template minimal --preset qwen3-1.7b`, or start from `toy-nlu` and change the intents. There are 8 presets from 0.6B to 4B; the list and download commands are in [`presets/README.md`](presets/README.md). The mock loop takes five minutes; real SFT time depends on your hardware and preset — steps are in [`docs/TRAINING.md`](docs/TRAINING.md).
+`distill-studio init --template minimal` writes only `distill.yaml`; for a runnable starter with one `note` intent and a few seed rows, run `npx "file:$HOME/.local/share/distill-studio/dist/create-distill-studio-0.1.3.tgz" router --template minimal --preset qwen3-1.7b` (in a manual install with the assets in `./dist`, `npx ./dist/create-distill-studio-0.1.3.tgz router --template minimal --preset qwen3-1.7b` is equivalent), or start from `toy-nlu` and change the intents. There are 8 presets from 0.6B to 4B; the list and download commands are in [`presets/README.md`](presets/README.md). The mock loop takes five minutes; real SFT time depends on your hardware and preset — steps are in [`docs/TRAINING.md`](docs/TRAINING.md).
 
 ### Real code: three extension points
 

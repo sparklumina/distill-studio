@@ -109,7 +109,7 @@ distill-studio serve      # Studio：http://127.0.0.1:8427
 distill-studio gateway    # OpenAI 兼容网关：http://127.0.0.1:8440
 ```
 
-mock 适配器会在 30 条 heldout 上命中 28 条（93.3%），门禁 1/1 通过，`report` 写出 `work/reports/<run-id>/REPORT.md`。`gateway` 默认是 `mock` 推理线；需要鉴权的端点首次使用前用 `distill-studio-gateway -c ./distill.yaml --init-keys` 生成密钥（只打印一次，密钥文件不要提交）。
+mock 适配器会在 30 条 heldout 上命中 28 条（93.3%），门禁 1/1 通过，`report` 写出 `work/reports/<run-id>/REPORT.md`。`gateway` 默认是 `mock` 推理线，服务的模型名是 `toy-nlu`；即使是 mock 线也需要密钥文件 —— 没有它所有 `/v1/*` 调用一律返回 401 —— 首次使用前执行一次 `distill-studio-gateway -c ./distill.yaml --init-keys` 生成密钥（source 过 `env.sh` 后该命令就在 `PATH` 上；密钥只打印一次，不要提交），客户端调用时带 `Authorization: Bearer <infer key>`。
 
 > **网络说明：** 安装时会联网下载这些包声明的依赖，且只下载一次 —— CLI 需要 `yaml`；Studio 界面需要 `react`、`react-dom`、`react-router-dom`；Python wheel 需要 `pydantic`、`PyYAML`、`fastapi`、`uvicorn`、`httpx` 和 `distill-studio-pipeline`。之后就绪后，mock 流水线和 Studio 可以离线运行。
 
@@ -202,7 +202,7 @@ export PATH="$PWD/.tools/node_modules/.bin:$PATH"
 | **垂直领域轻量客服** | 三意图 `answer` / `tool_call` / `unsupported`，外加工具与参数槽位，把 FAQ 和工具接进端侧小模型 | `chat-assistant` · `qwen3.5-2b` | `distill-studio init support --template chat-assistant --preset qwen3.5-2b` · [模板说明](../../templates/chat-assistant/README.md) |
 | **边缘设备意图路由** | 一条 `note` 意图的最小起步包，或在 `toy-nlu` 上扩意图；把请求分给正确的设备或服务 | `minimal` 起步或 `toy-nlu` 扩展 · `qwen3-1.7b` / `qwen3.5-2b` | `distill-studio init router --template minimal --preset qwen3-1.7b` · [模板说明](../../templates/minimal/README.md) |
 
-`distill-studio init --template minimal` 只写 `distill.yaml`；想要带 1 条 `note` 意图和少量种子数据的可运行起步包，用 `npx ./dist/create-distill-studio-0.1.3.tgz router --template minimal --preset qwen3-1.7b`，或者直接从 `toy-nlu` 起步再改意图。预设一共有 8 个，覆盖 0.6B–4B，列表和下载命令见 [`presets/README.md`](../../presets/README.md)。mock 闭环 5 分钟跑通；真实 SFT 的时间取决于硬件和预设，步骤见 [`docs/zh/TRAINING.md`](TRAINING.md)。
+`distill-studio init --template minimal` 只写 `distill.yaml`；想要带 1 条 `note` 意图和少量种子数据的可运行起步包，用 `npx "file:$HOME/.local/share/distill-studio/dist/create-distill-studio-0.1.3.tgz" router --template minimal --preset qwen3-1.7b`（手动安装且资产在 `./dist` 时等价写法是 `npx ./dist/create-distill-studio-0.1.3.tgz router --template minimal --preset qwen3-1.7b`），或者直接从 `toy-nlu` 起步再改意图。预设一共有 8 个，覆盖 0.6B–4B，列表和下载命令见 [`presets/README.md`](../../presets/README.md)。mock 闭环 5 分钟跑通；真实 SFT 的时间取决于硬件和预设，步骤见 [`docs/zh/TRAINING.md`](TRAINING.md)。
 
 ### 真代码片段：三个扩展点
 

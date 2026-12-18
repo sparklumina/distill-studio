@@ -153,7 +153,9 @@ No API key or an unknown key was sent. Clients send
 `Authorization: Bearer <key>` with an `infer` key from
 `inference.keys_path`. Generate keys once with
 `distill-studio-gateway -c ./distill.yaml --init-keys` (prints them once), and
-never commit the file.
+never commit the file. The mock line needs the key file too, and the command is
+on `PATH` once you have sourced `~/.local/share/distill-studio/env.sh` from the
+one-line installer; the model name the default line serves is `toy-nlu`.
 
 ### The gateway returns 403 `forbidden`
 
