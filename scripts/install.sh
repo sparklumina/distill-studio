@@ -12,8 +12,9 @@
 #   3. Creates (or reuses) a Python virtual environment at $INSTALL_DIR/venv and
 #      installs both Python wheels into it.
 #   4. Installs the CLI and Studio UI npm tarballs under $PREFIX (no sudo).
-#   5. Writes $INSTALL_DIR/env.sh with the two environment exports and prints
-#      the next steps. It never edits your shell profile or rc files.
+#   5. Writes $INSTALL_DIR/env.sh with the environment exports (Python path and
+#      PATH covering the npm CLI and the venv console scripts) and prints the
+#      next steps. It never edits your shell profile or rc files.
 #
 # Options:
 #   --version <x.y.z>   Install another release version (default: 0.1.3).
@@ -55,8 +56,9 @@ What it does:
   3. Creates (or reuses) a Python virtual environment at $INSTALL_DIR/venv and
      installs both Python wheels into it.
   4. Installs the CLI and Studio UI npm tarballs under $PREFIX (no sudo).
-  5. Writes $INSTALL_DIR/env.sh with the two environment exports and prints
-     the next steps. It never edits your shell profile or rc files.
+  5. Writes $INSTALL_DIR/env.sh with the environment exports (Python path and
+     PATH covering the npm CLI and the venv console scripts) and prints the
+     next steps. It never edits your shell profile or rc files.
 
 Options:
   --version <x.y.z>   Install another release version (default: 0.1.3).
@@ -331,11 +333,17 @@ ENV_FILE="$INSTALL_DIR/env.sh"
 cat >"$ENV_FILE" <<EOF
 # Distill Studio environment (written by scripts/install.sh)
 export DISTILL_STUDIO_PYTHON="$VENV/bin/python"
-export PATH="$PREFIX/bin:\$PATH"
+# $PREFIX/bin holds the npm distill-studio CLI; $VENV/bin holds the
+# distill-studio-gateway and distill-studio-server console scripts.
+export PATH="$PREFIX/bin:$VENV/bin:\$PATH"
 EOF
 
 if [ ! -x "$PREFIX/bin/distill-studio" ]; then
   die "The CLI was installed but $PREFIX/bin/distill-studio is missing. Check the npm output above and re-run."
+fi
+
+if [ ! -x "$VENV/bin/distill-studio-gateway" ]; then
+  die "The Python wheels were installed but $VENV/bin/distill-studio-gateway is missing. Check the pip output above and re-run."
 fi
 
 INSTALLED=$(
@@ -354,7 +362,7 @@ say "  Python: $VENV/bin/python"
 say ""
 say "Next steps — run these in your shell (or: . \"$ENV_FILE\"):"
 say "  export DISTILL_STUDIO_PYTHON=\"$VENV/bin/python\""
-say "  export PATH=\"$PREFIX/bin:\$PATH\""
+say "  export PATH=\"$PREFIX/bin:$VENV/bin:\$PATH\""
 say ""
 say "Then try:"
 say "  distill-studio doctor"

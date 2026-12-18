@@ -30,8 +30,10 @@ Patch release focused on first impressions and one-line installation.
   version (no GitHub API call), creates or reuses a Python virtual environment
   at `$HOME/.local/share/distill-studio/venv`, installs both Python wheels into
   it, installs the CLI and Studio UI npm tarballs under `$HOME/.local` without
-  sudo, writes `$HOME/.local/share/distill-studio/env.sh` and prints the next
-  steps. It never edits shell profile or rc files, is safe to re-run, and
+  sudo, writes `$HOME/.local/share/distill-studio/env.sh` (which puts both the
+  CLI and the virtual environment's console scripts, such as
+  `distill-studio-gateway`, on `PATH`) and prints the next steps. It never
+  edits shell profile or rc files, is safe to re-run, and
   accepts `--version <x.y.z>`, `--from-dir <dir>` (local assets for offline
   installs) and `--help`.
 - **Real demo GIF (`docs/assets/agent-demo.gif`).** A short clip built from a
