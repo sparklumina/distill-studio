@@ -1,7 +1,7 @@
 # Distill Studio — Product Requirements Document (v0.1)
 
 - Date: 2026-12-16
-- Status: approved for v0.1 implementation; v0.1.0 released
+- Status: approved for v0.1 implementation; v0.1.1 released
 - Related: [`docs/ROADMAP.md`](ROADMAP.md) — task breakdown and milestones; `docs/QUICKSTART.md`, `docs/CONCEPTS.md`, `docs/CONFIG.md`, `docs/API.md`, `docs/DEPLOY.md`, `docs/FAQ.md`, `docs/MCP.md`, `docs/HARNESSES.md`, `docs/ADAPTERS.md`, `docs/CLOUD.md` — user-facing documentation shipped with this version
 
 ---
@@ -71,7 +71,7 @@ Core loop: `create-distill-studio` → wizard (template + model preset → weigh
 | FR-18 | Skill & AGENTS.md | `skills/distill-studio/SKILL.md` + repo-root `AGENTS.md`; maintained in-repo; tested first; published with release | P0 |
 | FR-19 | Docs | README, QUICKSTART, CONCEPTS, CONFIG, ADAPTERS, API, DEPLOY, FAQ, HARNESSES, MCP, CLOUD, CONTRIBUTING | P0 |
 | FR-20 | Desensitization & compliance | Blacklist scan script (CI-required job), gitleaks, fresh git history, manual audit checklist, MIT license | P0 |
-| FR-21 | Release mechanism | CI → changesets version PR → tag `vX.Y.Z` → GitHub Release → npm `--provenance`, PyPI trusted publishing, GHCR image; private phase does CI + local package rehearsals only | P0 |
+| FR-21 | Release mechanism | CI → changesets version PR → tag `vX.Y.Z` → GitHub Release → npm `--provenance`, PyPI trusted publishing, GHCR image | P0 |
 | FR-22 | Three-persona acceptance | Clean machine, no GPU, `npx create-distill-studio` toy demo; agent drives full flow from SKILL.md; power user replaces training adapter and inference endpoint | P0 |
 | FR-23 | Agent-native interface (harness-agnostic) | `distill-studio mcp` (MCP stdio server, tools listed in §9.1); `skills install` / `agent-setup`; all commands `--json --yes` non-interactive; loopback-only defaults, no telemetry | P0 (mandatory) |
 | FR-24 | Harness adapters & installer | **Codex** (`~/.codex/AGENTS.md` or project `AGENTS.md` marked block), **Claude** (`~/.claude/skills/distill-studio/SKILL.md` or project `.claude/skills/`), **WorkBuddy** (probe its skill/AGENTS convention, print manual fallback), **DeepSeek harness** (prompt guidance block + CLI JSON / MCP when supported); idempotent, `--dry-run --json`, never overwrites user content | P0 (mandatory) |
@@ -266,8 +266,8 @@ MCP tools (stdio, no network; shared implementation with CLI): `ds_project_init`
 
 ---
 
-## 12. Open questions (non-blocking for development; blocking public release)
+## 12. Open questions (non-blocking for development)
 
-1. Compliance review before switching the repository public and publishing to npm/PyPI — to be confirmed before first release.
-2. npm account/scope (`sparklumina` scope vs unscoped `distill-studio` / `create-distill-studio`).
-3. Internal trial window and reviewers before public release.
+1. npm account/scope (`sparklumina` scope vs unscoped `distill-studio` / `create-distill-studio`) and trusted-publishing setup for the first npm publish.
+2. PyPI project names and pending trusted publishers for `distill-studio-server` and `distill-studio-pipeline`.
+3. Live agent sessions for harnesses whose CLI binaries are not present on the verification machine.

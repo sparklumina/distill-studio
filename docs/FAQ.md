@@ -31,7 +31,10 @@ pip install ./dist/distill_studio_pipeline-*.whl ./dist/distill_studio_server-*.
 ### `template_not_found`
 
 The template id was valid but no template directory was on disk. Reinstall the
-CLI from the release tarball (`npm install -g ./dist/distill-studio-<version>.tgz`,
+CLI from the release tarball (`npm install -g --prefix "$HOME/.local"
+./dist/distill-studio-<version>.tgz` followed by
+`export PATH="$HOME/.local/bin:$PATH"` — no sudo; plain `npm install -g` also
+works when your npm global directory is user-writable —
 or `npm install -g distill-studio@latest` once published on npm), or run inside
 a repository checkout. A truly unknown id reports `unsupported_template` and
 lists the four valid ids: `toy-nlu`, `structured-extract`, `chat-assistant`,
@@ -180,9 +183,14 @@ from the release page and install them explicitly:
 
 ```sh
 gh release download v<version> -R sparklumina/distill-studio -D ./dist
-npm install -g ./dist/distill-studio-<version>.tgz ./dist/sparklumina-distill-studio-<version>.tgz
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-<version>.tgz ./dist/sparklumina-distill-studio-<version>.tgz
+export PATH="$HOME/.local/bin:$PATH"
 pip install ./dist/distill_studio_server-<version>-py3-none-any.whl ./dist/distill_studio_pipeline-<version>-py3-none-any.whl
 ```
+
+`--prefix "$HOME/.local"` needs no administrator rights; if your npm global
+directory is user-writable, plain `npm install -g` works too, or use
+`sudo npm install -g` for a system-wide install.
 
 Once published on npm and PyPI, the explicit-version commands are:
 

@@ -12,8 +12,8 @@ its own.
 ## Version discipline
 
 - The repository stays on `0.x` during the first release cycle: a release is a
-  **minor** bump (`0.1.0`, `0.2.0`, ...) and a fix-only release is a patch on
-  that line. There is no `1.0.0` until the acceptance report says so.
+  **minor** bump (`0.2.0`, `0.3.0`, ...) and a fix-only release is a patch on
+  that line. There is no `1.0.0` until a 1.0 acceptance pass says so.
 - One tag is one complete release. Every publishable package carries the same
   version; do not tag a partial release and do not publish a single package on
   its own.
@@ -28,9 +28,9 @@ its own.
 
 ```sh
 node scripts/release/sync-versions.mjs check                 # exits 1 on drift
-node scripts/release/sync-versions.mjs check --expect 0.1.0  # also compares the tag
+node scripts/release/sync-versions.mjs check --expect 0.1.1  # also compares the tag
 node scripts/release/sync-versions.mjs sync --from-changesets
-node scripts/release/sync-versions.mjs sync --version 0.1.0  # explicit override
+node scripts/release/sync-versions.mjs sync --version 0.1.1  # explicit override
 ```
 
 Discovery is dynamic: every non-private npm workspace, every
@@ -112,12 +112,14 @@ without the container package is not red.
 ## Public release setup (remaining maintainer steps)
 
 The repository is public, the clean-history snapshot is published and the
-GitHub Release v0.1.0 carries the five offline install packages (three npm
-tarballs and two Python wheels). The npm registry, PyPI and the GHCR image are
-not published yet. Everything below is account and organisation setup performed
-by a maintainer; no credential or account detail is stored in this repository.
-The facts were checked against the npm, PyPI and GitHub documentation in
-December 2026.
+GitHub Release v0.1.1 carries the five offline install packages (three npm
+tarballs and two Python wheels). The GHCR image is published too
+(`ghcr.io/sparklumina/distill-studio:0.1.1`;
+`linux/amd64`; 0.x publishes the exact version tag only). The npm registry and
+PyPI are not published yet. Everything below is account and organisation setup
+performed by a maintainer; no credential or account detail is stored in this
+repository. The facts were checked against the npm, PyPI and GitHub
+documentation in December 2026.
 
 1. **Repository visibility.** The repository is public. Workflows read
    `github.event.repository.visibility` at run time, so a private fork or a
@@ -169,12 +171,13 @@ December 2026.
    into a normal one. A pending publisher does not reserve the name: anyone can
    claim it until the first real upload.
 
-4. **GHCR permissions.** The workflow already has `packages: write`; a
-   maintainer confirms that Actions may create packages under the account. The
-   package created by the first push is **private** by default — linking it to
-   the repository inherits permissions, not visibility — so after that push set
-   the package visibility to public in its settings. Changing a package from
-   private to public is irreversible.
+4. **GHCR permissions (done).** The image is published:
+   `ghcr.io/sparklumina/distill-studio:0.1.1` is public. The workflow already
+   has `packages: write`; a maintainer confirms that Actions may create packages
+   under the account. The package created by the first push is **private** by
+   default — linking it to the repository inherits permissions, not
+   visibility — so after that push set the package visibility to public in its
+   settings. Changing a package from private to public is irreversible.
 
 5. **Docker daemon (local rehearsal only).** The container step of the rehearsal
    needs a running daemon and `docker/Dockerfile`; without them it is reported
@@ -182,8 +185,8 @@ December 2026.
 
 6. **Release checklist.** Before any registry is contacted: the desensitization
    scan reports zero hits, the clean-history snapshot is a single commit with a
-   neutral author, the acceptance items are re-verified on a clean machine, and
-   the licence is checked.
+   neutral author, the release checklist items are re-verified on a clean
+   machine, and the licence is checked.
 
 7. **Agent skill sync.** Once the packages are published on npm and PyPI,
    publish the skill through the release channels and point the harness install

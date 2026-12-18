@@ -1,6 +1,6 @@
 """The lineage store: ``work_root/state.sqlite``.
 
-Column names and types follow the shared contract (D-301 note 10). Only the
+Column names and types follow the shared contract. Only the
 pipeline package writes these tables; the server opens the file read-only.
 
 Every stage completion runs in one transaction: the caller groups the stage row,

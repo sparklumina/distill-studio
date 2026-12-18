@@ -65,8 +65,10 @@ even when `models.judge.kind` is set to `llm`.
 
 ```sh
 # run from the folder that holds the downloaded release assets (./dist); once published on PyPI and npm the package names work directly
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
-npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
+# installing fetches the declared dependencies once; after that this template runs offline, with no GPU or API key
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+export PATH="$HOME/.local/bin:$PATH"   # no sudo; plain `npm install -g` works if your global dir is user-writable
 distill-studio validate
 distill-studio data freeze --name chat-v1 --source template:chat-assistant
 distill-studio run --json

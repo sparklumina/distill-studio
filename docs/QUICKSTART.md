@@ -1,8 +1,9 @@
 # Quickstart — first run in 5–10 minutes
 
 For a new user who wants a working distillation report before reading anything
-else. Every command below runs offline with the built-in mock adapter and mock
-eval target; no GPU, weights or API keys are needed.
+else. After the one-time install, every command below runs offline with the
+built-in mock adapter and mock eval target; no GPU, weights or API keys are
+needed.
 
 **This page is the five-minute mock version.** When you want real training on
 your own hardware — Apple silicon, Linux with an NVIDIA GPU, serving the result
@@ -18,10 +19,11 @@ inside a repository checkout. Pick one.
 ### Path A — from the release assets (current)
 
 Each GitHub Release ships three npm tarballs and two Python wheels. Download
-them once; from here on everything runs offline:
+them once; installing fetches the packages' declared dependencies once, and
+after that the mock flow runs offline:
 
 ```sh
-gh release download v0.1.0 -R sparklumina/distill-studio -D ./dist
+gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
 # or download the same five files from
 # https://github.com/sparklumina/distill-studio/releases/latest
 ```
@@ -29,7 +31,7 @@ gh release download v0.1.0 -R sparklumina/distill-studio -D ./dist
 Scaffold a project from the scaffolder tarball:
 
 ```sh
-npx ./dist/create-distill-studio-0.1.0.tgz my-studio --template toy-nlu
+npx ./dist/create-distill-studio-0.1.1.tgz my-studio --template toy-nlu
 cd my-studio
 ```
 
@@ -65,12 +67,21 @@ assets downloaded in step 1 (from the project directory `my-studio`, the
 downloaded `dist/` is `../dist`):
 
 ```sh
-pip install ../dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ../dist/distill_studio_server-0.1.0-py3-none-any.whl
-npm install -g ../dist/distill-studio-0.1.0.tgz ../dist/sparklumina-distill-studio-0.1.0.tgz
+pip install ../dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ../dist/distill_studio_server-0.1.1-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ../dist/distill-studio-0.1.1.tgz ../dist/sparklumina-distill-studio-0.1.1.tgz
+export PATH="$HOME/.local/bin:$PATH"
+# if your npm global directory is user-writable, plain `npm install -g` works too;
+# system-wide installs can use `sudo npm install -g`.
 # equivalent, once published on PyPI and npm:
 #   pip install distill-studio-server distill-studio-pipeline
 #   npm install -g distill-studio @sparklumina/distill-studio
 ```
+
+`--prefix "$HOME/.local"` installs the two npm packages under your home
+directory without administrator rights. Installing them fetches their declared
+dependencies (`yaml`; `react`, `react-dom`, `react-router-dom`) once from the
+registry; the Python wheels pull `pydantic`, `PyYAML`, `fastapi`, `uvicorn` and
+`httpx`. After that, the mock pipeline and the Studio need no network.
 
 `pip install --find-links ../dist distill-studio-server distill-studio-pipeline`
 installs the same two wheels. Installing both npm packages lets
@@ -166,13 +177,14 @@ run `npm run build` once and the built app is found without editing the config.
 The mock run above proves the toolchain. Pick the next scenario from
 `docs/TRAINING.md`:
 
-| Scenario                             | What you do                                               | Where                                                                             |
-| ------------------------------------ | --------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| 0. Prepare the machine               | install, `doctor`, first mock run                         | `docs/TRAINING.md#scenario-0--prepare-the-machine-and-see-the-whole-picture`      |
-| 1. Train on a Mac                    | real `sft` on Apple silicon (MPS), checkpoint and metrics | `docs/TRAINING.md#scenario-1--a-mac-without-an-nvidia-gpu-slow-but-real-training` |
-| 2. Train and serve on Linux + NVIDIA | CUDA SFT, vLLM line, gateway, evaluate the checkpoint     | `docs/TRAINING.md#scenario-2--linux-with-an-nvidia-gpu-train-serve-evaluate`      |
-| 3. Connect an agent                  | skill/AGENTS.md installer, MCP server, prompts            | `docs/TRAINING.md#scenario-3--connect-your-coding-agent`                          |
+| Scenario                             | What you do                                               | Where                                                                                |
+| ------------------------------------ | --------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 0. Prepare the machine               | install, `doctor`, first mock run                         | `docs/TRAINING.md#scenario-0--prepare-the-machine-and-see-the-whole-picture`         |
+| 1. Train on a Mac                    | real `sft` on Apple silicon (MPS), checkpoint and metrics | `docs/TRAINING.md#scenario-1--a-mac-without-an-nvidia-gpu-slow-but-real-training`    |
+| 2. Train and serve on Linux + NVIDIA | CUDA SFT, vLLM line, gateway, evaluate the checkpoint     | `docs/TRAINING.md#scenario-2--linux-with-an-nvidia-gpu-train-serve-evaluate`         |
+| 3. Connect an agent                  | skill/AGENTS.md installer, MCP server, prompts            | `docs/AGENT-GUIDE.md` (and `docs/TRAINING.md#scenario-3--connect-your-coding-agent`) |
 
+- `docs/AGENT-GUIDE.md` — hand the workbench to a coding agent: harness setup, MCP, prompts.
 - `docs/CONCEPTS.md` — how a run, a data version and a gate fit together.
 - `docs/CONFIG.md` — every `distill.yaml` key with its default.
 - `docs/API.md` — the Studio HTTP API and the CLI/MCP envelope.

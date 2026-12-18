@@ -14,9 +14,10 @@ gates, and serve the result behind an OpenAI-compatible gateway.
 
 The repository is the v0.1 implementation: the pipeline, CLI, Studio API,
 inference gateway, agent interfaces and project templates work end to end
-against the version-1 configuration contract. v0.1.0 is released on GitHub
-Releases and the repository is public; the npm, PyPI and GHCR publish workflows
-upload only while the repository is public and `publish: true` is passed. Do
+against the version-1 configuration contract. v0.1.1 is released on GitHub
+Releases, the repository is public, and the container image is published on
+GHCR; the npm, PyPI and GHCR publish workflows upload only while the repository
+is public and `publish: true` is passed. Do
 not push to `main`
 directly — open a pull request and wait for CI.
 Keep placeholders honest: a convention documented as **reserved** has no loader

@@ -8,9 +8,15 @@ scripts and agents drive it the same way.
 
 ## Usage
 
-Install it from the release assets with `npm install -g ./dist/distill-studio-0.1.0.tgz`
-(or `npm install -g distill-studio` once the package is published on npm). Inside
-this repository the `npx --no-install` form below uses the workspace copy.
+Install it from the release assets with
+`npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz`
+followed by `export PATH="$HOME/.local/bin:$PATH"` — no administrator rights
+needed; plain `npm install -g` works when your npm global directory is
+user-writable — or with `npm install -g distill-studio` once the package is
+published on npm. Installing fetches the declared dependencies (`yaml` and, for
+`@sparklumina/distill-studio`, `react`, `react-dom`, `react-router-dom`) once;
+after that the CLI runs offline. Inside this repository the `npx --no-install`
+form below uses the workspace copy.
 
 ```sh
 npx --no-install distill-studio --version

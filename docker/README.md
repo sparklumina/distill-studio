@@ -1,10 +1,11 @@
 # Docker
 
 One image serves the built web app and the Python API from the same origin. The
-local build is `distill-studio:dev`. The publish workflow pushes
+image is published on GHCR as `ghcr.io/sparklumina/distill-studio:0.1.1`
+(`linux/amd64`; 0.x releases publish only the exact version tag — there is no
+`latest`). The publish workflow pushes
 `ghcr.io/sparklumina/distill-studio:<version>` when the workflow is started with
-`publish: true`; until the first image is published to GHCR, use the local
-build.
+`publish: true`. The local build is `distill-studio:dev`.
 
 ## Build and run locally
 
@@ -46,18 +47,21 @@ to train on.
 
 ## Registry-style usage
 
-Once the image is published, the invocation is:
+The published image is pulled directly (create and chown `./work` and `./config`
+as in the local steps — uid 10001 — before starting it):
 
 ```sh
-docker run -p 8427:8427 \
+docker run --rm -p 127.0.0.1:8427:8427 \
   -v ./work:/work \
   -v ./config:/config \
-  ghcr.io/sparklumina/distill-studio:<version>
+  ghcr.io/sparklumina/distill-studio:0.1.1
 ```
 
-The publish workflow pushes that tag when `publish: true` is passed; before the
-first image is published to GHCR, use the local build above. Create and chown `./work` and `./config` as in the local steps (uid
-10001) before starting it.
+Substitute the release version for other tags; 0.x releases publish only the
+exact version tag. The image is `linux/amd64` only: on Apple silicon run it
+with Docker Desktop's amd64 emulation, or build locally from the repository
+with the steps above (`docker compose -f docker/docker-compose.yml up --build`
+builds natively). On Windows, use WSL2.
 
 ## Compose
 

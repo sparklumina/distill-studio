@@ -3,9 +3,12 @@
 Any harness that can run a shell command and read Markdown can use Distill
 Studio. Nothing is installed automatically for this target.
 
-1. Make the CLI available: `npm install -g ./dist/distill-studio-0.1.0.tgz` from
-   the release assets (`npm install -g distill-studio` once published on npm),
-   or run it from the repository with `node packages/cli/bin/distill-studio.js`.
+1. Make the CLI available:
+   `npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz`
+   and `export PATH="$HOME/.local/bin:$PATH"` (no sudo; plain `npm install -g`
+   works when your npm global directory is user-writable) — from the release
+   assets, or `npm install -g distill-studio` once published on npm — or run it
+   from the repository with `node packages/cli/bin/distill-studio.js`.
 2. Point the harness at the skill text: `skills/distill-studio/SKILL.md` (and
    the `references/` directory next to it) in the Distill Studio repository.
 3. If the harness supports MCP over stdio, register this server:

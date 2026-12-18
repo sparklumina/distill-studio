@@ -49,9 +49,11 @@ export const USAGE = [
   '  -h, --help        print this help and exit 0',
   '',
   'The generated project is offline by design. Install the engine and CLI later from',
-  'the release assets (download them into ./dist first):',
-  '  pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl',
-  '  npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz',
+  'the release assets (download them into ./dist first; installing fetches the',
+  'declared dependencies once, after which the project runs offline):',
+  '  pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl',
+  '  npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz',
+  '  export PATH="$HOME/.local/bin:$PATH"   # no sudo; plain `npm install -g` works if your global dir is user-writable',
   'Once published on PyPI and npm, the equivalent commands are:',
   '  pip install distill-studio-server distill-studio-pipeline',
   '  npm install -g distill-studio   # or: npx distill-studio',
@@ -357,9 +359,13 @@ export function scaffold(options, context = {}) {
   const planned = files.map((file) => path.join(target, ...file.relative.split('/')));
   const next = [
     'Install the Python engine and the Node CLI from the release assets: ' +
-      'pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ' +
-      './dist/distill_studio_server-0.1.0-py3-none-any.whl, then npm install -g ' +
-      './dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz ' +
+      'pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ' +
+      './dist/distill_studio_server-0.1.1-py3-none-any.whl, then npm install -g ' +
+      '--prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ' +
+      './dist/sparklumina-distill-studio-0.1.1.tgz and export ' +
+      'PATH="$HOME/.local/bin:$PATH" (no sudo; plain npm install -g works if your ' +
+      'global directory is user-writable). Installing fetches the declared dependencies ' +
+      'once; after that the project runs offline. ' +
       '(once published on PyPI and npm: pip install distill-studio-server ' +
       'distill-studio-pipeline, then npm install -g distill-studio, or run it with ' +
       'npx distill-studio). No packages were installed by this command.',

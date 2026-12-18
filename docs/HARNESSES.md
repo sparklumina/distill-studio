@@ -7,8 +7,9 @@ generic path for anything else.
 The integration has two halves:
 
 1. **The CLI** — `distill-studio`, available on `PATH` after
-   `npm install -g ./dist/distill-studio-<version>.tgz` (from the release
-   assets; `npm install -g distill-studio` once published on npm), or as
+   `npm install -g --prefix "$HOME/.local" ./dist/distill-studio-<version>.tgz`
+   plus `export PATH="$HOME/.local/bin:$PATH"` (from the release assets; no
+   sudo; `npm install -g distill-studio` once published on npm), or as
    `node packages/cli/bin/distill-studio.js` in a repository checkout. Every
    command accepts `--json` and returns one envelope on stdout.
 2. **The agent surface** — a short guidance block and/or a skill file that tells
@@ -19,12 +20,13 @@ The integration has two halves:
 
 ```sh
 # 1. Install the CLI (pick one)
-npm install -g ./dist/distill-studio-0.1.0.tgz   # release asset; or distill-studio once published on npm
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz   # release asset; no sudo
+export PATH="$HOME/.local/bin:$PATH"   # plain `npm install -g` works if your global dir is user-writable
 node packages/cli/bin/distill-studio.js --version   # repository checkout
 
 # 2. Point it at Python 3.10+ with the pipeline package, if it is not the default
 export DISTILL_STUDIO_PYTHON=/path/to/python3
-# release assets: pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
+# release assets: pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
 # or from a checkout:
 python3 -m pip install -e ./packages/pipeline
 python3 -m pip install -e ./packages/server
@@ -260,6 +262,10 @@ PATH=/path/to/temp-prefix/bin:$PATH \
     --evidence-dir /tmp/distill-studio-live \
     --project-dir /tmp/distill-studio-live-base --keep
 ```
+
+The package under test was a pre-release 0.0.1 build packed before the first
+public release; the current release runs the same code paths and the recorded
+numbers are unchanged.
 
 The prompts are the ones the script writes (`prompt-a.txt`, `prompt-b.txt`):
 scaffold a toy-nlu project, run it with mock training and report the gate

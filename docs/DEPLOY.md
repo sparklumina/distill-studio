@@ -72,18 +72,22 @@ docker run --rm -p 127.0.0.1:8427:8427 \
   distill-studio:dev
 ```
 
-The intended registry image is:
+The image is published on GHCR; substitute the release version for the tag
+(`ghcr.io/sparklumina/distill-studio:0.1.1` is the current one):
 
 ```sh
 docker run -p 8427:8427 \
   -v ./work:/work \
   -v ./config:/config \
-  ghcr.io/sparklumina/distill-studio:<version>
+  ghcr.io/sparklumina/distill-studio:0.1.1
 ```
 
-The publish workflow pushes that image to GHCR when `publish: true` is passed;
-until the first image is published to GHCR, build it locally from this
-repository. The
+The publish workflow pushes `ghcr.io/sparklumina/distill-studio:<version>` to
+GHCR when started with `publish: true`. 0.x releases publish only the exact
+version tag (there is no `latest`), and the image is `linux/amd64` only: on
+Apple silicon use Docker Desktop's amd64 emulation or build locally from this
+repository (`docker build -f docker/Dockerfile -t distill-studio:dev .`); on
+Windows use WSL2. The
 container runs as uid 10001, never root; `chown` the two bind mounts or add a
 compose `user:` override. `/work` is the `paths.work_root` and `/config` holds
 `distill.yaml` plus its domain pack. Compose is available at
@@ -205,12 +209,20 @@ for the version flow and the publish gates.
 
 ```sh
 # from the release assets for <version> (download them into ./dist first):
-npm install -g ./dist/distill-studio-<version>.tgz ./dist/sparklumina-distill-studio-<version>.tgz
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-<version>.tgz ./dist/sparklumina-distill-studio-<version>.tgz
+export PATH="$HOME/.local/bin:$PATH"
 pip install ./dist/distill_studio_pipeline-<version>-py3-none-any.whl ./dist/distill_studio_server-<version>-py3-none-any.whl
 # once the packages are published on npm and PyPI:
 npm install -g distill-studio@<version>
 pip install --upgrade distill-studio-server distill-studio-pipeline
 ```
+
+`--prefix "$HOME/.local"` needs no administrator rights; plain
+`npm install -g` works when your npm global directory is user-writable, and
+`sudo npm install -g` is the system-wide alternative. Installing the release
+assets fetches the declared dependencies once (`yaml`, `react`, `react-dom`,
+`react-router-dom`, `pydantic`, `PyYAML`, `fastapi`, `uvicorn`, `httpx`);
+after that the mock flow and Studio run offline.
 
 The npm packages, Python distributions and container image from one release
 always carry the same version (`node scripts/release/sync-versions.mjs check`).

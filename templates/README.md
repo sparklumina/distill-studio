@@ -1,9 +1,9 @@
 # templates
 
 Runnable project templates for the Distill Studio scaffolding tools. Every
-template is self-contained, synthetic and offline: it validates, freezes and
-runs end to end with the mock training adapter, without a GPU, network call or
-account.
+template is self-contained and synthetic: once the packages are installed it
+validates, freezes and runs end to end with the mock training adapter, without
+a GPU, network call or account.
 
 | Template | What it shows | Data |
 | --- | --- | --- |
@@ -28,10 +28,12 @@ Every template contains:
 ## Scaffold one
 
 ```sh
-# install from the release assets (download them first; see the repository README Quickstart)
-python3 -m pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
-npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
-npx ./dist/create-distill-studio-0.1.0.tgz my-studio --template toy-nlu
+# install from the release assets (download them first; see the repository README Quickstart).
+# Installing fetches the declared dependencies once; afterwards the template runs offline.
+python3 -m pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+export PATH="$HOME/.local/bin:$PATH"   # no sudo; plain `npm install -g` works if your global dir is user-writable
+npx ./dist/create-distill-studio-0.1.1.tgz my-studio --template toy-nlu
 cd my-studio
 distill-studio validate
 distill-studio data freeze --name toy-v1 --source template:toy-nlu
