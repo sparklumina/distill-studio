@@ -15,6 +15,37 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `scripts/desensitize-scan.sh`: working-tree and commit-message scanner with a
   base64-encoded pattern list and a self-test.
 
+## [0.1.1] - 2026-12-18
+
+Patch release focused on documentation and first-run experience; runtime
+behaviour is unchanged.
+
+### Changed
+
+- **README rewritten** (English and Simplified Chinese): one-line positioning,
+  four highlights, screenshots, a status block, a "which file do I download?"
+  table for the five cross-platform install packages, a five-minute no-sudo
+  Quickstart and a highlight block for handing the workbench to a coding agent.
+- **New coding-agent guide** (`docs/AGENT-GUIDE.md`, `docs/zh/AGENT-GUIDE.md`):
+  why the workbench is agent-friendly, harness setup for Claude Code, Codex,
+  WorkBuddy, DeepSeek and any agent that runs commands, the MCP server JSON,
+  copy-paste prompts for the mock loop, configuration fixes, real training
+  preparation and an OpenAI-compatible teacher/judge, the measured live session
+  record, and troubleshooting.
+- **Consistent install and offline wording across the docs**: every install
+  path shows the no-sudo `--prefix "$HOME/.local"` form (with `sudo` and
+  project-level alternatives), and the offline statements say that installation
+  fetches the declared dependencies once while the mock flow, Studio and
+  templates then run offline.
+- **Release status updated**: the container image is published on GHCR
+  (`ghcr.io/sparklumina/distill-studio:0.1.1`, `linux/amd64`, exact version
+  tag), the GitHub Release carries the five install packages, and the npm
+  registry and PyPI remain unpublished until their trusted-publishing setup is
+  completed. Version strings, template READMEs and their byte-identical mirrors
+  are aligned to 0.1.1.
+- **Scaffolder help and next steps** name the current release assets and show
+  the no-sudo install command.
+
 ## [0.1.0] - 2026-12-17
 
 First public release. Everything needed to go from data to a served model runs

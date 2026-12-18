@@ -1,5 +1,24 @@
 # distill-studio
 
+## 0.1.1
+
+### Patch Changes
+
+- Polish the public documentation: a rewritten README and a standalone coding-agent
+  guide in English and Simplified Chinese, a release-file selection table with
+  no-sudo install commands, truthful offline and install wording, the published
+  container image status, and a no-sudo install hint in the scaffolder's help and
+  next steps. Process remarks were removed from public-facing documents.
+- 9d29fbe: Complete the npm publishing metadata and refresh the release documentation. Each
+  package manifest now carries `repository` (with its own `directory`),
+  `homepage` and `bugs`, which npm trusted publishing requires, and the web
+  package defaults to public access on publish. The Python distributions gain
+  Homepage and Issues links, the package descriptions and module docstrings
+  describe the shipped behaviour instead of a placeholder, and the README, roadmap
+  and deployment documents no longer describe the repository as unpublished. The
+  release guide now documents the verified npm, PyPI and GHCR prerequisites for
+  the first public release.
+
 ## 0.1.0
 
 ### Minor Changes
