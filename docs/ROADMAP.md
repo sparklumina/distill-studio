@@ -3,7 +3,7 @@
 Derived from [PRD](PRD.md) v0.1. Tasks R-01…R-14 are executed in dependency order; all are
 required for the first release candidate.
 
-> Status: R-01…R-14 are complete; v0.1.2 is publicly released as a GitHub Release
+> Status: R-01…R-14 are complete; v0.1.3 is publicly released as a GitHub Release
 > with the npm tarballs and the Python wheels attached, and the container image
 > is published on GHCR. Publication to the npm registry and PyPI remains.
 
@@ -36,3 +36,26 @@ required for the first release candidate.
 
 Calendar estimate to first release candidate: ~9–11 working days with parallel tracks.
 Publishing to npm and PyPI (and syncing the published skill) follows the release checklist in docs/RELEASE.md.
+
+## Community roadmap
+
+Checked items are done and verified in this repository; open items are directions you can claim — open an
+issue or a pull request (see [`CONTRIBUTING.md`](../CONTRIBUTING.md)) and say which one you are taking.
+The same checklist appears in the README under "Contribute" / "参与共创".
+
+- [x] Eight-stage pipeline with gates and reports
+- [x] Studio web UI and REST API
+- [x] OpenAI-compatible gateway and supervisor
+- [x] MCP server (16 `ds_*` tools) and `skills install`
+- [x] Four project templates: `toy-nlu`, `structured-extract`, `chat-assistant`, `minimal`
+- [x] Eight edge model presets (0.6B–4B)
+- [x] Docker image (GHCR, `linux/amd64`)
+- [x] Claude Code live session passed on both surfaces (skill and MCP, 25 PASS / 0 FAIL; see
+      [`HARNESSES.md`](HARNESSES.md#live-session-record--2026-12-17))
+- [ ] Publication to the npm registry and PyPI
+- [ ] More vertical Domain Packs (sanitized templates and judges for smart hardware, support, healthcare, finance, developer tools)
+- [ ] SGLang / MLX / llama.cpp / Ollama inference adapters
+- [ ] LoRA / QLoRA training adapter
+- [ ] English web UI and more visual comparison tools
+- [ ] Measured comparison data and charts for real edge small models (0.5B / 1.5B / 3B class) on vertical tasks
+- [ ] Codex / WorkBuddy / DeepSeek live sessions (script-level verification only so far)
