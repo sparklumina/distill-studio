@@ -13,16 +13,29 @@
 - **`gh` CLI（可选）** — 只有 `gh release download` 命令需要；没有 `gh` 时，到 [releases 页面](https://github.com/sparklumina/distill-studio/releases/latest) 手动下载同样的 5 个文件。
 - **Docker（可选）** — 仅 Docker 路径需要。
 
-有两条路径：从 Release 资产安装（当前可用），或者在仓库检出里工作。选一条。
+有三条路径：一行安装脚本（最快）、手动从 Release 资产安装，或者在仓库检出里工作。选一条；路径 A 和 B 就是安装脚本自动做的同样步骤。
 
-## 1. 创建项目
+## 1. 安装并创建项目
 
-### 路径 A — 从 Release 资产（当前可用）
+### 路径 0 — 一行安装脚本（推荐）
+
+只要 `PATH` 里有 Node.js 18+ 和 Python 3.10+：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sparklumina/distill-studio/main/scripts/install.sh | sh
+. "$HOME/.local/share/distill-studio/env.sh"
+distill-studio init my-studio --template toy-nlu
+cd my-studio
+```
+
+脚本把 v0.1.3 的 5 个 Release 资产下载到 `~/.local/share/distill-studio/dist`，在 `~/.local/share/distill-studio/venv` 建 Python 虚拟环境，装上两个 wheel 和两个 npm 包（`npm install -g --prefix "$HOME/.local"`，不需要 sudo），写出 `~/.local/share/distill-studio/env.sh` 并打印下一步。它不改你的 shell 配置；缺少 Node.js 18+、npm 或 Python 3.10+ 时会给出清晰提示并以非零退出 —— macOS 自带的是 Python 3.9，见[前置条件](#前置条件)和 [`docs/FAQ.md`](../FAQ.md)。选项和环境变量覆盖见 `scripts/install.sh --help`。之后直接跳到[第 3 节](#3-跑通-toy-流水线)；下面的路径 A 和步骤 2 是等价的手动做法。
+
+### 路径 A — 从 Release 资产（手动）
 
 每个 GitHub Release 附带 3 个 npm tarball 和 2 个 Python wheel。先下载一次；安装时会联网下载这些包声明的依赖一次，之后 mock 流程即可离线运行：
 
 ```sh
-gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
+gh release download v0.1.3 -R sparklumina/distill-studio -D ./dist
 # 或者从 release 页面下载同样的 5 个文件：
 # https://github.com/sparklumina/distill-studio/releases/latest
 ```
@@ -30,7 +43,7 @@ gh release download v0.1.2 -R sparklumina/distill-studio -D ./dist
 用生成器的 tarball 创建项目：
 
 ```sh
-npx ./dist/create-distill-studio-0.1.2.tgz my-studio --template toy-nlu
+npx ./dist/create-distill-studio-0.1.3.tgz my-studio --template toy-nlu
 cd my-studio
 ```
 
@@ -57,8 +70,8 @@ cd my-studio
 Python 引擎是两个发行包，CLI 和 Studio 界面是两个独立的 npm 包。registry 发布之前，从第 1 步下载的 Release 资产安装（在项目目录 `my-studio` 里，下载的 `dist/` 是 `../dist`）：
 
 ```sh
-pip install ../dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ../dist/distill_studio_server-0.1.2-py3-none-any.whl
-npm install -g --prefix "$HOME/.local" ../dist/distill-studio-0.1.2.tgz ../dist/sparklumina-distill-studio-0.1.2.tgz
+pip install ../dist/distill_studio_pipeline-0.1.3-py3-none-any.whl ../dist/distill_studio_server-0.1.3-py3-none-any.whl
+npm install -g --prefix "$HOME/.local" ../dist/distill-studio-0.1.3.tgz ../dist/sparklumina-distill-studio-0.1.3.tgz
 export PATH="$HOME/.local/bin:$PATH"
 # npm 全局目录本来就对当前用户可写时，直接 npm install -g 也可以；系统级安装可用 sudo npm install -g。
 # 发布到 PyPI 和 npm 之后等价于：

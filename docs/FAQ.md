@@ -15,11 +15,52 @@ that interpreter:
 ```sh
 python3 --version                      # must report 3.10 or newer
 python3 -m venv .venv && . .venv/bin/activate
-pip install ./dist/distill_studio_pipeline-0.1.2-py3-none-any.whl ./dist/distill_studio_server-0.1.2-py3-none-any.whl
+pip install ./dist/distill_studio_pipeline-0.1.3-py3-none-any.whl ./dist/distill_studio_server-0.1.3-py3-none-any.whl
 ```
 
 If several Python versions are installed, call the newer one explicitly (for example
 `python3.12 -m venv .venv`) or point the CLI at it with `DISTILL_STUDIO_PYTHON`.
+
+### `scripts/install.sh` says `Python 3.10 or newer is required` (only Python 3.9 was found)
+
+The one-line installer (`scripts/install.sh`) looks for a Python 3.10+ interpreter in this
+order: `DISTILL_STUDIO_PYTHON` if you set it, then `python3.13 python3.12 python3.11 python3.10
+python3 python`, `/opt/homebrew/bin/python3`, `/usr/local/bin/python3` and
+`$HOME/.pyenv/shims/python3`. macOS's system `python3` is 3.9, so if nothing newer is installed the
+script stops with a non-zero exit and prints:
+
+```text
+install.sh: Found Python 3.9.6 at /usr/bin/python3, but Distill Studio needs Python 3.10 or newer.
+install.sh: Install Python 3.10+ from https://www.python.org/downloads/ or run 'brew install python@3.12',
+install.sh: then confirm 'python3 --version' reports 3.10 or newer and re-run this installer.
+install.sh: To pin a specific interpreter: export DISTILL_STUDIO_PYTHON=/path/to/python3.10
+```
+
+Install Python 3.10+ (the installer from [python.org](https://www.python.org/downloads/) or
+`brew install python@3.12`), confirm `python3 --version`, and re-run the same one-liner. To use a
+specific interpreter without changing `PATH`, run the script with `DISTILL_STUDIO_PYTHON` set, for
+example `curl -fsSL …/scripts/install.sh | DISTILL_STUDIO_PYTHON=/opt/homebrew/bin/python3.12 sh`.
+
+### `scripts/install.sh` says Node.js 18 or newer (or npm) is required
+
+The CLI and Studio UI are Node packages, so the installer checks `node` and `npm` before
+downloading anything. If `node` is missing, older than 18, or `npm` is not on `PATH`, the script
+prints the same requirement and exits non-zero without touching anything. Install Node.js 18+
+from [nodejs.org](https://nodejs.org/) (npm ships with it), confirm `node -v`, and re-run the
+one-liner.
+
+### How do I change the version or uninstall what `scripts/install.sh` installed?
+
+The installer keeps everything under two directories and writes one env file; it does not edit
+your shell profile. To change versions, run it again with `--version <x.y.z>` (or
+`DISTILL_STUDIO_VERSION=<x.y.z>`): assets are cached by version under
+`~/.local/share/distill-studio/dist`, the virtual environment at
+`~/.local/share/distill-studio/venv` is reused, and the npm packages are reinstalled under
+`~/.local`. To uninstall, remove `~/.local/share/distill-studio`, `~/.local/bin/distill-studio`,
+and the `@sparklumina/distill-studio` package under `~/.local/lib/node_modules`, and drop the two
+exports written in `~/.local/share/distill-studio/env.sh` from your shell. If you used
+`DISTILL_STUDIO_HOME` or `DISTILL_STUDIO_PREFIX`, remove those paths instead. Project data in
+your own `my-studio/work/` is untouched.
 
 ### `gh: command not found`
 
@@ -204,8 +245,10 @@ exit code: 0 ok, 1 execution failure, 2 config/usage, 3 gate failed,
 
 ### How do I upgrade or roll back?
 
-Until the registries are published, download the release assets for that version
-from the release page and install them explicitly:
+Until the registries are published, re-run the one-line installer with the version you want
+(`curl -fsSL …/scripts/install.sh | sh -s -- --version <version>`, or set
+`DISTILL_STUDIO_VERSION=<version>`), or download the release assets for that version from the
+release page and install them explicitly:
 
 ```sh
 gh release download v<version> -R sparklumina/distill-studio -D ./dist

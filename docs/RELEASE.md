@@ -23,14 +23,18 @@ its own.
     files, the Python `__version__` constants and the CLI `VERSION` constant
     with the npm version.
   - Never edit a version literal by hand except while resolving a conflict.
+  - The one-line installer's `VERSION` constant in `scripts/install.sh` is not a
+    discovered release unit: bump it together with the release (`VERSION="0.1.3"`),
+    and update the README one-line install command, badges and asset names in both
+    languages (`README.md`, `docs/zh/README.md`).
 
 ### Version sync
 
 ```sh
 node scripts/release/sync-versions.mjs check                 # exits 1 on drift
-node scripts/release/sync-versions.mjs check --expect 0.1.2  # also compares the tag
+node scripts/release/sync-versions.mjs check --expect 0.1.3  # also compares the tag
 node scripts/release/sync-versions.mjs sync --from-changesets
-node scripts/release/sync-versions.mjs sync --version 0.1.2  # explicit override
+node scripts/release/sync-versions.mjs sync --version 0.1.3  # explicit override
 ```
 
 Discovery is dynamic: every non-private npm workspace, every
@@ -112,9 +116,9 @@ without the container package is not red.
 ## Public release setup (remaining maintainer steps)
 
 The repository is public, the clean-history snapshot is published and the
-GitHub Release v0.1.2 carries the five offline install packages (three npm
+GitHub Release v0.1.3 carries the five offline install packages (three npm
 tarballs and two Python wheels). The GHCR image is published too
-(`ghcr.io/sparklumina/distill-studio:0.1.2`;
+(`ghcr.io/sparklumina/distill-studio:0.1.3`;
 `linux/amd64`; 0.x publishes the exact version tag only). The npm registry and
 PyPI are not published yet. Everything below is account and organisation setup
 performed by a maintainer; no credential or account detail is stored in this
@@ -172,7 +176,7 @@ documentation in December 2026.
    claim it until the first real upload.
 
 4. **GHCR permissions (done).** The image is published:
-   `ghcr.io/sparklumina/distill-studio:0.1.2` is public. The workflow already
+   `ghcr.io/sparklumina/distill-studio:0.1.3` is public. The workflow already
    has `packages: write`; a maintainer confirms that Actions may create packages
    under the account. The package created by the first push is **private** by
    default — linking it to the repository inherits permissions, not
@@ -186,7 +190,10 @@ documentation in December 2026.
 6. **Release checklist.** Before any registry is contacted: the desensitization
    scan reports zero hits, the clean-history snapshot is a single commit with a
    neutral author, the release checklist items are re-verified on a clean
-   machine, and the licence is checked.
+   machine, and the licence is checked. For every version bump, also sync
+   `scripts/install.sh` (`VERSION` constant and the `--version` default in its
+   usage text) and the README one-line install command, and run
+   `sh scripts/install.sh --help` to confirm the printed default matches.
 
 7. **Agent skill sync.** Once the packages are published on npm and PyPI,
    publish the skill through the release channels and point the harness install
