@@ -1,7 +1,7 @@
 # Distill Studio
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Release: v0.1.0](https://img.shields.io/badge/release-v0.1.0-green.svg)](https://github.com/sparklumina/distill-studio/releases/latest)
+[![Release: v0.1.1](https://img.shields.io/badge/release-v0.1.1-green.svg)](https://github.com/sparklumina/distill-studio/releases/latest)
 ![Node.js 18+](https://img.shields.io/badge/node-18%2B-3c873a.svg)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)
 
@@ -12,13 +12,13 @@
 Distill Studio is a self-hosted distillation workbench: pick a small base model, bring your data,
 let a teacher model (cloud, OpenAI-compatible, yours) help grow and label it, train on your own GPU
 or a local mock, evaluate with gates, and serve the resulting model behind an OpenAI-compatible
-gateway — all visible in one web UI and drivable end-to-end by an agent.
+gateway — all visible in one web UI and drivable end-to-end by your coding agent.
 
 - **Local-first**: everything runs on your machine or your server. No account, no telemetry.
 - **Bring your own compute & weights**: we ship presets, recipes and download guidance; you
   download weights and run training on your hardware. No cloud model keys are built in.
 - **Agent-native**: one MCP server, a JSON CLI, and a skill/AGENTS.md installer cover
-  Codex, Claude, WorkBuddy, DeepSeek harnesses and any harness that can run a command.
+  Claude Code, Codex, WorkBuddy, DeepSeek and any harness that can run a command.
 - **Two supported flows**: pure SFT (NLU / extraction) and full distillation loop
   (data → render → mix/synthesize → train → eval → gate → report → serve).
 
@@ -28,32 +28,108 @@ gateway — all visible in one web UI and drivable end-to-end by an agent.
 | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | <img src="docs/assets/report.png" width="360" alt="Run report page">      | <img src="docs/assets/train.png" width="360" alt="Training progress page"> |
 
-> **Status — v0.1.0 is released.** The toy demo, CLI, Studio API, inference gateway and agent
-> interfaces work end to end against the version-1 configuration contract. Each GitHub Release
-> carries **five offline install packages**: three npm tarballs (`distill-studio`,
+> **Status — v0.1.1 is released.** The CLI, Studio UI and API, inference gateway, pipeline and
+> agent interfaces work end to end against the version-1 configuration contract. Each GitHub
+> Release carries **five install packages**: three npm tarballs (`distill-studio`,
 > `@sparklumina/distill-studio`, `create-distill-studio`) and two Python wheels
-> (`distill-studio-server`, `distill-studio-pipeline`). The npm registry, PyPI and the GHCR
-> container image are **not published yet** — they wait on maintainer account setup (see
-> [`docs/RELEASE.md`](docs/RELEASE.md)). **Install from the Release assets** with the Quickstart
-> below; the registry commands become equivalent once the packages are published.
+> (`distill-studio-server`, `distill-studio-pipeline`). The container image is published on GHCR as
+> `ghcr.io/sparklumina/distill-studio:0.1.1` (`linux/amd64`, exact version tag per release). The npm registry and PyPI are **not published yet** — install
+> from the Release assets below; the registry commands become equivalent once the packages are
+> published (see [`docs/RELEASE.md`](docs/RELEASE.md)).
+
+## Give it to your coding agent
+
+You can paste the following to your coding agent — Claude Code, Codex, WorkBuddy, DeepSeek, or any
+agent that runs commands. Install Distill Studio first ([Quickstart](#quickstart), or the
+[Docker image](#docker)); then give the agent one of two surfaces:
+
+1. **Install the skill or guidance block** into the harness:
+
+   ```sh
+   distill-studio skills install --for claude    # or: codex | workbuddy | deepseek | all
+   ```
+
+2. **Or register the MCP server** (`distill-studio mcp`, 16 `ds_*` tools) in the agent's stdio
+   MCP settings:
+
+   ```json
+   {
+     "mcpServers": {
+       "distill-studio": {
+         "command": "distill-studio",
+         "args": ["mcp"]
+       }
+     }
+   }
+   ```
+
+Then paste a task prompt:
+
+```text
+Using distill-studio, create a toy-nlu project in ./demo, run the mock pipeline
+end to end, and tell me the gate verdict and where the report is.
+```
+
+The agent reads the skill or calls the MCP tools, runs the non-interactive CLI with `--json`, and
+reports the verdict and artifact paths back to you. Four ready prompts (mock loop, config fix,
+real training, cloud teacher/judge), per-harness setup and measured evidence are in
+[`docs/AGENT-GUIDE.md`](docs/AGENT-GUIDE.md).
+
+## Which file do I download?
+
+Every GitHub Release attaches five install packages. They are the same files on every operating
+system — **all five are cross-platform** (macOS Intel and Apple silicon, Linux x86_64 and arm64,
+Windows inside WSL2): the Python wheels are pure Python (`py3-none-any`) and the npm tarballs are
+plain JavaScript. There are no OS-specific downloads.
+
+| Release file   | Package | What it is | Who needs it |
+| --- | --- | --- | --- |
+| `distill-studio-0.1.1.tgz` | `distill-studio` | The command-line tool: `init`, `doctor`, `validate`, `data`, `run`, `report`, `serve`, `gateway`, `skills install`, `mcp` | Everyone — it is the entry point for the Quickstart, scripts and coding agents |
+| `sparklumina-distill-studio-0.1.1.tgz` | `@sparklumina/distill-studio` | The Studio web UI and the embeddable UI library | Everyone following the Quickstart — `distill-studio serve` hosts the UI automatically when this package is installed (optional only for pure CLI/agent use) |
+| `create-distill-studio-0.1.1.tgz` | `create-distill-studio` | The project scaffolder with the four bundled templates (`toy-nlu`, `structured-extract`, `chat-assistant`, `minimal`) | Anyone starting a new project |
+| `distill_studio_pipeline-0.1.1-py3-none-any.whl` | `distill-studio-pipeline` | The Python engine: data versions, eight-stage pipeline, training/eval/gate stages, adapters and judges | Everyone — required by every CLI command |
+| `distill_studio_server-0.1.1-py3-none-any.whl` | `distill-studio-server` | The Python server: Studio API, inference gateway and supervisor | Everyone following the Quickstart — required for `serve` and `gateway` |
+| `Source code (zip)` / `Source code (tar.gz)` | — | Auto-generated snapshots of the repository source, attached by GitHub | Contributors and local Docker builds only — **ignore these for a normal install** |
+
+**Typical user: download all five.** One command fetches them:
+
+```sh
+gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+```
+
+Or download the same files from the
+[releases page](https://github.com/sparklumina/distill-studio/releases/latest). The Docker image is
+separate: `ghcr.io/sparklumina/distill-studio:0.1.1` is built for `linux/amd64` only — see
+[Docker](#docker).
 
 ## Quickstart
 
-Five minutes, fully offline after the download: no GPU, no model weights, no API key.
+Five minutes to a passing gate. After the step below, the mock pipeline and the Studio need no
+network, no GPU, no model weights and no API key.
+
+> **Network:** installing fetches the packages' declared dependencies once — `yaml` for the CLI;
+> `react`, `react-dom` and `react-router-dom` for the Studio UI; `pydantic`, `PyYAML`, `fastapi`,
+> `uvicorn`, `httpx` and `distill-studio-pipeline` for the Python wheels. After that, the mock
+> pipeline and the Studio run offline.
 
 ```sh
-# 1. Download the v0.1.0 release assets (npm tarballs + Python wheels)
-gh release download v0.1.0 -R sparklumina/distill-studio -D ./dist
-#    or download the same five files from the release page:
+# 1. Download the v0.1.1 release assets (three npm tarballs + two Python wheels)
+gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
+#    or download the same five files from
 #    https://github.com/sparklumina/distill-studio/releases/latest
+
 # 2. Python engine (two wheels, into the interpreter you will use)
 python3 -m venv .venv && . .venv/bin/activate
-pip install ./dist/distill_studio_pipeline-0.1.0-py3-none-any.whl ./dist/distill_studio_server-0.1.0-py3-none-any.whl
-# 3. CLI + Studio UI (two npm tarballs)
-npm install -g ./dist/distill-studio-0.1.0.tgz ./dist/sparklumina-distill-studio-0.1.0.tgz
-# 4. Scaffold a project (offline; no network)
-npx ./dist/create-distill-studio-0.1.0.tgz my-studio --template toy-nlu
+pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+
+# 3. CLI + Studio UI (two npm tarballs), no sudo
+npm install -g --prefix "$HOME/.local" ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+export PATH="$HOME/.local/bin:$PATH"
+
+# 4. Scaffold a project (the generator itself is offline; it installs nothing)
+npx ./dist/create-distill-studio-0.1.1.tgz my-studio --template toy-nlu
 cd my-studio
+
 # 5. Validate, freeze data, run the pipeline, read the report, open the Studio
 export DISTILL_STUDIO_PYTHON="$PWD/../.venv/bin/python"   # if the venv is not your default python3
 distill-studio validate
@@ -62,6 +138,19 @@ distill-studio run --json
 distill-studio report
 distill-studio serve        # http://127.0.0.1:8427
 ```
+
+> **Install options (no sudo required by default).** `--prefix "$HOME/.local"` installs the two
+> npm packages under your home directory without administrator rights; adding `$HOME/.local/bin` to
+> `PATH` (or `export PATH="$HOME/.local/bin:$PATH"` in your shell profile) puts `distill-studio` on
+> your path. If your npm global directory is already user-writable, plain
+> `npm install -g ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz`
+> works as well. Prefer another style? Use `sudo npm install -g ...` for a system-wide install, or
+> install inside the project:
+>
+> ```sh
+> npm install --prefix .tools ./dist/distill-studio-0.1.1.tgz ./dist/sparklumina-distill-studio-0.1.1.tgz
+> export PATH="$PWD/.tools/node_modules/.bin:$PATH"
+> ```
 
 What you should see:
 
@@ -93,26 +182,10 @@ the repository-checkout path. On Windows use WSL2 for the engine and CLI — see
 | **0. See it work** — mock pipeline, no GPU, no weights | 5–10 min | Node 18+, Python 3.10+ | [`docs/QUICKSTART.md`](docs/QUICKSTART.md) |
 | **1. Train on a Mac** — real `sft` on Apple silicon (MPS), slow but real | ~half a day, mostly downloads | Node 18+, Python 3.10+, the `[train]` extra, model weights (1.2–1.5 GB for the smallest preset) | [`docs/TRAINING.md`](docs/TRAINING.md#scenario-1--a-mac-without-an-nvidia-gpu-slow-but-real-training) |
 | **2. Train and serve on Linux + NVIDIA** — CUDA SFT, vLLM line, gateway, evaluate the checkpoint | ~half a day | Node 18+, Python 3.10+, an NVIDIA GPU, the `[train]` extra, model weights, vLLM for `mode: vllm` lines | [`docs/TRAINING.md`](docs/TRAINING.md#scenario-2--linux-with-an-nvidia-gpu-train-serve-evaluate) |
-| **3. Hand it to a coding agent** — skill/AGENTS.md installer, MCP server, working prompts | 10 min | Node 18+, Python 3.10+, one supported harness | [`docs/TRAINING.md`](docs/TRAINING.md#scenario-3--connect-your-coding-agent) and [`docs/HARNESSES.md`](docs/HARNESSES.md) |
+| **3. Hand it to a coding agent** — skill/AGENTS.md installer, MCP server, working prompts | 10 min | Node 18+, Python 3.10+, one supported harness | [`docs/AGENT-GUIDE.md`](docs/AGENT-GUIDE.md) and [`docs/HARNESSES.md`](docs/HARNESSES.md) |
 
 Every step, expected output and error code is in `docs/TRAINING.md`.
 中文用户从 [`docs/zh/README.md`](docs/zh/README.md) 开始。
-
-## Hand it to a coding agent
-
-- **Install the skill or guidance block** into a harness:
-
-  ```sh
-  distill-studio skills install --for claude     # or: codex | workbuddy | deepseek | all
-  distill-studio skills install --for claude --project --dry-run --json
-  ```
-
-- **Register the MCP server**: `distill-studio mcp` speaks JSON-RPC 2.0 over stdio and exposes
-  16 `ds_*` tools shared with the CLI (`--json` envelope, same exit codes).
-- **Sources**: the skill lives at [`skills/distill-studio/SKILL.md`](skills/distill-studio/SKILL.md);
-  [`AGENTS.md`](AGENTS.md) is the contract for agents working in this repository.
-- **Guides**: [`docs/HARNESSES.md`](docs/HARNESSES.md) (per-harness install, self-test, live
-  session checks) and [`docs/MCP.md`](docs/MCP.md) (tools, transport, examples).
 
 ## Extending Distill Studio
 
@@ -144,40 +217,57 @@ artifacts and content-addressed data versions:
   id under `work/data/versions/`.
 - **Training** goes through an adapter: `mock` for an offline demo, `sft` for real full-parameter
   SFT on CUDA or Apple MPS, `command` for anything else.
-- **Evaluation** scores the heldout split with a rule judge, a Python judge or an LLM judge.
+- **Evaluation** scores the heldout split with a rule judge, a Python judge or an LLM judge, and
+  shows per-gate metrics in the evaluation dashboard:
+
+  <img src="docs/assets/eval.png" width="720" alt="Evaluation dashboard with gate results and metrics">
+
 - **Gates** compare metrics with thresholds; a failed gate still writes the report and exits `3`.
-- **Serving**: `distill-studio serve` hosts the Studio API and UI on `127.0.0.1:8427` (see the
-  [evaluation dashboard](docs/assets/eval.png)); `distill-studio gateway` puts a trained model
-  behind an OpenAI-compatible endpoint on `127.0.0.1:8440`.
+- **Serving**: `distill-studio serve` hosts the Studio API and UI on `127.0.0.1:8427`;
+  `distill-studio gateway` puts a trained model behind an OpenAI-compatible endpoint on
+  `127.0.0.1:8440`.
 
 Everything lives in the project directory: `distill.yaml`, `domain/` and `work/`. See
 [`docs/CONCEPTS.md`](docs/CONCEPTS.md).
 
 ## Docker
 
-A single image serves the Studio API and the built web app from one origin. Build and run it
-locally (the GHCR image is not published yet):
+A single image serves the Studio API and the built web app from one origin. The image is published
+on GHCR as `ghcr.io/sparklumina/distill-studio:0.1.1` (`linux/amd64`; 0.x releases publish only the
+exact version tag — there is no `latest`). Pull it and run it against a work directory and a
+configuration directory (the host directories must be writable by uid 10001):
 
 ```sh
-docker compose -f docker/docker-compose.yml up --build
+git clone https://github.com/sparklumina/distill-studio.git && cd distill-studio
+mkdir -p docker/work docker/config
+cp docker/config.example.yaml docker/config/distill.yaml
+cp -R templates/toy-nlu/domain docker/config/domain
+chown -R 10001:10001 docker/work docker/config
+cd docker
+docker run --rm -p 127.0.0.1:8427:8427 \
+  -v ./work:/work -v ./config:/config \
+  ghcr.io/sparklumina/distill-studio:0.1.1
 ```
 
-See [`docker/README.md`](docker/README.md) for the bind mounts, uid 10001 ownership and
-environment variables.
+The image is `linux/amd64` only. On Apple silicon, Docker Desktop's amd64 emulation runs it, or
+build the image natively from the repository (`docker compose -f docker/docker-compose.yml up --build`).
+On Windows, use WSL2. See [`docker/README.md`](docker/README.md) for the bind mounts, uid 10001
+ownership and environment variables.
 
 ## Who it is for
 
 | You are… | Start here |
 | --- | --- |
 | New to distillation | The [Quickstart](#quickstart) above — the toy demo runs with no GPU, no weights and no API key — or [Docker](#docker) |
-| Using an agent harness | `distill-studio skills install --for codex\|claude\|workbuddy\|deepseek\|all` or `distill-studio mcp` — see [`docs/HARNESSES.md`](docs/HARNESSES.md) |
+| Using an agent harness | The [coding-agent section](#give-it-to-your-coding-agent) and [`docs/AGENT-GUIDE.md`](docs/AGENT-GUIDE.md), or `distill-studio skills install --for codex\|claude\|workbuddy\|deepseek\|all` / `distill-studio mcp` — see [`docs/HARNESSES.md`](docs/HARNESSES.md) |
 | A power user | Install the engine from the Release wheels (or `pip install distill-studio-server distill-studio-pipeline` once published on PyPI), embed the Studio UI with `@sparklumina/distill-studio/embed`, and read the adapter contracts in [`docs/ADAPTERS.md`](docs/ADAPTERS.md) and [`docs/EXTENDING.md`](docs/EXTENDING.md) |
 
 ## Documentation
 
+- [`docs/AGENT-GUIDE.md`](docs/AGENT-GUIDE.md) — hand the workbench to your coding agent: harness setup, MCP, ready prompts, measured evidence
 - [`docs/QUICKSTART.md`](docs/QUICKSTART.md) — first run, both entry paths, expected numbers
 - [`docs/TRAINING.md`](docs/TRAINING.md) — real training on a Mac or Linux+NVIDIA, serving the result, agent setup
-- [`docs/zh/README.md`](docs/zh/README.md), [`docs/zh/QUICKSTART.md`](docs/zh/QUICKSTART.md), [`docs/zh/TRAINING.md`](docs/zh/TRAINING.md), [`docs/zh/AGENT.md`](docs/zh/AGENT.md) — the same guides in Simplified Chinese
+- [`docs/zh/AGENT-GUIDE.md`](docs/zh/AGENT-GUIDE.md), [`docs/zh/README.md`](docs/zh/README.md), [`docs/zh/QUICKSTART.md`](docs/zh/QUICKSTART.md), [`docs/zh/TRAINING.md`](docs/zh/TRAINING.md) — the same guides in Simplified Chinese
 - [`docs/CONCEPTS.md`](docs/CONCEPTS.md) — project, data version, run, gate and report
 - [`docs/CONFIG.md`](docs/CONFIG.md) — every `distill.yaml` key, type and default
 - [`docs/API.md`](docs/API.md) — the Studio HTTP API, auth and error envelope
