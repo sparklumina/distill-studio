@@ -11,6 +11,19 @@ behind the gateway and evaluating it — follow `docs/TRAINING.md` instead; it
 starts from the same install and adds the training extra, the weights and the
 model download.
 
+## Prerequisites
+
+- **Node.js 18+** — for the CLI, the Studio UI and the project scaffolder.
+- **Python 3.10+** — for the Python engine and server. **macOS ships Python 3.9**, which is too
+  old: check `python3 --version`, and if it reports 3.9, install Python 3.10 or newer first (the
+  installer from [python.org](https://www.python.org/downloads/) or `brew install python@3.12`),
+  then confirm `python3 --version` again. With the system 3.9, `pip install` stops with
+  `requires a different Python: 3.9.6 not in '>=3.10'`.
+- **`gh` CLI (optional)** — only the `gh release download` command needs it. Without `gh`,
+  download the same five files from the
+  [releases page](https://github.com/sparklumina/distill-studio/releases/latest).
+- **Docker (optional)** — only for the Docker path.
+
 There are two ways in: install from the release assets (current), or work
 inside a repository checkout. Pick one.
 
@@ -164,7 +177,9 @@ distill-studio serve
 The Studio API and UI listen on <http://127.0.0.1:8427> by default
 (`service.host` / `service.port`). The command is a long-running foreground
 process, not a `--json` command. `distill-studio gateway` starts the
-OpenAI-compatible endpoint on `inference.port` (8440).
+OpenAI-compatible endpoint on `inference.port` (8440). The Studio web UI is
+currently Simplified Chinese only; the CLI, `--json` output, REST API and
+generated reports are in English.
 
 `serve` hosts the UI automatically when it finds an installed
 `@sparklumina/distill-studio`, `service.static_dir` with an `index.html`, or a

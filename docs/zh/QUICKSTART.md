@@ -6,6 +6,13 @@
 
 **这一页是五分钟的 mock 版本。** 想在自有硬件上真实训练 — Apple 芯片、带 NVIDIA GPU 的 Linux、把结果放到网关后面服务并评测 — 请改看 [TRAINING.md](TRAINING.md)：它从同样的安装步骤开始，再加上训练依赖、模型权重和一次模型下载。
 
+## 前置条件
+
+- **Node.js 18+** — 运行 CLI、Studio 界面和项目脚手架需要。
+- **Python 3.10+** — 运行 Python 引擎和服务端需要。**macOS 系统自带的 `python3` 是 3.9**，版本不够：先执行 `python3 --version`，若显示 3.9，请先安装 Python 3.10 或更新版本（从 [python.org](https://www.python.org/downloads/) 下载安装包，或执行 `brew install python@3.12`），然后再次确认 `python3 --version`。用系统 3.9 执行 `pip install` 会报 `requires a different Python: 3.9.6 not in '>=3.10'`。
+- **`gh` CLI（可选）** — 只有 `gh release download` 命令需要；没有 `gh` 时，到 [releases 页面](https://github.com/sparklumina/distill-studio/releases/latest) 手动下载同样的 5 个文件。
+- **Docker（可选）** — 仅 Docker 路径需要。
+
 有两条路径：从 Release 资产安装（当前可用），或者在仓库检出里工作。选一条。
 
 ## 1. 创建项目
@@ -124,7 +131,7 @@ distill-studio report
 distill-studio serve
 ```
 
-Studio API 和界面默认监听 <http://127.0.0.1:8427>（`service.host` / `service.port`）。这是一条前台长驻命令，不是 `--json` 命令。`distill-studio gateway` 在 `inference.port`（8440）上启动 OpenAI 兼容端点。
+Studio API 和界面默认监听 <http://127.0.0.1:8427>（`service.host` / `service.port`）。这是一条前台长驻命令，不是 `--json` 命令。`distill-studio gateway` 在 `inference.port`（8440）上启动 OpenAI 兼容端点。Studio Web 界面目前仅提供简体中文；CLI、`--json` 输出、REST API 和生成的报告为英文。
 
 当 `serve` 找到已安装的 `@sparklumina/distill-studio`、含 `index.html` 的 `service.static_dir`，或仓库里的 `packages/web/dist` 时，它会自动托管界面。用 `--static-dir <dir>` 或 `DISTILL_STUDIO_STATIC_DIR` 指向自定义构建。在仓库检出里先跑一次 `npm run build`，构建产物就会被自动找到，不需要改配置。
 

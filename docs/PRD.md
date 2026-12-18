@@ -22,7 +22,7 @@
 3. **Desensitized and generic**: every business concept is a configurable Domain Pack; config in `distill.yaml`.
 4. **Compute/weights decoupled**: default training, inference and serving scripts for the preset models; adapter contracts and plugin interfaces for users' own scripts and services.
 5. **Three user entry points**: one-command toy demo for newcomers; skill/AGENTS.md + MCP + JSON CLI for agent users; npm/PyPI packages, OpenAPI, adapters for power users.
-6. **Release engineering**: GitHub Actions CI (with desensitization scan), changesets, GitHub Release, npm provenance, PyPI trusted publishing, GHCR image; skill maintained in-repo, tested internally first, published together with the public release.
+6. **Release engineering**: GitHub Actions CI (with desensitization scan), changesets, GitHub Release, npm provenance, PyPI trusted publishing, GHCR image; skill maintained in-repo, tested end to end before each release, published together with the public release.
 7. **Agent-native (mandatory)**: MCP stdio server (`distill-studio mcp`), JSON CLI with stable exit codes, `distill-studio skills install --for codex|claude|workbuddy|deepseek|all` and `agent-setup`, repo-root `AGENTS.md`, `docs/HARNESSES.md` and `scripts/verify-harness.sh`. First release must pass the full loop on Codex, Claude, WorkBuddy and DeepSeek harnesses (AC-15…AC-18).
 8. **Cloud-model assistance (user's own OpenAI-compatible endpoint)**: one Provider config covers four roles — teacher (data synthesis/rewrite/labeling), judge (LLM judge for eval/gates), eval target (student-vs-cloud comparison), and optional L2/L3 data recipes. Budget guards, caching, no key ever persisted; acceptance AC-19…AC-21.
 

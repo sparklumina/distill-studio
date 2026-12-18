@@ -24,6 +24,8 @@ Distill Studio 是一个自托管的蒸馏工作台：选一个小基座模型�
 
 > **状态 — v0.1.1 已发布。** toy 演示、CLI、Studio 界面和 API、推理网关、流水线和智能体接口都能按 version-1 配置契约端到端跑通。每个 GitHub Release 附带 **5 个安装包**：3 个 npm tarball（`distill-studio`、`@sparklumina/distill-studio`、`create-distill-studio`）和 2 个 Python wheel（`distill-studio-server`、`distill-studio-pipeline`）。容器镜像已发布在 GHCR：`ghcr.io/sparklumina/distill-studio:0.1.1`（仅 `linux/amd64`，每次发布只打确切版本号）。npm registry 和 PyPI **尚未发布** — 请先从下面的 Release 资产安装；等这些包发布到 registry 后，registry 命令与之一致（见 [`docs/RELEASE.md`](../RELEASE.md)）。
 
+> **界面语言说明：** Studio Web 界面目前仅提供简体中文；CLI、`--json` 输出、REST API 和生成的报告（`REPORT.md`）为英文。
+
 ## 给你的编码智能体用
 
 你可以把下面这段话直接贴给任何会执行命令的编码智能体 —— Claude Code、Codex、WorkBuddy、DeepSeek 都行。先装好 Distill Studio（[快速开始](#快速开始)，或 [Docker 镜像](#docker)），再任选一种接入方式：
@@ -78,6 +80,13 @@ gh release download v0.1.1 -R sparklumina/distill-studio -D ./dist
 
 ## 快速开始
 
+### 前置条件
+
+- **Node.js 18+** — 运行 CLI、Studio 界面和项目脚手架需要。
+- **Python 3.10+** — 运行 Python 引擎和服务端需要。**macOS 系统自带的 `python3` 是 3.9**，版本不够：先执行 `python3 --version`，若显示 3.9，请先安装 Python 3.10 或更新版本（从 [python.org](https://www.python.org/downloads/) 下载安装包，或执行 `brew install python@3.12`），然后再次确认 `python3 --version`。用系统 3.9 执行 `pip install` 会报 `requires a different Python: 3.9.6 not in '>=3.10'`。
+- **`gh` CLI（可选）** — 只有 `gh release download` 命令需要；没有 `gh` 时，到 [releases 页面](https://github.com/sparklumina/distill-studio/releases/latest) 手动下载同样的 5 个文件。
+- **Docker（可选）** — 仅 [Docker](#docker) 路径需要。
+
 五分钟跑通一个通过的门禁。完成下面的安装后，mock 流水线和 Studio 不需要网络、GPU、模型权重，也不需要 API key。
 
 > **网络说明：** 安装时会联网下载这些包声明的依赖，且只下载一次 —— CLI 需要 `yaml`；Studio 界面需要 `react`、`react-dom`、`react-router-dom`；Python wheel 需要 `pydantic`、`PyYAML`、`fastapi`、`uvicorn`、`httpx` 和 `distill-studio-pipeline`。之后就绪后，mock 流水线和 Studio 可以离线运行。
@@ -123,7 +132,8 @@ distill-studio serve        # http://127.0.0.1:8427
 - `data freeze` 写出一个按内容寻址的数据版本和 6 项全部通过的守卫检查。
 - `run --json` 退出码 0：**heldout 30 条命中 28 条，通过率 0.9333**，**门禁 1/1** 通过。
 - `report` 写出 `work/reports/<run-id>/REPORT.md` 和 `report.json`。
-- `serve` 在 <http://127.0.0.1:8427> 启动 Studio API 和界面。
+- `serve` 在 <http://127.0.0.1:8427> 启动 Studio API 和界面；Studio Web 界面为简体中文，CLI、`--json` 输出、REST API 和报告为英文。
+- 如果 `pip install` 报 `requires a different Python: 3.9.6 not in '>=3.10'`，说明 `python3` 是 macOS 系统自带的 3.9 — 请改用 Python 3.10+ 解释器重新创建虚拟环境（见[前置条件](#前置条件)）。
 
 在 registry 发布之前，tarball 和 wheel 就是安装路径。等这些包发布到 npm 和 PyPI 之后，等价命令是
 `npm create distill-studio@latest my-studio -- --template toy-nlu`、

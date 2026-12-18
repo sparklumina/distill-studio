@@ -5,6 +5,32 @@ real error code or command, so you can search the source or the JSON output.
 
 ## Setup and environment
 
+### `pip install` says `requires a different Python: 3.9.6 not in '>=3.10'`
+
+macOS's system `python3` is 3.9, which is older than the engine's minimum. Install Python 3.10 or
+newer (the installer from [python.org](https://www.python.org/downloads/) or
+`brew install python@3.12`), confirm `python3 --version`, then create the virtual environment with
+that interpreter:
+
+```sh
+python3 --version                      # must report 3.10 or newer
+python3 -m venv .venv && . .venv/bin/activate
+pip install ./dist/distill_studio_pipeline-0.1.1-py3-none-any.whl ./dist/distill_studio_server-0.1.1-py3-none-any.whl
+```
+
+If several Python versions are installed, call the newer one explicitly (for example
+`python3.12 -m venv .venv`) or point the CLI at it with `DISTILL_STUDIO_PYTHON`.
+
+### `gh: command not found`
+
+Only the `gh release download` command needs the GitHub CLI, and `gh` is optional. Either install
+it from [cli.github.com](https://cli.github.com/) or skip it and download the release files
+manually into `./dist/`: the three npm tarballs (`distill-studio`, `sparklumina-distill-studio`,
+`create-distill-studio`) and the two Python wheels (`distill_studio_pipeline`,
+`distill_studio_server`) from the
+[releases page](https://github.com/sparklumina/distill-studio/releases/latest), then continue the
+Quickstart from step 2.
+
 ### The CLI says `env_python_missing`
 
 No Python 3.10+ interpreter was found (or `DISTILL_STUDIO_PYTHON` points at

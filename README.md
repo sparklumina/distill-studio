@@ -37,6 +37,9 @@ gateway — all visible in one web UI and drivable end-to-end by your coding age
 > from the Release assets below; the registry commands become equivalent once the packages are
 > published (see [`docs/RELEASE.md`](docs/RELEASE.md)).
 
+> **Language note:** the Studio web UI is currently Simplified Chinese only. The CLI, `--json`
+> output, REST API and generated reports (`REPORT.md`) are in English.
+
 ## Give it to your coding agent
 
 You can paste the following to your coding agent — Claude Code, Codex, WorkBuddy, DeepSeek, or any
@@ -104,6 +107,19 @@ separate: `ghcr.io/sparklumina/distill-studio:0.1.1` is built for `linux/amd64` 
 
 ## Quickstart
 
+### Prerequisites
+
+- **Node.js 18+** — for the CLI, the Studio UI and the project scaffolder.
+- **Python 3.10+** — for the Python engine and server. **macOS ships Python 3.9**, which is too
+  old: check `python3 --version`, and if it reports 3.9, install Python 3.10 or newer first (the
+  installer from [python.org](https://www.python.org/downloads/) or `brew install python@3.12`),
+  then confirm `python3 --version` again. With the system 3.9, `pip install` stops with
+  `requires a different Python: 3.9.6 not in '>=3.10'`.
+- **`gh` CLI (optional)** — only the `gh release download` command needs it. Without `gh`,
+  download the same five files from the
+  [releases page](https://github.com/sparklumina/distill-studio/releases/latest).
+- **Docker (optional)** — only for the [Docker](#docker) path.
+
 Five minutes to a passing gate. After the step below, the mock pipeline and the Studio need no
 network, no GPU, no model weights and no API key.
 
@@ -158,7 +174,11 @@ What you should see:
 - `data freeze` writes a content-addressed data version and 6 passing guard checks.
 - `run --json` exits 0 with **28/30 heldout rows, pass rate 0.9333** and **gate 1/1** passed.
 - `report` writes `work/reports/<run-id>/REPORT.md` and `report.json`.
-- `serve` starts the Studio API and UI at <http://127.0.0.1:8427>.
+- `serve` starts the Studio API and UI at <http://127.0.0.1:8427>. The Studio web UI is in
+  Simplified Chinese; the CLI, `--json` output, REST API and reports are in English.
+- If `pip install` stops with `requires a different Python: 3.9.6 not in '>=3.10'`, your
+  `python3` is the macOS system 3.9 — recreate the virtual environment with a Python 3.10+
+  interpreter (see [Prerequisites](#prerequisites)).
 
 The tarballs and wheels are the install path until the registries are live. Once the packages are
 published on npm and PyPI, the equivalent commands are
