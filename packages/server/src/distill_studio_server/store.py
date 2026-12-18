@@ -751,7 +751,9 @@ class LineageStore:
         completed_at = _row_get(row, "completed_at") if row is not None else None
         if summary and summary.get("completed_at"):
             completed_at = summary["completed_at"]
-        failures = self.failure_items(run_id)
+        failures = [
+            item for item in self.failure_items(run_id) if item.get("status") == "fail"
+        ]
         by_suite: dict[str, int] = {}
         for item in failures:
             suite = item.get("suite") or "default"

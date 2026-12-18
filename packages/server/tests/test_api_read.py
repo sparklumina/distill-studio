@@ -434,11 +434,13 @@ def test_eval_endpoints(populated: Project, make_client: Any) -> None:
     assert detail["comparable"] is True
     assert detail["delta_pp"] == 1.2
     assert [gate["status"] for gate in detail["gates"]] == ["fail", "pass"]
-    assert detail["failures"]["total"] == 2
-    failure = detail["failures"]["items"][1]
+    assert detail["failures"]["total"] == 1
+    assert [item["id"] for item in detail["failures"]["items"]] == ["s-2"]
+    failure = detail["failures"]["items"][0]
     assert failure["status"] == "fail"
     assert failure["input"] == {"query": "unknown"}
-    assert detail["failure_summary"]["total"] == 2
+    assert detail["failure_summary"]["total"] == 1
+    assert detail["failure_summary"]["by_suite"] == [{"suite": "demo-heldout", "failed": 1}]
     missing = client.get("/api/eval/runs/run-20261211-010101")
     assert missing.status_code == 200
     absent = client.get("/api/eval/runs/run-20990101-000000")
@@ -457,6 +459,122 @@ def test_eval_failure_filtering(populated: Project, make_client: Any) -> None:
     assert client.get(
         "/api/eval/runs/run-20261212-020202/failures?q=alpha&only_fail=false"
     ).json()["total"] == 1
+
+
+def test_eval_detail_counts_only_failed_samples_across_suites(
+    populated: Project, make_client: Any
+) -> None:
+    run_id = "run-20261212-030303"
+    populated.write_jsonl(
+        f"eval/{run_id}/predictions.jsonl",
+        [
+            {
+                "id": "a-1",
+                "suite": "suite-a",
+                "input": {"query": "one"},
+                "predicted": "yes",
+                "reference": "yes",
+                "passed": True,
+            },
+            {
+                "id": "a-2",
+                "suite": "suite-a",
+                "input": {"query": "two"},
+                "predicted": "no",
+                "reference": "yes",
+                "passed": False,
+                "reason": "mismatch",
+            },
+            {
+                "id": "a-3",
+                "suite": "suite-a",
+                "input": {"query": "three"},
+                "predicted": "yes",
+                "reference": "yes",
+                "passed": True,
+            },
+            {
+                "id": "b-1",
+                "suite": "suite-b",
+                "input": {"query": "four"},
+                "predicted": "no",
+                "reference": "yes",
+                "passed": False,
+                "reason": "mismatch",
+            },
+            {
+                "id": "b-2",
+                "suite": "suite-b",
+                "input": {"query": "five"},
+                "predicted": "yes",
+                "reference": "yes",
+                "passed": True,
+            },
+        ],
+    )
+    populated.write_rows(
+        "evals",
+        [
+            {
+                "run_id": run_id,
+                "status": "completed",
+                "verdict": "fail",
+                "verdict_reason": None,
+                "target_kind": "mock",
+                "suites_json": json.dumps([{"id": "suite-a"}, {"id": "suite-b"}]),
+                "gates_json": json.dumps([]),
+                "summary_json": json.dumps({"pass_rate": 0.6}),
+                "summary_path": None,
+                "predictions_path": None,
+                "baseline_run_id": None,
+                "comparable": 1,
+                "delta_pp": None,
+                "completed_at": "2026-12-12T03:09:00Z",
+                "created_at": "2026-12-12T03:03:03Z",
+            }
+        ],
+    )
+    client: TestClient = make_client()
+    detail = client.get(f"/api/eval/runs/{run_id}").json()
+    assert detail["failure_summary"]["total"] == 2
+    assert detail["failure_summary"]["by_suite"] == [
+        {"suite": "suite-a", "failed": 1},
+        {"suite": "suite-b", "failed": 1},
+    ]
+    assert detail["failures"]["total"] == 2
+    assert [item["id"] for item in detail["failures"]["items"]] == ["a-2", "b-1"]
+    assert all(item["status"] == "fail" for item in detail["failures"]["items"])
+    failures = client.get(f"/api/eval/runs/{run_id}/failures").json()
+    assert failures["total"] == 2
+    assert [item["id"] for item in failures["items"]] == ["a-2", "b-1"]
+    every = client.get(f"/api/eval/runs/{run_id}/failures?only_fail=false").json()
+    assert every["total"] == 5
+    assert [item["id"] for item in every["items"]] == ["a-1", "a-2", "a-3", "b-1", "b-2"]
+
+
+def test_eval_detail_keeps_summary_failure_summary_override(
+    populated: Project, make_client: Any
+) -> None:
+    run_id = "run-20261212-020202"
+    populated.write_json(
+        f"eval/{run_id}/summary.json",
+        {
+            "verdict": "fail",
+            "pass_rate": 0.5,
+            "failure_summary": {
+                "total": 4,
+                "by_suite": [{"suite": "summary-suite", "failed": 4}],
+            },
+        },
+    )
+    client: TestClient = make_client()
+    detail = client.get(f"/api/eval/runs/{run_id}").json()
+    assert detail["failure_summary"] == {
+        "total": 4,
+        "by_suite": [{"suite": "summary-suite", "failed": 4}],
+    }
+    assert detail["failures"]["total"] == 1
+    assert [item["id"] for item in detail["failures"]["items"]] == ["s-2"]
 
 
 def test_board_orders_iterations_and_marks_comparability(
